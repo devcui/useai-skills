@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -43,31 +44,256 @@ async function commit(repo, message) {
   return git(repo, ['rev-parse', 'HEAD']);
 }
 
-test('buildPackageSkills packages only flat leaf skill directories with their assets', async (t) => {
+function catalog(sections) {
+  return [
+    '# Fixture skills',
+    '',
+    'Test catalog for packaging.',
+    '',
+    ...sections.flatMap(({ heading, rows }) => [
+      `## ${heading}`,
+      '',
+      '| Skill | Description |',
+      '| --- | --- |',
+      ...rows.map(([name, relativePath, description]) => `| [${name}](${relativePath}) | ${description} |`),
+      '',
+    ]),
+  ].join('\n');
+}
+
+test('buildPackageSkills builds one category SKILL.md with its guides as references', async (t) => {
   const root = await makeDir(t);
   await writeSkill(root, 'skills/design/ui/zeta-skill', 'zeta-skill');
+  await writeSkill(root, 'skills/design/ui/other-skill', 'other-skill');
   await writeSkill(root, 'skills/coding/rules/alpha-skill', 'alpha-skill');
   await mkdir(path.join(root, 'skills/design/ui/zeta-skill/assets'), { recursive: true });
   await writeFile(path.join(root, 'skills/design/ui/zeta-skill/assets/note.txt'), 'asset', 'utf8');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Design skills',
+        rows: [
+          ['zeta-skill', 'skills/design/ui/zeta-skill/SKILL.md', 'Shapes the zeta layout.'],
+          ['other-skill', 'skills/design/ui/other-skill/SKILL.md', 'Handles other screens.'],
+        ],
+      },
+      {
+        heading: 'Coding rules',
+        rows: [['alpha-skill', 'skills/coding/rules/alpha-skill/SKILL.md', 'Checks alpha behavior.']],
+      },
+    ]),
+    'utf8',
+  );
 
   const result = await buildPackageSkills(root);
-  assert.equal(result.count, 2);
+  assert.equal(result.count, 3);
+  assert.deepEqual(result.hubs, [
+    { name: 'useai-coding', count: 1 },
+    { name: 'useai-design', count: 2 },
+  ]);
+  assert.equal(existsSync(path.join(root, 'dist/skills/zeta-skill')), false);
+  assert.equal(existsSync(path.join(root, 'dist/skills/alpha-skill')), false);
+
+  const codingEntry = await readFile(path.join(root, 'dist/skills/useai-coding/SKILL.md'), 'utf8');
+  assert.match(codingEntry, /^name: useai-coding$/m);
+  assert.match(codingEntry, /from the Coding collection: Coding rules;/);
+  assert.match(codingEntry, /### Coding rules/);
+  assert.match(codingEntry, /\*\*alpha-skill\*\*: Checks alpha behavior\./);
+  assert.match(codingEntry, /\[references\/rules\/alpha-skill\/SKILL\.md\]\(references\/rules\/alpha-skill\/SKILL\.md\)/);
+  assert.match(codingEntry, /## Related skills\n\n[\s\S]*`useai-design`: Design guides\./);
+  assert.doesNotMatch(codingEntry.match(/## Related skills[\s\S]*/)[0], /`useai-coding`/);
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-coding/index.md')), false);
   assert.equal(
-    await readFile(path.join(root, 'dist/skills/zeta-skill/SKILL.md'), 'utf8'),
-    await readFile(path.join(root, 'skills/design/ui/zeta-skill/SKILL.md'), 'utf8'),
-  );
-  assert.equal(await readFile(path.join(root, 'dist/skills/zeta-skill/assets/note.txt'), 'utf8'), 'asset');
-  assert.equal(
-    await readFile(path.join(root, 'dist/skills/alpha-skill/SKILL.md'), 'utf8'),
+    await readFile(path.join(root, 'dist/skills/useai-coding/references/rules/alpha-skill/SKILL.md'), 'utf8'),
     await readFile(path.join(root, 'skills/coding/rules/alpha-skill/SKILL.md'), 'utf8'),
   );
+
+  const designEntry = await readFile(path.join(root, 'dist/skills/useai-design/SKILL.md'), 'utf8');
+  assert.match(designEntry, /from the Design collection: Design skills;/);
+  assert.match(designEntry, /\*\*zeta-skill\*\*: Shapes the zeta layout\./);
+  assert.match(designEntry, /\[references\/ui\/zeta-skill\/SKILL\.md\]\(references\/ui\/zeta-skill\/SKILL\.md\)/);
+  assert.match(designEntry, /\[references\/ui\/other-skill\/SKILL\.md\]\(references\/ui\/other-skill\/SKILL\.md\)/);
+  assert.match(designEntry, /## Related skills\n\n[\s\S]*`useai-coding`: Coding guides\./);
+  assert.equal(
+    await readFile(path.join(root, 'dist/skills/useai-design/references/ui/zeta-skill/SKILL.md'), 'utf8'),
+    await readFile(path.join(root, 'skills/design/ui/zeta-skill/SKILL.md'), 'utf8'),
+  );
+  assert.equal(await readFile(path.join(root, 'dist/skills/useai-design/references/ui/zeta-skill/assets/note.txt'), 'utf8'), 'asset');
+});
+
+test('buildPackageSkills uses the packaged names for mapped and numeric categories', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/3d/sculta-3d-modeling', 'sculta-3d-modeling');
+  await writeSkill(root, 'skills/agent-sprite-forge/codeart2d', 'codeart2d');
+  await writeSkill(root, 'skills/music-production', 'music-production');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: '3D modeling',
+        rows: [['sculta-3d-modeling', 'skills/3d/sculta-3d-modeling/SKILL.md', 'Builds parametric models.']],
+      },
+      {
+        heading: 'Agent Sprite Forge',
+        rows: [['codeart2d', 'skills/agent-sprite-forge/codeart2d/SKILL.md', 'Draws code-first art.']],
+      },
+      {
+        heading: 'Music production',
+        rows: [['music-production', 'skills/music-production/SKILL.md', 'Composes original music.']],
+      },
+    ]),
+    'utf8',
+  );
+
+  const result = await buildPackageSkills(root);
+  assert.deepEqual(result.hubs, [
+    { name: 'useai-3d', count: 1 },
+    { name: 'useai-sprite-forge', count: 1 },
+    { name: 'useai-music', count: 1 },
+  ]);
+  const threeD = await readFile(path.join(root, 'dist/skills/useai-3d/SKILL.md'), 'utf8');
+  assert.match(threeD, /^# USEAI 3D guides$/m);
+  assert.match(threeD, /from the 3D collection: 3D modeling;/);
+  const music = await readFile(path.join(root, 'dist/skills/useai-music/SKILL.md'), 'utf8');
+  assert.match(music, /^# USEAI Music Production guides$/m);
+  assert.match(music, /\[references\/SKILL\.md\]\(references\/SKILL\.md\)/);
+  assert.match(music, /`useai-3d`: 3D guides\./);
+  assert.match(music, /`useai-sprite-forge`: Agent Sprite Forge guides\./);
+});
+
+test('buildPackageSkills rewrites shared visual-role links and appends the ownership section only where needed', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/design/ui/zeta-skill', 'zeta-skill');
+  await writeSkill(root, 'skills/coding/rules/alpha-skill', 'alpha-skill');
+  await writeFile(
+    path.join(root, 'README.md'),
+    `${catalog([
+      {
+        heading: 'Design skills',
+        rows: [['zeta-skill', 'skills/design/ui/zeta-skill/SKILL.md', 'Shapes the zeta layout.']],
+      },
+      {
+        heading: 'Coding rules',
+        rows: [['alpha-skill', 'skills/coding/rules/alpha-skill/SKILL.md', 'Checks alpha behavior.']],
+      },
+    ])}\n## Visual role and token handoff\n\nChoose roles before colors.\n`,
+    'utf8',
+  );
+  const guidePath = path.join(root, 'skills/design/ui/zeta-skill/SKILL.md');
+  const guide = await readFile(guidePath, 'utf8');
+  await writeFile(
+    guidePath,
+    `${guide}\nSee [the visual-role rules](../../../../README.md#visual-role-and-token-handoff).\n`,
+    'utf8',
+  );
+
+  await buildPackageSkills(root);
+  const packagedGuide = await readFile(
+    path.join(root, 'dist/skills/useai-design/references/ui/zeta-skill/SKILL.md'),
+    'utf8',
+  );
+  assert.match(packagedGuide, /\]\(\.\.\/\.\.\/\.\.\/SKILL\.md#visual-role-and-token-handoff\)/);
+  assert.doesNotMatch(packagedGuide, /\.\.\/\.\.\/\.\.\/\.\.\/README\.md/);
+  const designEntry = await readFile(path.join(root, 'dist/skills/useai-design/SKILL.md'), 'utf8');
+  assert.match(designEntry, /\n## Visual role and token handoff\n\nChoose roles before colors\.\n$/);
+  const codingEntry = await readFile(path.join(root, 'dist/skills/useai-coding/SKILL.md'), 'utf8');
+  assert.doesNotMatch(codingEntry, /Visual role and token handoff/);
+});
+
+test('buildPackageSkills requires the ownership section when a guide links to it', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/design/ui/zeta-skill', 'zeta-skill');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Design skills',
+        rows: [['zeta-skill', 'skills/design/ui/zeta-skill/SKILL.md', 'Shapes the zeta layout.']],
+      },
+    ]),
+    'utf8',
+  );
+  const guidePath = path.join(root, 'skills/design/ui/zeta-skill/SKILL.md');
+  const guide = await readFile(guidePath, 'utf8');
+  await writeFile(
+    guidePath,
+    `${guide}\nSee [the visual-role rules](../../../../README.md#visual-role-and-token-handoff).\n`,
+    'utf8',
+  );
+
+  await assert.rejects(buildPackageSkills(root), /missing '## Visual role and token handoff' section/);
+});
+
+test('buildPackageSkills rejects a broken link inside a packaged guide', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/coding/rules/alpha-skill', 'alpha-skill');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Coding rules',
+        rows: [['alpha-skill', 'skills/coding/rules/alpha-skill/SKILL.md', 'Checks alpha behavior.']],
+      },
+    ]),
+    'utf8',
+  );
+  const guidePath = path.join(root, 'skills/coding/rules/alpha-skill/SKILL.md');
+  const guide = await readFile(guidePath, 'utf8');
+  await writeFile(guidePath, `${guide}\nSee [missing](missing-doc.md).\n`, 'utf8');
+  await mkdir(path.join(root, 'dist/skills/keep-me'), { recursive: true });
+  await writeFile(path.join(root, 'dist/skills/keep-me/marker.txt'), 'keep', 'utf8');
+
+  await assert.rejects(buildPackageSkills(root), /Packaged guide links did not resolve:[\s\S]*missing-doc\.md/);
+  assert.equal(await readFile(path.join(root, 'dist/skills/keep-me/marker.txt'), 'utf8'), 'keep');
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-coding')), false);
+  assert.deepEqual(readdirSync(path.join(root, 'dist')), ['skills']);
+});
+
+test('buildPackageSkills rejects a local link outside the packaged payload', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/coding/rules/alpha-skill', 'alpha-skill');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Coding rules',
+        rows: [['alpha-skill', 'skills/coding/rules/alpha-skill/SKILL.md', 'Checks alpha behavior.']],
+      },
+    ]),
+    'utf8',
+  );
+  await mkdir(path.join(root, 'dist'), { recursive: true });
+  await writeFile(path.join(root, 'dist/CONTRIBUTING.md'), '# Outside the payload\n', 'utf8');
+  const guidePath = path.join(root, 'skills/coding/rules/alpha-skill/SKILL.md');
+  const guide = await readFile(guidePath, 'utf8');
+  await writeFile(guidePath, `${guide}\nSee [outside](../../../../../CONTRIBUTING.md).\n`, 'utf8');
+
+  await assert.rejects(buildPackageSkills(root), /local link escapes packaged payload[\s\S]*CONTRIBUTING\.md/);
 });
 
 test('buildPackageSkills rejects duplicate skill names before replacing the package directory', async (t) => {
   const root = await makeDir(t);
   await writeSkill(root, 'skills/design/ui/same-name', 'same-name');
   await writeSkill(root, 'skills/coding/rules/same-name', 'same-name');
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Design skills',
+        rows: [['same-name', 'skills/design/ui/same-name/SKILL.md', 'First same-name fixture.']],
+      },
+      {
+        heading: 'Coding rules',
+        rows: [['same-name', 'skills/coding/rules/same-name/SKILL.md', 'Second same-name fixture.']],
+      },
+    ]),
+    'utf8',
+  );
+  await mkdir(path.join(root, 'dist/skills/keep-me'), { recursive: true });
+  await writeFile(path.join(root, 'dist/skills/keep-me/marker.txt'), 'keep', 'utf8');
   await assert.rejects(buildPackageSkills(root), /Duplicate skill name "same-name"/);
+  assert.equal(await readFile(path.join(root, 'dist/skills/keep-me/marker.txt'), 'utf8'), 'keep');
 });
 
 test('release versions follow stable SemVer and unique nightly pre-release forms', () => {

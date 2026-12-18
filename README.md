@@ -1,6 +1,6 @@
 # USEAI Skills
 
-USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, plus the engineering rules that carry a change from planning through verification and delivery.
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), plus the engineering rules that carry a change from planning through verification and delivery.
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
@@ -21,7 +21,7 @@ npx skills sync --dry-run -y
 npx skills sync
 ```
 
-The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 37 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
+The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 45 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
@@ -43,6 +43,9 @@ Start with the smallest set of skills that covers the job. For a question or a r
 | Check whether a fact is current or diagnose an API, page, cache, or resource failure | `evidence-and-troubleshooting` | `testing-strategy` |
 | Review or tune only the light visual layer of an enterprise PC Web, admin, dashboard, or SaaS interface | `tob-visual-review` | The owning `tob-*` topic skills such as `tob-color-and-brand`, `tob-typography-and-layout`, `tob-surfaces-and-icons`, and `tob-data-viz-and-density`; add `web-*` only when behavior or accessibility is in scope |
 | Review or tune only the light brand and visual layer of a consumer mobile App or H5 | `toc-visual-review` | The owning `toc-*` topic skills such as `toc-brand-and-color`, `toc-typography-and-layout`, `toc-shapes-surfaces-icons`, and `toc-data-viz-and-density`; add `app-*` or `web-*` only when behavior or accessibility is in scope |
+| Design, implement or review a Web interface that explicitly follows Adobe Spectrum 2 | `spectrum-design-foundations` | `spectrum-s2-composition`, `spectrum-component-guidance`, and `spectrum-content-design`; `react-spectrum-2` for React S2 or `spectrum-web-components` for Web Components Gen 2; `spectrum-visual-review`, task-specific `web-*`, `react-aria-accessibility` for custom React controls, and `interaction-motion` when in scope |
+| Write or review voice, tone, errors, onboarding, or inclusive interface copy for a Spectrum surface | `spectrum-content-design` | `spectrum-component-guidance` for component placement and `spectrum-visual-review` for the review gate |
+| Implement accessible behavior for custom React controls, with or without Spectrum styling | `react-aria-accessibility` | The relevant `web-*` behavior skills and `testing-strategy`; use `spectrum-design-foundations` and `react-spectrum-2` only when Spectrum 2 was chosen |
 | Design or review the complete experience of an enterprise PC Web, admin, dashboard, or SaaS interface | `web-task-flows-and-states` | The task-specific `web-*` skills, plus the light visual layer through `tob-visual-review` and its `tob-*` topics |
 | Design or review a complete consumer mobile App | `app-experience-foundations` | The task-specific `app-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and optional light-brand skills from `toc-brand-and-color` onward |
 | Design or review the complete experience of a mobile H5 site or a browser flow used on phones | `web-task-flows-and-states` | The task-specific `web-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and the light visual layer through `toc-visual-review` and its `toc-*` topics |
@@ -53,14 +56,14 @@ Start with the smallest set of skills that covers the job. For a question or a r
 ```text
 skills/
   design/
-    ui/       26 skills: ToB (5), ToC (5), App (8), Web (8)
+    ui/       34 skills: ToB (5), ToC (5), App (8), Web (8), Spectrum/React Aria (8)
     animate/  2 skills: interaction motion, gesture/haptics/sound
   coding/
     rules/    6 skills: code rules, delivery, async state, evidence
     test/     3 skills: testing, UI evidence, text encoding
 ```
 
-The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family.
+The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. The eight Spectrum and React Aria skills are opt-in: the Spectrum 2 guidance applies only when the product explicitly adopts Adobe Spectrum 2, the implementation is chosen as React Spectrum 2 or Spectrum Web Components Gen 2, and React Aria is used for custom controls or a project that explicitly selects it. They do not change the default ToB or ToC visual layers. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family.
 
 ### ToB visual skills (enterprise PC Web)
 
@@ -108,6 +111,19 @@ The `design/ui` branch separates visual standards from behavior and accessibilit
 | [`web-permissions-and-trust`](skills/design/ui/web-permissions-and-trust/SKILL.md) | Role and browser-capability permissions, safe error copy, user control and trust. |
 | [`web-review-and-handoff`](skills/design/ui/web-review-and-handoff/SKILL.md) | Web review flow, P0 checklist, evidence and the one-page handoff. |
 
+### Spectrum and React Aria skills (Adobe UI)
+
+| Skill | What it covers |
+|---|---|
+| [`spectrum-design-foundations`](skills/design/ui/spectrum-design-foundations/SKILL.md) | Spectrum 2 visual rules: attention hierarchy, color and gray roles, typography, spacing, states, border/rounding/elevation values, and design-data tokens. |
+| [`spectrum-s2-composition`](skills/design/ui/spectrum-s2-composition/SKILL.md) | Spectrum 2 composition: app frame, navigation, content areas, containers, component spacing and density, internationalization, icons, illustrations, and brand. |
+| [`spectrum-component-guidance`](skills/design/ui/spectrum-component-guidance/SKILL.md) | Spectrum 2 component choice and contracts: actions, collections, navigation, forms, dates, color, overlays, feedback, imagery, and the AI interface family. |
+| [`spectrum-content-design`](skills/design/ui/spectrum-content-design/SKILL.md) | Spectrum UX content: voice and tone, grammar and mechanics, error writing, onboarding, readability, inclusive language, link text, and alt text. |
+| [`react-spectrum-2`](skills/design/ui/react-spectrum-2/SKILL.md) | React Spectrum 2 implementation: builds, Provider and routing, component families, selection/data/forms contracts, style macro, icons, tests, migration, and AI package. |
+| [`spectrum-web-components`](skills/design/ui/spectrum-web-components/SKILL.md) | Spectrum Web Components Gen 2: the `@adobe/spectrum-wc` preview package, per-component imports, theme classes, component map, consumer accessibility attributes, and customization. |
+| [`react-aria-accessibility`](skills/design/ui/react-aria-accessibility/SKILL.md) | Accessible behavior with React Aria: component families and hooks, keyboard and focus, forms and validation, overlays, collections, drag and drop, styling, testing, SSR, and internationalization. |
+| [`spectrum-visual-review`](skills/design/ui/spectrum-visual-review/SKILL.md) | Evidence-based review for a Spectrum 2 surface (React Spectrum 2 or Web Components Gen 2): severity, visual/composition/component/content checks, acceptance, and handoffs. |
+
 ### Motion and gesture skills
 
 | Skill | What it covers |
@@ -137,6 +153,8 @@ The `design/ui` branch separates visual standards from behavior and accessibilit
 ## How skills combine
 
 - For an enterprise admin interface, use the `web-*` skills for behavior, states and accessibility, then add the `tob-*` skills for the light visual layer. Load `web-tables-and-filters`, `web-forms-and-recovery` or `web-keyboard-focus-and-dialogs` only when the page contains those concerns.
+- For a Web interface that explicitly uses Adobe Spectrum 2, use `spectrum-design-foundations` for visual rules, `spectrum-s2-composition` for app frame and container decisions, `spectrum-component-guidance` for component choice, and `spectrum-content-design` for wording; implement with `react-spectrum-2` (React S2) or `spectrum-web-components` (Web Components Gen 2). Add `spectrum-visual-review` to review and `react-aria-accessibility` for custom React controls. Do not combine `tob-*` or `toc-*` visual values with Spectrum on the same surface.
+- For accessible behavior of custom React controls, start with `react-aria-accessibility`; React Spectrum 2 components already include that behavior, so do not wrap them in a second provider or focus scope. Generic Web requirements remain with the relevant `web-*` skills.
 - For a native mobile app, start with `app-experience-foundations`, then load the `app-*` topics the screen needs. Add `toc-brand-and-color` and the other `toc-*` visual skills when a consumer product needs a brand layer; App keeps the final say on dark, high-contrast and reduced-transparency behavior.
 - For a mobile H5 experience, use the `web-*` skills for interaction and accessibility and the `toc-*` skills for brand and visual polish. `interaction-motion` and `gesture-haptics-and-sound` cover motion and gesture concerns for either family.
 - For implementation work, load the `coding/rules` skills that match the change. For example, an idempotent payment retry uses `async-state-and-retries` and `error-handling-and-diagnostics`; a fix is not finished until `testing-strategy` and, for a UI issue, `ui-evidence-and-recheck` say what evidence is still missing.
@@ -146,7 +164,7 @@ Each `SKILL.md` names the related skills it expects. When a rule explicitly hand
 
 ## Visual role and token handoff
 
-- Every surface has one visual source. The `tob-*` skills own light visual roles and values for enterprise PC Web. The `toc-*` skills own the optional light brand and visual layer for consumer mobile App and H5. The `app-*` skills own native App experience and its shared fallback for dark, high-contrast, and reduced-transparency roles in `app-visual-roles-and-icons`; `web-*` owns complete browser behavior and themes and reuses that shared fallback when no existing design system exists. Light brand and dark fallback are not competing brands, and engineering must not infer either one from default component-library values.
+- Every surface has one visual source. The `tob-*` skills own light visual roles and values for enterprise PC Web. The `toc-*` skills own the optional light brand and visual layer for consumer mobile App and H5. The `app-*` skills own native App experience and its shared fallback for dark, high-contrast, and reduced-transparency roles in `app-visual-roles-and-icons`; `web-*` owns complete browser behavior and themes and reuses that shared fallback when no existing design system exists. The Spectrum 2 skills (`spectrum-design-foundations`, `spectrum-s2-composition`, `spectrum-component-guidance`, `spectrum-content-design`, the selected implementation skill `react-spectrum-2` or `spectrum-web-components`, and `spectrum-visual-review`) own the Spectrum layer only for surfaces that explicitly adopt it, and do not combine with `tob-*` or `toc-*` on the same surface; `react-aria-accessibility` supplies accessible behavior for custom React controls and a project that explicitly chooses it, not a competing visual layer. Light brand and dark fallback are not competing brands, and engineering must not infer either one from default component-library values.
 - There is one token owner per product. This library defines visual roles, values, and constraints; it does not deliver CSS variables, token JSON, or component specifications. The product names one design-system or visual lead as the sole owner of machine-readable tokens. That owner exports once from the visual source above and records the source skill and section, version or date, derived or overridden items, and contrast acceptance. Engineering, skill authors, and other roles do not issue competing tokens from the same source. If no owner is named, the handoff must say "tokens pending export" and cannot claim visual sign-off.
 - Every exported token includes at least the role name, value, allowed background and state, text or graphics use, and source. Brand substitution changes only brand roles; semantic roles keep their meaning. Readability takes priority when decorative choices conflict, and derived values are recalculated before entering the token table. Brand inputs, derivation, and conflict rules remain in each visual family's brand guidance. Default values are team baselines, not platform mandates.
 
@@ -155,6 +173,8 @@ Each `SKILL.md` names the related skills it expects. When a rule explicitly hand
 Skills distinguish official platform requirements from team-chosen baselines and show their sources where a rule depends on a standard. Those references are guidance, not a claim of certification.
 
 The six Material Symbols Outlined SVG examples in `skills/design/ui/app-visual-roles-and-icons/assets/open-resources/` are third-party assets under Apache License 2.0. Their source URLs and license are recorded in [`SOURCE.md`](skills/design/ui/app-visual-roles-and-icons/assets/open-resources/SOURCE.md). Proprietary Apple HIG screenshots are not included.
+
+The Spectrum and React Aria skills are original summaries linked to official documentation; no Adobe code or assets are bundled.
 
 ## Generate and validate the index
 

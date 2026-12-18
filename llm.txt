@@ -1,6 +1,6 @@
 # USEAI Skills
 
-> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, plus the engineering rules that carry a change from planning through verification and delivery.
+> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), plus the engineering rules that carry a change from planning through verification and delivery.
 
 ## ToB visual skills (enterprise PC Web)
 
@@ -39,6 +39,17 @@
 - [web-responsive-and-input](skills/design/ui/web-responsive-and-input/SKILL.md): Responsive breakpoints and layouts for touch, mouse and hybrid devices.
 - [web-permissions-and-trust](skills/design/ui/web-permissions-and-trust/SKILL.md): Role and browser-capability permissions, safe error copy, user control and trust.
 - [web-review-and-handoff](skills/design/ui/web-review-and-handoff/SKILL.md): Web review flow, P0 checklist, evidence and the one-page handoff.
+
+## Spectrum and React Aria skills (Adobe UI)
+
+- [spectrum-design-foundations](skills/design/ui/spectrum-design-foundations/SKILL.md): Spectrum 2 visual rules: attention hierarchy, color and gray roles, typography, spacing, states, border/rounding/elevation values, and design-data tokens.
+- [spectrum-s2-composition](skills/design/ui/spectrum-s2-composition/SKILL.md): Spectrum 2 composition: app frame, navigation, content areas, containers, component spacing and density, internationalization, icons, illustrations, and brand.
+- [spectrum-component-guidance](skills/design/ui/spectrum-component-guidance/SKILL.md): Spectrum 2 component choice and contracts: actions, collections, navigation, forms, dates, color, overlays, feedback, imagery, and the AI interface family.
+- [spectrum-content-design](skills/design/ui/spectrum-content-design/SKILL.md): Spectrum UX content: voice and tone, grammar and mechanics, error writing, onboarding, readability, inclusive language, link text, and alt text.
+- [react-spectrum-2](skills/design/ui/react-spectrum-2/SKILL.md): React Spectrum 2 implementation: builds, Provider and routing, component families, selection/data/forms contracts, style macro, icons, tests, migration, and AI package.
+- [spectrum-web-components](skills/design/ui/spectrum-web-components/SKILL.md): Spectrum Web Components Gen 2: the @adobe/spectrum-wc preview package, per-component imports, theme classes, component map, consumer accessibility attributes, and customization.
+- [react-aria-accessibility](skills/design/ui/react-aria-accessibility/SKILL.md): Accessible behavior with React Aria: component families and hooks, keyboard and focus, forms and validation, overlays, collections, drag and drop, styling, testing, SSR, and internationalization.
+- [spectrum-visual-review](skills/design/ui/spectrum-visual-review/SKILL.md): Evidence-based review for a Spectrum 2 surface (React Spectrum 2 or Web Components Gen 2): severity, visual/composition/component/content checks, acceptance, and handoffs.
 
 ## Motion and gesture skills
 

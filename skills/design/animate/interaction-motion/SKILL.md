@@ -1,9 +1,9 @@
 ---
 name: interaction-motion
-description: "Define and review purposeful interaction motion for App and Web, covering feedback, continuity, interruptibility, waiting and route transitions, timing ownership, reduced motion, and safe autoplay; use when specifying, implementing, or auditing animations, transitions, or loading motion."
+description: "Define and review purposeful interaction motion for App and Web, covering feedback, continuity, interruptibility, waiting and route transitions, timing ownership, reduced motion, safe autoplay, and the Adobe Spectrum 2 motion reference; use when specifying, implementing, or auditing animations, transitions, or loading motion."
 metadata:
   author: "devcui"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 # Interaction Motion
 
@@ -32,7 +32,18 @@ metadata:
 
 ## Timing and easing ownership
 
-- Reuse the existing design system and platform transitions or spring curves; do not invent durations, curves, or spring parameters. Web defines behavior and purpose only, delegates rhythm and curves to the existing design system, and publishes no millisecond values. App guidance leaves curves and durations to design systems and engineering and asks for qualitative intent such as fast, medium, or slow, interruptible, and gesture-following. Material presets describe feel preferences, not numeric tokens.
+- Reuse the existing design system and platform transitions or spring curves; do not invent durations, curves, or spring parameters. Web defines behavior and purpose and delegates rhythm and curves to the selected design system. This skill holds one attributed design-system numeric reference, the Spectrum 2 starting values below; use it only when the product has adopted Spectrum 2. App guidance leaves curves and durations to design systems and engineering and asks for qualitative intent such as fast, medium, or slow, interruptible, and gesture-following. Material presets describe feel preferences, not numeric tokens.
+
+### Spectrum 2 motion reference
+
+For a product that has explicitly adopted Adobe Spectrum 2, use this official [Spectrum Motion fundamentals](https://spectrum.adobe.com/foundations/motion/motion-fundamentals) reference. Adobe presents the duration and easing combinations as a suggested starting point for refining the feel, not as hard pass/fail thresholds or an accessibility requirement.
+
+- Tone down or slow motion that needs explanation: animate only the properties needed for the change. Fade opacity together with a small scale or position change; scale from about 95% to full, never from 0%; move from the element's origin; use rotation sparingly.
+- Use duration by attention and frequency: low-attention local feedback such as hover, press, toggle, or selection takes 0-160ms; medium attention such as tooltips, menus, popovers, and accordions takes 160-220ms; high attention such as dialogs, panels, and layout changes takes 220-500ms. Reserve more than 500ms for expressive brand moments, illustrations, or iconography, not ordinary interface transitions. Use the shorter end for frequent actions and exits.
+- Suggested easing: entering or responsive feedback uses ease-out `cubic-bezier(0, 0, 0.4, 1)` around 220ms; exit or dismissal uses ease-in `cubic-bezier(0.5, 0, 1, 1)` around 190ms; movement between on-screen states uses ease-in-out `cubic-bezier(0.45, 0, 0.4, 1)` around 300ms. Use linear for constant motion such as indeterminate progress. Native apps use their platform spring tuned to settle without visible bounce.
+- **Reduced motion and flashing safeguards:** respect both the OS reduced-motion setting and an in-app reduced-motion option; the app setting applies to motion already running. Replace displacement/scaling with a simple fade when that still communicates the change, do not cover content or use parallax under reduced motion, and preserve critical feedback; reduced motion does not always mean zero motion. Never let anything flash more than **3 times in any one-second period**, and do not pulse or flash saturated red, including error states. Motion that starts automatically and lasts more than **5 seconds** needs a pause, stop, or hide control. Any looping motion needs a finite time/repetition limit and a stable fallback with explanation/action; an interrupted or failed animation resolves to a stable state. Long generative or loading waits must offer a way out. These are Adobe's published accessibility rules, not the optional timing suggestions above.
+- **Enter, exit, and interruption:** use quick-settling entrances and ease-in exits; use ease-in-out for collapsing or returning elements near their origin. Anchor entrance to the opener or docked edge and reverse that path on exit. Animate only properties that change. Motion must be interruptible: retarget from the element's current position/state; do not jump, reset, or block the next action. Keep hover, press, focus, toggle, validation, and drag microinteractions short, small, and tied to that interaction; Adobe gives no extra numeric table for them.
+- **Choreography:** let one element or group lead each interaction. Parts of the same unit move simultaneously; use sequence only where cause or order requires it, and do not delay an action the user can already take. Stagger is short and bounded, with shorter delays for long lists. Under reduced motion, replace stagger with one simultaneous fade that preserves grouping and order. Adobe publishes no numeric stagger or per-element delay; do not invent one.
 
 ## Reduced motion
 
@@ -42,7 +53,7 @@ metadata:
 
 ## Autoplay, pause, and safety
 
-- Avoid rapid flashing, continuous automatic loops, and strong scaling. Necessary animation provides pause or an off switch; games and video follow applicable flash and frame-rate readability requirements; key feedback also has a non-animated alternative. The source rules state no numerical frequency or frame-rate threshold, so do not add one.
+- Avoid rapid flashing, continuous automatic loops, and strong scaling. Necessary animation provides pause or an off switch; games and video follow applicable flash and frame-rate readability requirements; key feedback also has a non-animated alternative. Apart from the attributed Spectrum 2 safeguards above, the general source rules state no numerical frequency or frame-rate threshold, so do not add one; WCAG 2.2 flashing limits always apply.
 - Autoplay, carousels, and animations must be pausable, stoppable, or hideable and respect the reduced-motion preference; flashing content must not cause danger. For nonessential sound controls and audio alternatives, use `gesture-haptics-and-sound`.
 - Do not let important tasks auto-dismiss on an unexplained countdown. Where a time limit is necessary, let users extend, pause, or disable it.
 
@@ -59,6 +70,7 @@ metadata:
 - `web-keyboard-focus-and-dialogs`: Web keyboard paths and focus handling; `web-accessibility-and-themes`: accessibility baseline, themes, and contrast.
 - `gesture-haptics-and-sound`: standard and custom gestures, gesture feedback, haptics, and sound; `app-layout-and-touch` and `web-responsive-and-input`: target sizes and responsive layout.
 - `app-review-and-handoff`, `web-review-and-handoff`, `testing-strategy`, `ui-evidence-and-recheck`: review, testing, and evidence. `code-clarity-and-types`: implementation; `async-state-and-retries`: async task behavior.
+- `spectrum-design-foundations`, `spectrum-s2-composition`, `react-spectrum-2`, `spectrum-visual-review`: when a product has adopted Adobe Spectrum, this skill owns its motion reference and acceptance as well as the general motion rules above.
 
 ## Sources
 
@@ -68,5 +80,6 @@ metadata:
 - [Android Predictive back design](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back.md.txt).
 - [Xiaomi HyperOS large-screen app UX standard](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=2040), updated 2025-07-31.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [ARIA APG: Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+- [Spectrum 2 Motion fundamentals](https://spectrum.adobe.com/foundations/motion/motion-fundamentals), [Motion accessibility](https://spectrum.adobe.com/foundations/motion/motion-accessibility), [Motion behaviors](https://spectrum.adobe.com/foundations/motion/motion-behaviors), and [Choreography](https://spectrum.adobe.com/foundations/motion/choreography), read 2026-12-18.
 
-Research baseline: 2026-12-18 (Asia/Shanghai). This fragment consolidates App and Web guidance into one motion home; the official references support the named rules, while general design advice is a synthesis and not a claim of verbatim platform law. Web uses WCAG 2.2 AA as its minimum accessibility baseline; this is not legal advice, and higher contractual or regulatory requirements prevail. Platform guidance is a design translation: recheck target OS and browser versions before release. The source rules reproduced here provide no numeric motion-duration, easing-curve, or flashing/frame-rate thresholds; none were added.
+Research baseline: 2026-12-18 (Asia/Shanghai). This fragment consolidates App and Web guidance into one motion home; the official references support the named rules, while general design advice is a synthesis and not a claim of verbatim platform law. Web uses WCAG 2.2 AA as its minimum accessibility baseline; this is not legal advice, and higher contractual or regulatory requirements prevail. Platform guidance is a design translation: recheck target OS and browser versions before release. Apart from the explicitly attributed Spectrum 2 starting values and accessibility safeguards above, the source rules reproduced here provide no numeric motion-duration, easing-curve, stagger, or flashing/frame-rate thresholds; none were added.

@@ -1,6 +1,9 @@
 ---
 name: app-platform-adaptation
 description: "Adapt native app and mini-program experiences to iOS and iPadOS, Android and Material 3, HarmonyOS, Samsung One UI, Xiaomi HyperOS, and WeChat mini-program conventions, thresholds, system behaviors, and device differences."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App platform adaptation

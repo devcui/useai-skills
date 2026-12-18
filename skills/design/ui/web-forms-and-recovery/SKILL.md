@@ -1,6 +1,9 @@
 ---
 name: web-forms-and-recovery
 description: "Design or review Web form labels, hints, input behavior, validation timing, accessible errors, draft preservation, duplicate-submission protection, and irreversible-action safeguards; use when specifying or auditing forms and recovery paths in browser interfaces."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web forms and recovery

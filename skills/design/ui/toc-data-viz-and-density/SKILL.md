@@ -1,6 +1,9 @@
 ---
 name: toc-data-viz-and-density
 description: "Specifies light-theme ToC consumer mobile chart colors, axes, marks, labels, whitespace, and Standard, Relaxed, and Immersive density modes; use it when designing or reviewing data visualizations or choosing layout density for App or H5 visuals."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Data Visualization and Density for ToC Consumer Mobile

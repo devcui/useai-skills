@@ -1,6 +1,9 @@
 ---
 name: app-experience-foundations
 description: "Guide native app experience decisions across iOS, iPadOS, Android, HarmonyOS, and WeChat mini-programs, covering constraints, priorities, workflow, design principles, HIG navigation, information architecture, presentation, and search; use when planning, reviewing, or evaluating App structure and core interaction."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App experience foundations

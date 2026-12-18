@@ -1,6 +1,9 @@
 ---
 name: web-tables-and-filters
 description: "Design or review dense Web data tables, sorting, filtering, pagination, selection, bulk actions, and overflow behavior; use when tabular data in PC admin, SaaS, or analytics work must remain readable and operable with keyboard, screen reader, narrow viewports, and compact density."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web tables and filters

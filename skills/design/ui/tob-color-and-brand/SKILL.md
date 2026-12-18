@@ -1,6 +1,9 @@
 ---
 name: tob-color-and-brand
 description: "Use when designing or reviewing the light-only ToB visual baseline for enterprise PC Web, admin, analytics, operations, and SaaS interfaces, covering scope and handoffs, visual principles, brand and imagery, color roles and revised values, pairing, area budgets, and accent limits."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # ToB Color and Brand: Light Visual Baseline

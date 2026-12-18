@@ -1,6 +1,9 @@
 ---
 name: app-layout-and-touch
 description: "Design app layouts that stay usable across phones, tablets, foldables, and resizable windows, covering spacing, safe areas, touch targets, thumb reach, window size classes, large text, rotation, and hardware input."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App layout and touch

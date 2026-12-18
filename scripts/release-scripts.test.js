@@ -27,7 +27,7 @@ async function writeSkill(root, relativeDirectory, name) {
   await mkdir(directory, { recursive: true });
   await writeFile(
     path.join(directory, 'SKILL.md'),
-    `---\nname: ${name}\ndescription: "Use when testing ${name}."\n---\n\n# ${name}\n\n## Related skills\n\n- No other fixtures.\n`,
+    `---\nname: ${name}\ndescription: "Use when testing ${name}."\nmetadata:\n  author: "test-author"\n  version: "1.0.0"\n---\n\n# ${name}\n\n## Related skills\n\n- No other fixtures.\n`,
     'utf8',
   );
 }

@@ -1,6 +1,9 @@
 ---
 name: web-keyboard-focus-and-dialogs
 description: "Specify or review keyboard reachability, visible and unobscured focus, pointer targets, modal and non-modal overlays, menus, destructive confirmations, and status notifications in Web interfaces; use when checking task completion without a mouse or designing dialogs, drawers, popovers, and feedback."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web keyboard, focus, and dialogs

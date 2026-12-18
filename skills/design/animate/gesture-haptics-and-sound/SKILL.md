@@ -1,6 +1,9 @@
 ---
 name: gesture-haptics-and-sound
 description: "Define and review App and Web gesture behavior, system-gesture conflicts, accessible gesture alternatives, haptic patterns, and sound feedback; use when designing or auditing tap, long-press, swipe, pinch, drag, double-tap, or custom gestures, haptics, audio cues, or related alternatives."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 # Gesture, Haptics, and Sound
 

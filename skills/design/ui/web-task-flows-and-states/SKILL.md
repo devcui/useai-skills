@@ -1,6 +1,9 @@
 ---
 name: web-task-flows-and-states
 description: "Plan or review task flows, information architecture, navigation, and complete page states for PC Web, admin, SaaS, internal tools, and browser H5; use when framing a Web experience or checking that loading, empty, failure, permission, and submission states are all designed."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web task flows and states

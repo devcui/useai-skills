@@ -1,6 +1,9 @@
 ---
 name: tob-data-viz-and-density
 description: "Use when designing or reviewing ToB data visualization and density for enterprise admin dashboards and analytics, covering categorical, semantic, and continuous palettes; axes, grids, legends, marks, and plot rules; and Standard and Compact mode selection and limits."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # ToB Data Visualization and Density

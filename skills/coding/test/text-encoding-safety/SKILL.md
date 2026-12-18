@@ -1,6 +1,9 @@
 ---
 name: text-encoding-safety
 description: "Use before editing non-ASCII text files or diagnosing garbled text; verify encoding, line endings, diff, and readback, avoid unsafe rewrites, and restore only your own garbled change while preserving evidence and user work."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 # Text Encoding Safety
 

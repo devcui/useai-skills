@@ -16,9 +16,10 @@ const YAML_NON_STRING_NAMES = new Set(['null', 'true', 'false', 'yes', 'no', 'on
 const UNSAFE_SCALAR_PATTERN = /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u;
 const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const MARKDOWN_ENGINE = new MarkdownIt('commonmark').enable('table');
+const REQUIRED_METADATA_FIELDS = ['author', 'version'];
 
 /**
- * @typedef {{ name: string, description: string, relativePath: string }} Skill
+ * @typedef {{ name: string, description: string, metadata: Record<string, string>, relativePath: string }} Skill
  * @typedef {{ name: string, description: string, relativePath: string }} CatalogEntry
  * @typedef {{ heading: string, entries: CatalogEntry[] }} CatalogGroup
  * @typedef {{ title: string, description: string, groups: CatalogGroup[] }} ReadmeCatalog
@@ -106,6 +107,21 @@ export function parseName(rawValue, relativePath) {
 }
 
 /**
+ * @param {string} line
+ * @param {string} relativePath
+ * @param {string} context
+ * @returns {{ key: string, value: string }}
+ */
+function parseKeyValue(line, relativePath, context) {
+  const separatorIndex = line.indexOf(':');
+  const key = separatorIndex === -1 ? '' : line.slice(0, separatorIndex);
+  if (!separatorIndex || !FIELD_PATTERN.test(key)) {
+    throw new SkillFormatError(`${relativePath}: invalid ${context} line: ${JSON.stringify(line)}`);
+  }
+  return { key, value: line.slice(separatorIndex + 1) };
+}
+
+/**
  * @param {string} text
  * @param {string} relativePath
  * @returns {Skill}
@@ -116,25 +132,48 @@ export function parseSkillText(text, relativePath) {
   const closingIndex = lines.indexOf('---', 1);
   if (closingIndex === -1) throw new SkillFormatError(`${relativePath}: frontmatter is missing its closing ---`);
   const fields = new Map();
+  let metadata = null;
   for (const line of lines.slice(1, closingIndex)) {
-    const separatorIndex = line.indexOf(':');
-    const key = separatorIndex === -1 ? '' : line.slice(0, separatorIndex);
-    if (!separatorIndex || !FIELD_PATTERN.test(key)) {
-      throw new SkillFormatError(`${relativePath}: invalid frontmatter line: ${JSON.stringify(line)}`);
+    if (line.startsWith('  ')) {
+      if (metadata === null) {
+        throw new SkillFormatError(`${relativePath}: unexpected indented frontmatter line: ${JSON.stringify(line)}`);
+      }
+      const { key, value } = parseKeyValue(line.slice(2), relativePath, 'metadata');
+      if (metadata.has(key)) throw new SkillFormatError(`${relativePath}: duplicate metadata field '${key}'`);
+      metadata.set(key, parseScalar(value, relativePath, `metadata.${key}`));
+      continue;
     }
+    const { key, value } = parseKeyValue(line, relativePath, 'frontmatter');
     if (fields.has(key)) {
       throw new SkillFormatError(`${relativePath}: duplicate frontmatter field '${key}'`);
     }
-    const value = line.slice(separatorIndex + 1);
+    if (key === 'metadata') {
+      if (value.trim()) {
+        throw new SkillFormatError(`${relativePath}: frontmatter field 'metadata' must be a two-space-indented block mapping`);
+      }
+      metadata = new Map();
+      fields.set(key, metadata);
+      continue;
+    }
     fields.set(key, key === 'name' ? parseName(value, relativePath) : parseScalar(value, relativePath, key));
   }
-  if ([...fields.keys()].join(',') !== 'name,description') {
-    throw new SkillFormatError(`${relativePath}: frontmatter must contain only name and description in that order`);
+  if ([...fields.keys()].join(',') !== 'name,description,metadata') {
+    throw new SkillFormatError(`${relativePath}: frontmatter must contain name, description, and metadata in that order`);
+  }
+  for (const field of REQUIRED_METADATA_FIELDS) {
+    if (!metadata.has(field)) {
+      throw new SkillFormatError(`${relativePath}: frontmatter metadata is missing required field '${field}'`);
+    }
   }
   if (!lines.slice(closingIndex + 1).join('\n').trim()) {
     throw new SkillFormatError(`${relativePath}: skill body is empty`);
   }
-  return { name: fields.get('name'), description: fields.get('description'), relativePath };
+  return {
+    name: fields.get('name'),
+    description: fields.get('description'),
+    metadata: Object.fromEntries(metadata),
+    relativePath,
+  };
 }
 
 /** @param {string} directoryPath @returns {Promise<string[]>} */

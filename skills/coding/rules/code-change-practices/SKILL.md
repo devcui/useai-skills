@@ -1,6 +1,9 @@
 ---
 name: code-change-practices
 description: "Use when planning or making code changes, choosing or installing dependencies, documenting code, or organizing modules; covers modern project manifests, project-environment installs, dependency reuse, code as primary documentation, no duplicate docs, reading current sources, business-concern modularity, minimal scoped changes, and matching repository style."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Code Change Practices

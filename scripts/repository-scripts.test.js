@@ -10,6 +10,7 @@ import {
   parseName,
   parseReadmeCatalog,
   parseScalar,
+  parseSkillText,
 } from './generate-llm-txt.js';
 import { extractMarkdownDestinations, validateRepository } from './validate-skills.js';
 
@@ -24,7 +25,7 @@ async function writeSkill(root, relativeDirectory, name, rawDescription) {
   await mkdir(directory, { recursive: true });
   await writeFile(
     path.join(directory, 'SKILL.md'),
-    `---\nname: ${name}\ndescription: ${rawDescription}\n---\n\n# Example\n\n## Related skills\n\n- No other fixtures.\n`,
+    `---\nname: ${name}\ndescription: ${rawDescription}\nmetadata:\n  author: "test-author"\n  version: "1.0.0"\n---\n\n# Example\n\n## Related skills\n\n- No other fixtures.\n`,
     'utf8',
   );
 }
@@ -103,6 +104,57 @@ test('escaped line separators controls and surrogates are rejected', () => {
   for (const escaped of ['\\n', '\\u2028', '\\u0085', '\\u0000', '\\ud800']) {
     assert.throws(() => parseScalar(`"Safe prefix ${escaped} suffix"`, 'x', 'description'), SkillFormatError, escaped);
   }
+});
+
+test('skill metadata is a two-space-indented string map with required author and version', () => {
+  const skill = parseSkillText(
+    '---\nname: example-skill\ndescription: "Use when testing metadata."\nmetadata:\n  author: "Example Author"\n  version: "1.2.3"\n  team: "Platform"\n---\n\n# Example\n',
+    'skills/example-skill/SKILL.md',
+  );
+  assert.deepEqual(skill, {
+    name: 'example-skill',
+    description: 'Use when testing metadata.',
+    metadata: { author: 'Example Author', version: '1.2.3', team: 'Platform' },
+    relativePath: 'skills/example-skill/SKILL.md',
+  });
+
+  const valid = '---\nname: example-skill\ndescription: "Use when testing metadata."\nmetadata:\n  author: "Example Author"\n  version: "1.2.3"\n---\n\n# Example\n';
+  assert.throws(
+    () => parseSkillText(valid.replace('metadata:\n  author: "Example Author"\n  version: "1.2.3"\n', ''), 'x'),
+    /frontmatter must contain name, description, and metadata in that order/,
+  );
+  for (const field of ['author', 'version']) {
+    assert.throws(
+      () => parseSkillText(valid.replace(`  ${field}: `, '  ignored: '), 'x'),
+      new RegExp(`frontmatter metadata is missing required field '${field}'`),
+    );
+  }
+  for (const [broken, pattern] of [
+    [valid.replace('metadata:\n', 'metadata: Example\n'), /must be a two-space-indented block mapping/],
+    [valid.replace('  author: "Example Author"\n', '  author: Example Author\n'), /must be a double-quoted JSON string/],
+    [valid.replace('  author: "Example Author"\n', '    author: "Example Author"\n'), /invalid metadata line/],
+    [valid.replace('  author: "Example Author"\n', '  author: "Example Author"\n  author: "Other"\n'), /duplicate metadata field 'author'/],
+    [valid.replace('  author: "Example Author"\n', ''), /missing required field 'author'/],
+    [valid.replace('  author: "Example Author"\n', '  author: "Example Author"\n  version: "2.0.0"\n'), /duplicate metadata field 'version'/],
+  ]) {
+    assert.throws(() => parseSkillText(broken, 'x'), pattern);
+  }
+});
+
+test('the skill template stays parseable and validation rejects missing metadata', async (t) => {
+  const template = parseSkillText(
+    await readFile(new URL('../templates/SKILL.md', import.meta.url), 'utf8'),
+    'templates/SKILL.md',
+  );
+  assert.deepEqual(template.metadata, { author: 'your-github-handle', version: '1.0.0' });
+
+  const root = await makeRoot(t);
+  await makeValidatedLibrary(root);
+  const skillPath = path.join(root, 'skills/design/ui/zeta-skill/SKILL.md');
+  const text = await readFile(skillPath, 'utf8');
+  await writeFile(skillPath, text.replace('metadata:\n  author: "test-author"\n  version: "1.0.0"\n', ''), 'utf8');
+  const result = await validateRepository(root);
+  assert.ok(result.errors.includes('skills/design/ui/zeta-skill/SKILL.md: frontmatter must contain name, description, and metadata in that order'));
 });
 
 test('README headings tables and link labels provide the generated index', async (t) => {
@@ -409,7 +461,7 @@ test('validateRepository checks directory names, description limits, related hea
   await makeValidatedLibrary(relatedRoot);
   await writeFile(
     path.join(relatedRoot, 'skills/design/ui/zeta-skill/SKILL.md'),
-    '---\nname: zeta-skill\ndescription: "Use when checking zeta."\n---\n\n# Example\n\n```markdown\n## Related skills\n```\n',
+    '---\nname: zeta-skill\ndescription: "Use when checking zeta."\nmetadata:\n  author: "test-author"\n  version: "1.0.0"\n---\n\n# Example\n\n```markdown\n## Related skills\n```\n',
     'utf8',
   );
   assert.ok((await validateRepository(relatedRoot)).errors.includes(

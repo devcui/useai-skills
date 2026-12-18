@@ -1,6 +1,9 @@
 ---
 name: tob-visual-review
 description: "Use when reviewing or specifying ToB visual design for enterprise PC Web and admin interfaces, covering rule priority, conflict resolution, per-screen limits, the complete pre-delivery self-check, and official-source provenance."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # ToB Visual Review: Precedence, Limits, and Self-Check

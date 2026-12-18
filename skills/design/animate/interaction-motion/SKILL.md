@@ -1,6 +1,9 @@
 ---
 name: interaction-motion
 description: "Define and review purposeful interaction motion for App and Web, covering feedback, continuity, interruptibility, waiting and route transitions, timing ownership, reduced motion, and safe autoplay; use when specifying, implementing, or auditing animations, transitions, or loading motion."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 # Interaction Motion
 

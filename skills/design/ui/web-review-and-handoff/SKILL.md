@@ -1,6 +1,9 @@
 ---
 name: web-review-and-handoff
 description: "Run a Web experience review and prepare its handoff and source record; use when auditing a browser interface, defining P0 blockers, collecting before-and-after evidence, or handing design, accessibility, implementation, and unverified items to another team."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web review and handoff

@@ -1,6 +1,9 @@
 ---
 name: web-responsive-and-input
 description: "Design or review responsive Web layouts and touch, mouse, keyboard, and hybrid input behavior, including narrow viewports, viewport and soft-keyboard constraints, target sizes, and gesture alternatives; use when specifying breakpoints, adaptive layouts, or multi-input browser experiences."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Responsive layouts and input

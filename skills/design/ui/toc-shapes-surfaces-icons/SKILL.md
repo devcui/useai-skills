@@ -1,6 +1,9 @@
 ---
 name: toc-shapes-surfaces-icons
 description: "Specifies light-theme ToC consumer mobile radii, strokes, elevation, surface materials, and iconography, with exact tiers, limits, and usage rules; use it when choosing or reviewing shapes, materials, depth, or icons in App or H5 visuals."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Shapes, Surfaces, and Icons for ToC Consumer Mobile

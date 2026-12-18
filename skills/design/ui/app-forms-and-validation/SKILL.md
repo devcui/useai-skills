@@ -1,6 +1,9 @@
 ---
 name: app-forms-and-validation
 description: "Write clear app content and design data entry, selection controls, keyboards, validation, error handling, and recovery so users enter less, understand mistakes, and never lose their input; use when creating or reviewing mobile forms and UI copy."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App forms and validation

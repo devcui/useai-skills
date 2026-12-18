@@ -1,6 +1,9 @@
 ---
 name: tob-typography-and-layout
 description: "Use when designing or reviewing ToB typography and layout for enterprise PC Web and admin interfaces, covering font families and weights, type scale, line height and tracking, paragraphs and alignment, CJK-Latin typography, spacing, margins, containers, and grids."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # ToB Typography and Layout

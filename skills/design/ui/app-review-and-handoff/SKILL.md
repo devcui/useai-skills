@@ -1,6 +1,9 @@
 ---
 name: app-review-and-handoff
 description: "Review app experiences and prepare one-page design handoffs with an anti-pattern fix guide, P0, P1, and P2 severity triage, content, state, accessibility, privacy and platform checklists, three release questions, and an evidence template."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App review and handoff

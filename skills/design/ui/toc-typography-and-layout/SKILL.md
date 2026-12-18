@@ -1,6 +1,9 @@
 ---
 name: toc-typography-and-layout
 description: "Specifies the light-theme ToC consumer mobile typography, spacing, grid, and surface-whitespace system, including font stacks, type scale, line breaking, numeric formatting, units, and the spacing ladder; use it when setting or reviewing type and layout for App or H5 visuals."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Typography and Layout for ToC Consumer Mobile

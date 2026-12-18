@@ -1,6 +1,9 @@
 ---
 name: toc-visual-review
 description: "Provides the light-theme ToC consumer mobile visual rule priority, hard budgets, conflict resolution, concise pre-delivery self-check, and official source caveats; use it when resolving visual tradeoffs or reviewing a delivered page or visual proposal."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Visual Review for ToC Consumer Mobile

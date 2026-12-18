@@ -1,6 +1,9 @@
 ---
 name: ui-evidence-and-recheck
 description: "Use when capturing UI evidence or rechecking an accepted interface review finding to record a reproducible failing baseline, collect current-build evidence suited to the claim, and compare before and after under the same conditions."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 # UI Evidence and Baseline Recheck
 

@@ -1,6 +1,9 @@
 ---
 name: web-accessibility-and-themes
 description: "Design or audit Web accessibility and theme behavior, including HTML semantics, ARIA, non-color cues, contrast, zoom and reflow, readable states, real screen-reader checks, timing, distraction, dark mode, high contrast, forced colors, and reduced transparency; use when specifying or reviewing inclusive Web UI."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web accessibility and themes

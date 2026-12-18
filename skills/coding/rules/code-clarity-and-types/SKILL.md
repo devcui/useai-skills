@@ -1,6 +1,9 @@
 ---
 name: code-clarity-and-types
 description: "Use when writing, reviewing, or modifying code for clarity and type safety; covers priorities, Clean Code, simplicity, explicit parameters, functions, types, imports, purity, comments, and the inputs, outputs, and fallback for accepted design, accessibility, privacy, and irreversible-operation requirements."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Code Clarity and Types

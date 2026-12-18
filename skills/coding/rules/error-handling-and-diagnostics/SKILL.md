@@ -1,6 +1,9 @@
 ---
 name: error-handling-and-diagnostics
 description: "Use when writing, reviewing, or modifying error handling, retry behavior, user-facing error messages, or diagnostic logging; covers explicit typed errors, no silent swallowing, actionable messages, root-cause fixes, accepted-scope protections that are not speculative fallbacks, safe user-visible messages, allowlisted structured server logs, no raw payload logging by default, and the retry-policy boundary."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Error Handling and Diagnostics

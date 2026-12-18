@@ -1,6 +1,9 @@
 ---
 name: tob-surfaces-and-icons
 description: "Use when designing or reviewing ToB surfaces and iconography for enterprise PC Web and admin interfaces, covering shape, radii, borders, shadows and elevation, solid and floating surfaces, material exceptions, and icon sizing, style, color, alignment, and semantics."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # ToB Surfaces and Icons

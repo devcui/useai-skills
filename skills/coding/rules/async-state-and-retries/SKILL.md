@@ -1,6 +1,9 @@
 ---
 name: async-state-and-retries
 description: "Use when implementing or debugging user-facing async task state, progress and countdowns, request retries, polling for remote tasks, task ordering, subscriptions, caches, or query refresh; covers real remote progress, countdown expiry, honest terminal and unknown states, bounded retries, idempotency, cancellation, polling, state identity, targeted refresh, deduplication, and cache freshness."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Async State and Retries

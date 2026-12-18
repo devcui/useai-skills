@@ -1,6 +1,9 @@
 ---
 name: testing-strategy
 description: "Use when choosing, running, or reviewing tests, builds, type checks, or validation after code changes to select the least costly effective layer, set the validation cadence, handle regression automation and real external calls, and report actual outcomes."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 # Testing Strategy
 

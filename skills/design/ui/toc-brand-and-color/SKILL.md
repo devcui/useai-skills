@@ -1,6 +1,9 @@
 ---
 name: toc-brand-and-color
 description: "Defines the light-theme ToC consumer mobile brand, imagery, and color system, including brand signatures, palette values, tested contrast, and color proportions; use it as an optional finishing brand layer for App or H5 visual decisions, not as a complete web or native App experience guide."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Brand and Color for ToC Consumer Mobile

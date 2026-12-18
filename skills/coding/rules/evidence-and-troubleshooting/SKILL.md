@@ -1,6 +1,9 @@
 ---
 name: evidence-and-troubleshooting
 description: "Use when verifying claims about current code, runtime state, external facts or standards, citing evidence, validating rendered UI evidence, or diagnosing failing pages, APIs, resources, 404s, caches, timeouts, deployments or logs; covers current-source checks, conditional screenshots and DOM measurements, correcting measurement conflicts, and layered external-resource diagnosis."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Evidence and Troubleshooting

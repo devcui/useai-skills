@@ -1,6 +1,9 @@
 ---
 name: app-feedback-and-states
 description: "Design app feedback and every page state, including loading, skeletons, empty and error views, offline and partial success, undo, notifications, widgets, and discoverability; use when building or reviewing visible interface states and response behavior."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App feedback and states

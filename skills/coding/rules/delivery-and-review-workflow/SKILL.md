@@ -1,6 +1,9 @@
 ---
 name: delivery-and-review-workflow
 description: "Use for multi-step repository work: scoping, comparing accepted contracts with agent or reviewer proposals, one-pass delivery, ownership boundaries, execution discipline, subagent integration, review-to-fix-to-recheck loops, blockers, commit rules, and diffs; covers repository and AGENTS.md inspection, user-owned decisions, evidence boundaries, and uncommitted changes."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Delivery and Review Workflow

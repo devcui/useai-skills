@@ -1,6 +1,9 @@
 ---
 name: web-permissions-and-trust
 description: "Design or review role and browser-capability permissions, denial recovery, consent and revocation, safe user-facing errors, user control, and consistent destructive actions in Web interfaces; use when an experience requests access, handles restricted or expired sessions, or needs trustworthy recovery copy."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # Web permissions and trust

@@ -1,6 +1,9 @@
 ---
 name: app-visual-roles-and-icons
 description: "Define and review app visual semantics for typography, color, materials, icons, imagery, and brand, including the App light fallback and shared App/Web/H5 dark, high-contrast, and reduced-transparency fallback roles."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App visual roles and icons

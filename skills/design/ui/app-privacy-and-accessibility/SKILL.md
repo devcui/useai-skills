@@ -1,6 +1,9 @@
 ---
 name: app-privacy-and-accessibility
 description: "Design and review app permissions, privacy, data protection, and accessibility, covering purpose strings, denial alternatives, screen readers, contrast, text scaling, motor, hearing, cognitive, and situational needs with an acceptance matrix."
+metadata:
+  author: "devcui"
+  version: "1.0.0"
 ---
 
 # App privacy and accessibility

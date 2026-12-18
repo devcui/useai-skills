@@ -22,18 +22,22 @@ Thank you for improving USEAI. The library is a set of focused instructions for 
 Skills live under `skills/` in a directory named after the skill, for example `skills/design/ui/tob-visual-review/SKILL.md`.
 
 - `<name>` is lowercase kebab-case starting with a letter, at most 64 characters, and must exactly match the `name` field and its directory.
-- Frontmatter has exactly two flat fields, in this order: `name` and `description`. Write `name` as an unquoted lowercase kebab-case identifier; it must not be a YAML null or boolean word such as `null`, `true`, or `off`. Write `description` as a single-line, double-quoted JSON string. Plain and single-quoted descriptions are rejected so YAML and JSON consumers read the same text. No flow collections, anchors, block scalars, nested YAML, optional fields, HTML comments or extra keys.
+- Frontmatter has three fields, in this order: `name`, `description`, and `metadata`. Write `name` as an unquoted lowercase kebab-case identifier; it must not be a YAML null or boolean word such as `null`, `true`, or `off`. Write `description` as a single-line, double-quoted JSON string. Plain and single-quoted descriptions are rejected so YAML and JSON consumers read the same text.
+- `metadata` is the optional Agent Skills string map used here as a required field. It is a two-space-indented block of `key: value` lines, and every value is a single-line, double-quoted JSON string. Every skill must include `author` and `version`; additional string keys are allowed. The values record the skill author and the skill's own content version, independently of the npm package version. Plain values, flow collections, anchors, block scalars, HTML comments, differently indented lines and extra top-level fields are rejected. See the [Agent Skills specification](https://agentskills.io/specification).
 - `description` is a single English sentence of at most 500 characters. State the outcome and the task triggers so an agent can choose it before reading the body.
 - Use Markdown headings and short sections. Keep the skill focused; move large supporting material to the owning skill's `references/` directory or an asset folder only when it is truly needed on demand.
 - Use backticked skill names for related skills, not fragile long relative paths. Every skill includes a `## Related skills` section. The validator checks that section, rejects CJK characters in checked Markdown, text, and SVG files, and checks local Markdown links in root documents and skill files. The CJK check is not a general language classifier.
 - Do not add per-directory `meta.json` files, rank numbers or sorting fields. The skill's metadata is its `SKILL.md` frontmatter. The catalog is [README.md](README.md): its level-one heading and introduction supply the index title and description, top-level level-two and level-three section headings supply group titles, and each skill table row supplies the link label, linked path and one-line description for `llm.txt`. Group and bullet order simply follow README section and row order. Add, rename or regroup a skill by updating its directory and the matching README row together. When a skill's scope, triggers or frontmatter description changes, update its README row summary in the same change and rerun `npm run generate`. The scripts contain no category list, skill list or rank table.
 
-Minimal shape:
+The [skill template](templates/SKILL.md) has the minimal shape:
 
 ```markdown
 ---
 name: example-skill-name
 description: "Use when ...; covers ... and hands ... to the owning skill."
+metadata:
+  author: "your-github-handle"
+  version: "1.0.0"
 ---
 
 # Example Skill Name
@@ -49,8 +53,8 @@ description: "Use when ...; covers ... and hands ... to the owning skill."
 
 ## Adding or editing a skill
 
-1. Choose the smallest existing directory that fits: `design/ui` for UI design and experience families, `design/animate` for motion and gesture, `coding/rules` for coding and delivery rules, or `coding/test` for testing and evidence procedures. If none fits, explain why in an issue before adding a directory. No metadata file is needed for a new directory.
-2. Create the skill directory with `SKILL.md`, write the English skill and add any local assets it needs. Then add one row for the skill to the matching table in [README.md](README.md), under the heading where it should appear in `llm.txt`. Record third-party asset originals, license and modifications in a `SOURCE.md` in that asset folder, and retain the license text. Do not add proprietary screenshots, paywalled content or unlicensed code.
+1. Choose the smallest existing directory that fits: `design/ui` for UI design and experience families, `design/animate` for motion and gesture, `coding/rules` for coding and delivery rules, or `coding/test` for testing and evidence procedures. If none fits, explain why in an issue before adding a directory. No separate metadata file is needed for a new directory.
+2. Create the skill directory from the [skill template](templates/SKILL.md), rename it to the new skill's name, and update the template's `name`, `description`, `author`, and `version`. Write the English skill and add any local assets it needs. Then add one row for the skill to the matching table in [README.md](README.md), under the heading where it should appear in `llm.txt`. Record third-party asset originals, license and modifications in a `SOURCE.md` in that asset folder, and retain the license text. Do not add proprietary screenshots, paywalled content or unlicensed code.
 3. When a rule moves out of a skill, update the references and related-skill lists in the affected files. Do not leave two owners for the same rule.
 4. With Node.js 22 or newer installed, run these checks from the repository root:
 

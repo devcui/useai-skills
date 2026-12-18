@@ -17,7 +17,8 @@
   },
   "files": [
     "dist/skills",
-    "llm.txt"
+    "llm.txt",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "node scripts/ci/build-package-skills.js",

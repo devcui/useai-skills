@@ -2,7 +2,7 @@ name: Nightly
 
 on:
   schedule:
-    - cron: "0 14 * * *" # 22:00 Asia/Shanghai
+    - cron: "5 14 * * *" # temporary: trigger tonight's run
   workflow_dispatch:
 
 permissions:

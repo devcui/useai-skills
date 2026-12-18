@@ -1,6 +1,6 @@
 # USEAI Skills
 
-USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), plus the engineering rules that carry a change from planning through verification and delivery.
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), the engineering rules that carry a change from planning through verification and delivery, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, CLI workflow, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, and a music-production skill for original instrumental composition, arrangement, rendering, and mastering.
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
@@ -21,7 +21,7 @@ npx skills sync --dry-run -y
 npx skills sync
 ```
 
-The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 45 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
+The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 139 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
@@ -49,6 +49,12 @@ Start with the smallest set of skills that covers the job. For a question or a r
 | Design or review the complete experience of an enterprise PC Web, admin, dashboard, or SaaS interface | `web-task-flows-and-states` | The task-specific `web-*` skills, plus the light visual layer through `tob-visual-review` and its `tob-*` topics |
 | Design or review a complete consumer mobile App | `app-experience-foundations` | The task-specific `app-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and optional light-brand skills from `toc-brand-and-color` onward |
 | Design or review the complete experience of a mobile H5 site or a browser flow used on phones | `web-task-flows-and-states` | The task-specific `web-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and the light visual layer through `toc-visual-review` and its `toc-*` topics |
+| Build or improve a complete game from an idea, or run repeated build, playtest, and polish rounds | `game-loop` | The selected engine skill plus only the discipline, genre, or workflow skills the current step needs; `game-loop` chooses the tools for an open brief, so `router` is not a prerequisite; `web-game-playtest` for a browser build |
+| Route a game-development task when the right engine or specialist is unclear | `router` | The engine skill it selects (for example `godot-gdscript` or `phaser-arcade-physics`), plus a discipline skill such as `game-visuals` only for the related problem; for a focused fix whose owner is already clear, start with that specialist directly |
+| Build, verify, render, or export a parametric 3D model from code, including through an MCP client | `sculta-3d-modeling` | `testing-strategy` for a modeling pipeline; `create-game-assets` only when the mesh feeds game art |
+| Build, operate, or debug a Piral microfrontend app shell, pilet, or feed | `piral-architecture` | `piral-pilets` for pilet code, `piral-development` for the local CLI workflow, and `piral-operations` for deployment and security; add relevant `web-*` and `coding/*` skills as needed |
+| Compose, arrange, or revise original instrumental music, or render MIDI, stems, or a master | `music-production` | `audio-design` for adaptive game music or dialogue ducking; `code-change-practices`, `code-clarity-and-types`, and `testing-strategy` only when changing the skill's scripts or checks |
+| Generate, animate, or map 2D game art, or draw game art from code | `generate2dsprite` for sprites, `video2dsprite` for animation, or `generate2dmap` for maps | `generate2dmedia` for the image/video route and capability check; `codeart2d` only on explicit request or after `no-route`; keep all five installed as siblings |
 | Verify a UI fix or choose the right layer for a regression check | `ui-evidence-and-recheck` | `testing-strategy`, plus the relevant visual or behavior skill |
 
 ## Library layout
@@ -61,9 +67,35 @@ skills/
   coding/
     rules/    6 skills: code rules, delivery, async state, evidence
     test/     3 skills: testing, UI evidence, text encoding
+  3d/
+    sculta-3d-modeling/ 1 skill: Sculta 3D modeling with CLI and MCP workflows
+  piral/        4 skills: Piral architecture, pilets, CLI development, operations
+  music-production/ 1 skill: original instrumental music, performance, rendering, mixing, and mastering
+  agent-sprite-forge/ 5 skills: 2D sprite sheets, character animation, maps, media routing, code-drawn game art
+  game-dev/
+    routing/       1 skill: game-development router
+    godot/         16 skills
+    unity/         9 skills
+    unreal/        6 skills
+    ebitengine/    1 skill
+    web-engines/   7 skills
+    other-engines/ 12 skills
+    disciplines/   16 skills
+    genres/        9 skills
+    workflows/     6 skills
 ```
 
 The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. The eight Spectrum and React Aria skills are opt-in: the Spectrum 2 guidance applies only when the product explicitly adopts Adobe Spectrum 2, the implementation is chosen as React Spectrum 2 or Spectrum Web Components Gen 2, and React Aria is used for custom controls or a project that explicitly selects it. They do not change the default ToB or ToC visual layers. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family.
+
+The `game-dev` branch is the third-party game-development collection. Use `routing/router` when the route is unclear; a complete game from an open brief starts with `game-loop`, and a focused fix starts with the closest specialist. Engine skills own engine APIs, genre guides own game structure, and discipline and workflow skills cover cross-engine technique and shipping work. They are selected by the task, not loaded as a bundle.
+
+The `3d` branch currently holds the single `sculta-3d-modeling` skill. It owns headless parametric 3D modeling, geometry verification, renders and blueprints, export, and the Sculta MCP workflow; it invokes the published CLI and MCP server directly through `npx`. It is independent of the game-development collection and does not supply UI style rules.
+
+The `piral` branch holds four Piral 1.13.0 skills checked against the official documentation and published packages on 2026-12-18/19. Use `piral-architecture` to decide whether Piral fits and to divide ownership between the React app shell, pilets, and feed. Load `piral-pilets` for pilet source, `piral-development` for scaffolding, building, validating, debugging, and direct project-local CLI commands through `npx`, and `piral-operations` for feed, authentication, rollout, caching, performance, and SSR limits. The framework-specific rules do not replace the repository's behavior, accessibility, or coding skills.
+
+The `music-production` branch holds the third-party `music-production` skill (version 0.16.1) under `skills/music-production/`. The agent writes every note in a project file; scripts check the score, perform it on sampled or synthesized instruments, render MIDI, stems, and audio, and apply mixing and mastering. It does not generate music from an audio model, sing, or set lyrics. Rendering needs the skill's Python runtime, FluidSynth, and FFmpeg; its attribution and local adaptations are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forge version 0.7.0) under `skills/agent-sprite-forge/`: `generate2dsprite` creates, finishes, and exports character, prop, icon, and FX masters and sheets from generated art or existing frames; `video2dsprite` turns an approved master into an animated sprite set or processes a single supplied clip without a media account; `generate2dmap` builds maps and scenes; `generate2dmedia` resolves configured API, native host-tool, or signed-in CLI image/video routes and records spend; and `codeart2d` draws game art from code only when explicitly requested or when no media route exists. Keep all five installed as siblings because they call each other's scripts by relative path. All five need Python 3.10+ with NumPy and Pillow (SciPy is an optional accelerator). Video, sprite sets, packaging, and scene loops need FFmpeg 5.1+ on `PATH` with `libvpx-vp9` and `libx264`; codeart2d SVG rendering needs `resvg-py>=0.5,<0.6`, the resvg-js CLI, or Chrome/Edge. Image and video generation needs a configured API key, a native host media tool, or a signed-in Codex, Antigravity (images only), or Grok CLI; Node 22 is optional for JS runtimes and checks. Their attribution, license terms, and local changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### ToB visual skills (enterprise PC Web)
 
@@ -150,6 +182,176 @@ The `design/ui` branch separates visual standards from behavior and accessibilit
 | [`ui-evidence-and-recheck`](skills/coding/test/ui-evidence-and-recheck/SKILL.md) | Baseline capture, UI evidence conditions, before/after comparison and same-condition recheck. |
 | [`text-encoding-safety`](skills/coding/test/text-encoding-safety/SKILL.md) | Safe edits to non-ASCII files, encoding and line-ending checks, and recovery from garbled text. |
 
+## 3D modeling
+
+| Skill | What it covers |
+|---|---|
+| [`sculta-3d-modeling`](skills/3d/sculta-3d-modeling/SKILL.md) | Sculta headless parametric 3D modeling: direct CLI and MCP workflows through npx, discovering the installed language reference, strict geometry checks, renders and blueprints, and exports. |
+
+## Piral microfrontends
+
+These skills target Piral 1.13.0 and the official documentation snapshot from 2026-12-03, checked against the published packages and generated scaffolds on 2026-12-18/19. They are original guidance linked to official documentation, not copies of the upstream repository. The app-shell, pilet, and operations contracts are separated so each task loads only the needed rule set. Piral is an MIT-licensed open-source project by smapiot at [github.com/smapiot/piral](https://github.com/smapiot/piral).
+
+| Skill | What it covers |
+|---|---|
+| [`piral-architecture`](skills/piral/piral-architecture/SKILL.md) | Piral's app-shell, pilet, and feed model; runtime flow; package layers; plugin and extension points; routing and shared dependencies; trust boundaries; fit and migration limits. |
+| [`piral-pilets`](skills/piral/piral-pilets/SKILL.md) | Pilet setup and teardown, page and extension registration, shared data and events, import maps, typed APIs, framework converters, emulator workflow, and verification. |
+| [`piral-development`](skills/piral/piral-development/SKILL.md) | Scaffolding, Node and piral-cli requirements, direct project-local CLI invocation through npx, debug servers, emulator builds, build targets, validation, and version-specific command differences. |
+| [`piral-operations`](skills/piral/piral-operations/SKILL.md) | Shell hosting, the feed contract, authentication and authorization, integrity limits, rollout and rollback, caching, performance, SSR limits, Module Federation, and portability. |
+
+## Game development skills
+
+The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1. They are a third-party collection with its own attribution. The upstream guidance is preserved; changes are limited to normalizing frontmatter metadata, turning the nine genre `Related:` paragraphs and the Ebitengine composition heading into `Related skills` sections, adding `Related skills` sections to `router`, `game-loop`, `game-visuals`, and `web-game-playtest`, and folding the upstream router into the same directory layout. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the license, source commit, notice, and complete change list. Use `router` when the right engine or skill is unclear; then load only the selected engine, discipline, genre, or workflow skill and its references.
+
+### Game routing
+
+| Skill | What it covers |
+|---|---|
+| [`router`](skills/game-dev/routing/router/SKILL.md) | Routes a game-development request to the right engine, discipline, genre, or workflow skill; start here when the task or engine is unclear. |
+
+### Godot skills
+
+| Skill | What it covers |
+|---|---|
+| [`godot-gdscript`](skills/game-dev/godot/godot-gdscript/SKILL.md) | GDScript 2.0: static typing, `@export`/`@onready`, `await`, porting 3.x code |
+| [`godot-nodes-scenes`](skills/game-dev/godot/godot-nodes-scenes/SKILL.md) | Scene tree, instancing, autoloads, checker for broken `res://` paths and uids |
+| [`godot-signals-groups`](skills/game-dev/godot/godot-signals-groups/SKILL.md) | Typed signals, `connect()` with Callables, event buses, groups |
+| [`godot-2d-movement`](skills/game-dev/godot/godot-2d-movement/SKILL.md) | `CharacterBody2D` platformer and top-down movement, slopes, one-way platforms, headless landing test |
+| [`godot-tilemap`](skills/game-dev/godot/godot-tilemap/SKILL.md) | `TileMapLayer`/`TileSet`: atlases, data layers, terrain autotiling, runtime `set_cell` |
+| [`godot-physics`](skills/game-dev/godot/godot-physics/SKILL.md) | Body and Area types (2D+3D), collision layers/masks, raycasts, Jolt |
+| [`godot-ui-control`](skills/game-dev/godot/godot-ui-control/SKILL.md) | `Control` nodes: anchors, containers, themes, focus, headless layout check |
+| [`godot-animation`](skills/game-dev/godot/godot-animation/SKILL.md) | `AnimationPlayer`, `AnimationTree` state machines, `AnimatedSprite2D`, `Tween` |
+| [`godot-shaders`](skills/game-dev/godot/godot-shaders/SKILL.md) | Godot shading language: `canvas_item`, `spatial` and particle shaders, headless compile check |
+| [`godot-3d-essentials`](skills/game-dev/godot/godot-3d-essentials/SKILL.md) | 3D cameras, lights, `WorldEnvironment`, materials, `GridMap`, headless scene check |
+| [`godot-resources`](skills/game-dev/godot/godot-resources/SKILL.md) | Custom `Resource` data, `.tres`, shared vs `duplicate_deep()`, threaded loading |
+| [`godot-audio`](skills/game-dev/godot/godot-audio/SKILL.md) | `AudioStreamPlayer` 2D/3D, buses, volume, looping, playback position for beat sync |
+| [`godot-multiplayer`](skills/game-dev/godot/godot-multiplayer/SKILL.md) | ENet, `@rpc`, `MultiplayerSpawner`/`MultiplayerSynchronizer`, two-instance headless test |
+| [`godot-export`](skills/game-dev/godot/godot-export/SKILL.md) | Export templates and presets, command-line export, web COOP/COEP headers |
+| [`godot-csharp`](skills/game-dev/godot/godot-csharp/SKILL.md) | C#/.NET in Godot: partial classes, `[Export]`/`[Signal]`, signals as events, GDScript interop |
+| [`godot-gdscript-headless-testing`](skills/game-dev/godot/godot-gdscript-headless-testing/SKILL.md) | GDScript tests with `godot --headless`, non-zero exit on failure, CI jobs |
+
+### Unity skills
+
+| Skill | What it covers |
+|---|---|
+| [`unity-csharp-scripting`](skills/game-dev/unity/unity-csharp-scripting/SKILL.md) | `MonoBehaviour` lifecycle, serialization, `.meta`/GUID discipline, command-line compile and test checks |
+| [`unity-input-system`](skills/game-dev/unity/unity-input-system/SKILL.md) | Input System: `.inputactions`, action maps, `PlayerInput`, control schemes |
+| [`unity-physics`](skills/game-dev/unity/unity-physics/SKILL.md) | 3D and 2D physics: Rigidbody and Rigidbody2D, collisions, layers, raycasts, joints |
+| [`unity-animation`](skills/game-dev/unity/unity-animation/SKILL.md) | Animator: states and transitions, blend trees, Avatar Masks, root motion, humanoid IK |
+| [`unity-scriptableobjects`](skills/game-dev/unity/unity-scriptableobjects/SKILL.md) | `ScriptableObject` config assets, shared runtime variables, event channels |
+| [`unity-tilemap-2d`](skills/game-dev/unity/unity-tilemap-2d/SKILL.md) | Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule Tiles, runtime `SetTile` |
+| [`unity-navmesh`](skills/game-dev/unity/unity-navmesh/SKILL.md) | AI Navigation: `NavMeshSurface` baking, `NavMeshAgent`, `NavMeshLink`, runtime rebakes |
+| [`unity-build-pipeline`](skills/game-dev/unity/unity-build-pipeline/SKILL.md) | Build and player settings, IL2CPP vs Mono, code stripping, scripted and CI builds, Addressables |
+| [`unity-build-size`](skills/game-dev/unity/unity-build-size/SKILL.md) | Build Report triage, uncompressed glTF/GLB textures, texture/audio import budgets, per-platform size levers (Web, Android, iOS, desktop, Steam) |
+
+### Unreal Engine skills
+
+| Skill | What it covers |
+|---|---|
+| [`unreal-blueprints`](skills/game-dev/unreal/unreal-blueprints/SKILL.md) | Blueprint Classes vs the Level Blueprint, Event Graph, Cast, Interfaces, Event Dispatchers |
+| [`unreal-cpp-gameplay`](skills/game-dev/unreal/unreal-cpp-gameplay/SKILL.md) | C++ reflection (`UCLASS`/`UPROPERTY`), Gameplay Framework, GC-safe pointers, command-line builds |
+| [`unreal-enhanced-input`](skills/game-dev/unreal/unreal-enhanced-input/SKILL.md) | Input Actions, Mapping Contexts, `ETriggerEvent` bindings, remappable keys |
+| [`unreal-behavior-trees`](skills/game-dev/unreal/unreal-behavior-trees/SKILL.md) | Behavior Trees, Blackboards, EQS and StateTree: Observer Aborts, C++ `BTTask` nodes |
+| [`unreal-niagara`](skills/game-dev/unreal/unreal-niagara/SKILL.md) | Niagara systems, emitters, User parameters, spawning, bounds, GPU vs CPU sim |
+| [`unreal-packaging`](skills/game-dev/unreal/unreal-packaging/SKILL.md) | Shipping builds, cooking, pak/IoStore, `RunUAT BuildCookRun`, reading UAT and cook logs |
+
+### Ebitengine skills
+
+| Skill | What it covers |
+|---|---|
+| [`ebitengine-game`](skills/game-dev/ebitengine/ebitengine-game/SKILL.md) | Go 2D games: play-and-retry loop, input, pixel-art scaling, text, audio, tests, desktop, WASM and mobile builds |
+
+### Web game engine skills
+
+| Skill | What it covers |
+|---|---|
+| [`web-game-playtest`](skills/game-dev/web-engines/web-game-playtest/SKILL.md) | Play a browser game with real inputs, assert results and capture screenshots on desktop and touch |
+| [`phaser-core`](skills/game-dev/web-engines/phaser-core/SKILL.md) | Phaser 4.3 (and pinned 3.90): Game config, Scene lifecycle, loader, Phaser 3 to 4 migration |
+| [`phaser-arcade-physics`](skills/game-dev/web-engines/phaser-arcade-physics/SKILL.md) | Arcade Physics: bodies, velocity, gravity, colliders vs overlaps, groups, bullet pools |
+| [`pixijs-rendering`](skills/game-dev/web-engines/pixijs-rendering/SKILL.md) | PixiJS 8.23 for games: async init, `Assets`, `Container`/`Sprite` scene graph, pointer drag, v7 to v8 |
+| [`threejs-scene-setup`](skills/game-dev/web-engines/threejs-scene-setup/SKILL.md) | three.js r187 scene, camera, renderer, `setAnimationLoop`, resize, `OrbitControls`, `WebGPURenderer` |
+| [`threejs-gltf-loading`](skills/game-dev/web-engines/threejs-gltf-loading/SKILL.md) | glTF/GLB loading with DRACO, Meshopt and KTX2, `AnimationMixer` cross-fades, `SkeletonUtils` clones |
+| [`threejs-materials-lighting`](skills/game-dev/web-engines/threejs-materials-lighting/SKILL.md) | Standard, physical and unlit materials, lights, shadows, HDR environments, tone mapping |
+
+### Other game engine skills
+
+| Skill | What it covers |
+|---|---|
+| [`bevy-ecs`](skills/game-dev/other-engines/bevy-ecs/SKILL.md) | Bevy ECS: components, `Query`/`Commands` systems, schedules, States, observers, headless tests (Bevy 0.20) |
+| [`pygame-core`](skills/game-dev/other-engines/pygame-core/SKILL.md) | pygame-ce event-update-draw loop, delta time, `Surface`/`Rect`, sprite groups, headless tests (pygame-ce 2.5.8) |
+| [`love2d-core`](skills/game-dev/other-engines/love2d-core/SKILL.md) | LÖVE callbacks, `conf.lua`, fixed steps, crisp pixel-art scaling, `love.filesystem` saves (LÖVE 11.5) |
+| [`defold-core`](skills/game-dev/other-engines/defold-core/SKILL.md) | Defold collections, game objects, input focus, `msg.post`, factories, collection proxies, Bob builds (Defold 1.14.2) |
+| [`roblox-luau`](skills/game-dev/other-engines/roblox-luau/SKILL.md) | Luau services, Instances, Script vs LocalScript vs ModuleScript, `task` library, typed Luau, selene and luau-lsp checks |
+| [`roblox-datastores`](skills/game-dev/other-engines/roblox-datastores/SKILL.md) | `DataStoreService`: load on join, save on leave and `BindToClose`, `UpdateAsync`, session locking, ordered leaderboards |
+| [`roblox-ui`](skills/game-dev/other-engines/roblox-ui/SKILL.md) | `ScreenGui`/`PlayerGui`, `UDim2` scaling, layouts, safe areas, StyleSheet, gamepad selection, touch controls |
+| [`roblox-networking`](skills/game-dev/other-engines/roblox-networking/SKILL.md) | Remote contracts, server authority, rate limits, hit validation, replication |
+| [`roblox-characters`](skills/game-dev/other-engines/roblox-characters/SKILL.md) | `CharacterAdded` lifecycle, `Humanoid`, R6/R15/custom rigs, respawn, Tools |
+| [`roblox-physics`](skills/game-dev/other-engines/roblox-physics/SKILL.md) | Assemblies, constraints, collision groups, `Raycast`/`Shapecast`, network ownership |
+| [`roblox-studio-workflow`](skills/game-dev/other-engines/roblox-studio-workflow/SKILL.md) | Safe edits to an existing place or Rojo project, proven with the right test mode or Studio MCP |
+| [`roblox-simulator-economy`](skills/game-dev/other-engines/roblox-simulator-economy/SKILL.md) | Simulator/tycoon/idle economy: cost curves, income per second, rebirth pacing, big numbers, paid-egg odds (Lune 0.11.2 calculator) |
+
+### Game discipline skills
+
+| Skill | What it covers |
+|---|---|
+| [`create-game-assets`](skills/game-dev/disciplines/create-game-assets/SKILL.md) | Consistent game art: style guides, sprites, pixel art, tilesets, icons, textures, QA and licence records |
+| [`game-visuals`](skills/game-dev/disciplines/game-visuals/SKILL.md) | Describe the look you want. Match lighting, reflections, particles and effects to the device. |
+| [`game-ai`](skills/game-dev/disciplines/game-ai/SKILL.md) | Enemy and NPC AI: choosing FSM, BT, utility or GOAP; perception, steering, A* pathfinding |
+| [`ai-behavior-trees-utility-ai`](skills/game-dev/disciplines/ai-behavior-trees-utility-ai/SKILL.md) | Engine-neutral behavior tree and utility AI code: Blackboard, reactive composites, decorators, response curves |
+| [`procedural-gen`](skills/game-dev/disciplines/procedural-gen/SKILL.md) | Seeded RNG, dungeon layouts, wave function collapse, noise terrain, loot tables |
+| [`dialogue-systems`](skills/game-dev/disciplines/dialogue-systems/SKILL.md) | Branching dialogue with Ink, Yarn Spinner or a JSON graph: choices, conditions, variables, localization IDs |
+| [`save-systems`](skills/game-dev/disciplines/save-systems/SKILL.md) | What to serialize, slots and autosave, atomic writes, versioned migration |
+| [`audio-design`](skills/game-dev/disciplines/audio-design/SKILL.md) | Bus layout, decibel volume sliders, loudness, ducking, adaptive music, SFX variation |
+| [`shader-programming`](skills/game-dev/disciplines/shader-programming/SKILL.md) | How effects work (dissolve, outline, fresnel rim, post) in GLSL with HLSL equivalents |
+| [`physics-tuning`](skills/game-dev/disciplines/physics-tuning/SKILL.md) | Fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations, layer matrices |
+| [`level-design`](skills/game-dev/disciplines/level-design/SKILL.md) | Player metrics, key and ability gating with a soft-lock check, blockouts, pacing |
+| [`input-systems`](skills/game-dev/disciplines/input-systems/SKILL.md) | Named actions, stick deadzones, buffered presses, rebinding with conflict checks |
+| [`game-feel`](skills/game-dev/disciplines/game-feel/SKILL.md) | Juice: trauma-based screen shake, hit-stop, eased tweens, squash & stretch, knockback |
+| [`game-ui-ux`](skills/game-dev/disciplines/game-ui-ux/SKILL.md) | HUD and menu rules: anchors, scaling, safe areas, gamepad focus, event-driven HUDs, accessibility minimums |
+| [`camera-systems`](skills/game-dev/disciplines/camera-systems/SKILL.md) | 2D follow with deadzone and look-ahead, third-person orbit, first-person look, split-screen |
+| [`performance-optimization`](skills/game-dev/disciplines/performance-optimization/SKILL.md) | Measure first: CPU- vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes) |
+
+### Game genre skills
+
+| Skill | What it covers |
+|---|---|
+| [`platformer`](skills/game-dev/genres/platformer/SKILL.md) | Jump feel (coyote time, jump buffer, variable height, fall gravity), wall jumps, hazards, checkpoints, jump calculator |
+| [`roguelike`](skills/game-dev/genres/roguelike/SKILL.md) | Run structure, permadeath, meta-progression, seeded and daily runs, turn order, field of view |
+| [`rpg`](skills/game-dev/genres/rpg/SKILL.md) | Stats with a modifier stack, XP curves, damage formulas, items and equipment, quests |
+| [`fps-shooter`](skills/game-dev/genres/fps-shooter/SKILL.md) | Hitscan vs projectiles, time-to-kill, damage falloff, recoil, ADS sensitivity, lag-compensated hits |
+| [`tower-defense`](skills/game-dev/genres/tower-defense/SKILL.md) | Lane and maze pathing, wave pacing, targeting, armoured and flying counters, gold economy, wave-curve checker |
+| [`card-game`](skills/game-dev/genres/card-game/SKILL.md) | Cards as data with one effect interpreter, deck zones, trigger stack, seeded shuffles, roguelike deckbuilders |
+| [`visual-novel`](skills/game-dev/genres/visual-novel/SKILL.md) | Routes and endings, save-anywhere, backlog, skip-read-only, typewriter text (Ren'Py or any engine) |
+| [`survival-crafting`](skills/game-dev/genres/survival-crafting/SKILL.md) | Gathering, recipes and tech trees, carry weight, spoilage, needs, base building |
+| [`puzzle`](skills/game-dev/genres/puzzle/SKILL.md) | Match-3 cascades, Sokoban, unique-solution grids, exact undo, solver-checked levels |
+
+### Game workflow skills
+
+| Skill | What it covers |
+|---|---|
+| [`game-loop`](skills/game-dev/workflows/game-loop/SKILL.md) | Turn an idea into a playable game, test and refine it, then replay the finished build. Includes resumable checkpoints. |
+| [`game-jam`](skills/game-dev/workflows/game-jam/SKILL.md) | Read the jam rules, scope to the clock, keep a cut list, check the build before submitting |
+| [`prototype-fast`](skills/game-dev/workflows/prototype-fast/SKILL.md) | Test a mechanic, decide what to keep, or scope a pitch slice |
+| [`steam-publish`](skills/game-dev/workflows/steam-publish/SKILL.md) | SteamPipe: depots, `app_build` scripts, `steamcmd` uploads, beta branches, SetLive, store review |
+| [`itch-publish`](skills/game-dev/workflows/itch-publish/SKILL.md) | `butler push` to channels, platform tags, HTML5 builds, `--userversion`, CI uploads |
+| [`game-docs`](skills/game-dev/workflows/game-docs/SKILL.md) | One-page GDD with a feature index and short per-feature notes, kept in sync with the code |
+
+### Music production
+
+| Skill | What it covers |
+|---|---|
+| [`music-production`](skills/music-production/SKILL.md) | Agent-written instrumental music: score checks, sampled and synthesized performance, revisions, stems, mixing, mastering, and seamless game loops. |
+
+### Agent Sprite Forge
+
+| Skill | What it covers |
+|---|---|
+| [`generate2dsprite`](skills/agent-sprite-forge/generate2dsprite/SKILL.md) | 2D character, creature, prop, icon, and FX pipeline: art planning and generation, existing-frame processing, master approval, keying, slicing, registration, palette checks, QA, and Aseprite or Godot exports. |
+| [`video2dsprite`](skills/agent-sprite-forge/video2dsprite/SKILL.md) | Character and creature animation: per-action clip generation from an approved master, single-clip processing of supplied footage without a media account, gating, matting, timing, HD or pixel finishing, and engine packages. |
+| [`generate2dmap`](skills/agent-sprite-forge/generate2dmap/SKILL.md) | 2D maps and scenes: map-art planning, data-driven layouts, collision and navigation checks, environment motion, playable previews, and Tiled, Godot 4, or LDtk export. |
+| [`generate2dmedia`](skills/agent-sprite-forge/generate2dmedia/SKILL.md) | Media-route layer: checks providers and host tools, generates through a configured API, native host media tool, or signed-in CLI, and records spend and provenance. |
+| [`codeart2d`](skills/agent-sprite-forge/codeart2d/SKILL.md) | Explicit-request or no-route fallback: code-drawn pixel sprites, SVG props and UI, rigged characters, JS-runtime FX, autotiles, layouts, parallax, and QA sheets. |
+
 ## How skills combine
 
 - For an enterprise admin interface, use the `web-*` skills for behavior, states and accessibility, then add the `tob-*` skills for the light visual layer. Load `web-tables-and-filters`, `web-forms-and-recovery` or `web-keyboard-focus-and-dialogs` only when the page contains those concerns.
@@ -158,6 +360,11 @@ The `design/ui` branch separates visual standards from behavior and accessibilit
 - For a native mobile app, start with `app-experience-foundations`, then load the `app-*` topics the screen needs. Add `toc-brand-and-color` and the other `toc-*` visual skills when a consumer product needs a brand layer; App keeps the final say on dark, high-contrast and reduced-transparency behavior.
 - For a mobile H5 experience, use the `web-*` skills for interaction and accessibility and the `toc-*` skills for brand and visual polish. `interaction-motion` and `gesture-haptics-and-sound` cover motion and gesture concerns for either family.
 - For implementation work, load the `coding/rules` skills that match the change. For example, an idempotent payment retry uses `async-state-and-retries` and `error-handling-and-diagnostics`; a fix is not finished until `testing-strategy` and, for a UI issue, `ui-evidence-and-recheck` say what evidence is still missing.
+- For a complete game from a short idea, start with `game-loop`; for a focused bug, feature, or concept whose owner is clear, start with the closest specialist. Use `router` only when the right engine or skill is unclear, then load the one chosen specialist. Add discipline, genre, or workflow skills only for the problem in front of the project, and use `web-game-playtest` to verify a browser build. Game guidance does not replace the `coding/*` delivery and testing skills when the work changes code.
+- For a parametric 3D part or assembly, load `sculta-3d-modeling`: run the published CLI through `npx -y sculta-3d` for one-shot builds and use the `sculta-mcp` server when the client supports MCP. Confirm the installed version and run a strict evaluation on a small model before relying on the local setup. Add `create-game-assets` only when the mesh feeds a game-art pipeline, and leave interface visual decisions to the design-system skills.
+- For a Piral microfrontend, start with `piral-architecture` to settle the shell and pilet boundaries. Load `piral-pilets` for pilet code, `piral-development` for local commands run through the project-local CLI with `npx --no-install`, and `piral-operations` before touching feeds, authentication, hosting, or rollout. Use the repository's `web-*` and `coding/*` skills for interface behavior and engineering rigor; Piral rules do not replace them.
+- For original instrumental music, use `music-production` to write, check, perform, render, mix, and master the piece. Add `audio-design` when the music must be adaptive, ducked, or integrated into a game's audio system; the skill writes instrumental parts, not lyrics or sung vocals.
+- For 2D game art, start with the task owner: `generate2dsprite` for sprites, prop/icon/FX sheets, and existing frames, `video2dsprite` for character and creature animation, or `generate2dmap` for maps and scenes. Use `generate2dmedia` as their shared generation route and cost check; reserve `codeart2d` for an explicit request for code-drawn art or after `generate2dmedia` returns `no-route`, including when that work needs SVG, rigs, FX, autotiles, or layouts drawn from code. Keep the five Agent Sprite Forge skills installed together because they call sibling scripts by relative path.
 - `delivery-and-review-workflow` is the coordination skill for multi-step work: it keeps the accepted scope, review findings and uncommitted changes distinct. It does not replace the specialist skills above.
 
 Each `SKILL.md` names the related skills it expects. When a rule explicitly hands an issue to another skill, follow that handoff rather than copying the rule into a new place.
@@ -175,6 +382,16 @@ Skills distinguish official platform requirements from team-chosen baselines and
 The six Material Symbols Outlined SVG examples in `skills/design/ui/app-visual-roles-and-icons/assets/open-resources/` are third-party assets under Apache License 2.0. Their source URLs and license are recorded in [`SOURCE.md`](skills/design/ui/app-visual-roles-and-icons/assets/open-resources/SOURCE.md). Proprietary Apple HIG screenshots are not included.
 
 The Spectrum and React Aria skills are original summaries linked to official documentation; no Adobe code or assets are bundled.
+
+Sculta is an external project by wrong-nebula at [github.com/wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) under GPL-3.0-or-later. The `sculta-3d-modeling` skill is original usage guidance: it invokes the published `sculta-3d` npm package through npx and does not copy, bundle, or relicense upstream engine code. The skill records the checked release (0.4.7 on 2026-12-18) and links its official CLI and MCP references.
+
+Piral is an MIT-licensed open-source project by smapiot at [github.com/smapiot/piral](https://github.com/smapiot/piral). The four `piral-*` skills are original guidance that invokes the project's installed `piral-cli` through `npx`; they do not copy, bundle, or relicense upstream code. The skills record the checked Piral 1.13.0 release (2026-12-03) and link the official documentation.
+
+The `music-production` skill under `skills/music-production/` is adapted from [owoevan-dev/music-skill](https://github.com/owoevan-dev/music-skill) at commit `f0119d180b793308b0fe7889d11791c54cd4b243` (version 0.16.1). Its own code and documentation are MIT-licensed, except for three GPL-3.0-or-later host scripts; bundled data and external tools and sound banks retain their own terms. The source URL, commit, license details, upstream notice, and local metadata and English-only changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The five Agent Sprite Forge skills under `skills/agent-sprite-forge/` are adapted from [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) at commit `7c9266a681eb78b0061fe3a497274b4576acf71a` (version 0.7.0) under the MIT License. The source, copyright, retained license copies, optional pixelfx notice, and local metadata, English-only, and line-ending changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Generation routes and their outputs remain subject to each provider's terms.
+
+The 83 skills under `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1 under Apache License 2.0. Copyright, the source commit, the upstream notice, and the local metadata/heading changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This repository's packaging includes those skills; the upstream guidance and reference files are retained, with the metadata and Related heading changes listed in the notice.
 
 ## Generate and validate the index
 

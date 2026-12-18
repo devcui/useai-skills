@@ -54,6 +54,7 @@ metadata:
 ## Adding or editing a skill
 
 1. Choose the smallest existing directory that fits: `design/ui` for UI design and experience families, `design/animate` for motion and gesture, `coding/rules` for coding and delivery rules, or `coding/test` for testing and evidence procedures. If none fits, explain why in an issue before adding a directory. No separate metadata file is needed for a new directory.
+   `game-dev/` holds the imported third-party game-development collection, not a home for new locally authored skills. Changes to that collection must keep its upstream source, version, Apache-2.0 license notice, and modification record in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 2. Create the skill directory from the [skill template](templates/SKILL.md), rename it to the new skill's name, and update the template's `name`, `description`, `author`, and `version`. Write the English skill and add any local assets it needs. Then add one row for the skill to the matching table in [README.md](README.md), under the heading where it should appear in `llm.txt`. Record third-party asset originals, license and modifications in a `SOURCE.md` in that asset folder, and retain the license text. Do not add proprietary screenshots, paywalled content or unlicensed code.
 3. When a rule moves out of a skill, update the references and related-skill lists in the affected files. Do not leave two owners for the same rule.
 4. With Node.js 22 or newer installed, run these checks from the repository root:

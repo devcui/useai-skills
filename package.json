@@ -1,17 +1,30 @@
 {
-  "name": "useai-skills",
+  "name": "@devcui/useai-skills",
   "version": "1.0.0",
-  "private": true,
   "description": "A reusable library of English skills for AI agents.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devcui/useai-skills.git"
+  },
+  "homepage": "https://github.com/devcui/useai-skills#readme",
+  "bugs": {
+    "url": "https://github.com/devcui/useai-skills/issues"
+  },
+  "files": [
+    "dist/skills",
+    "llm.txt"
+  ],
   "scripts": {
+    "build": "node scripts/build-package-skills.js",
     "generate": "node scripts/generate-llm-txt.js",
     "validate": "node scripts/validate-skills.js",
-    "test": "node --test scripts/repository-scripts.test.js"
+    "test": "node --test scripts/repository-scripts.test.js scripts/release-scripts.test.js",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "markdown-it": "15.1.0"

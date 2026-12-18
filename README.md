@@ -4,6 +4,20 @@ USEAI is a reusable library of English-language skills for AI agents. It covers 
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
+## Install
+
+The library is published on npm as `@devcui/useai-skills`. Add it to the project where your agent works and use the Vercel Labs [skills CLI](https://github.com/vercel-labs/skills) to link the bundled skills into the agent directories it supports:
+
+```bash
+npm install --save-dev @devcui/useai-skills
+npx skills sync --dry-run -y
+npx skills sync
+```
+
+The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 37 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
+
+The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
+
 ## Use the library
 
 1. Describe the task and the outcome you want.
@@ -151,6 +165,10 @@ npm test
 `package.json` pins the JavaScript tooling, and `package-lock.json` locks the dependency tree. The generator reads this README's title, introduction, top-level section headings and skill tables, compares the linked `SKILL.md` files with the actual files under `skills/`, rejects missing, duplicate or mislabeled entries, and rewrites `llm.txt` atomically. Only level-two and level-three headings form groups; quoted examples, headings at other levels, nested tables and other non-catalog content are not treated as catalog entries. Each index group is a README section heading and each bullet shows the skill name, linked path and that row's description. There are no rank numbers or generated-file notes in the index. The validator parses Markdown with `markdown-it` and checks skill frontmatter (including the double-quoted JSON description rule and decoded text for CJK characters), directory and skill names, the 500-character description limit, required Related skills sections (a top-level Markdown heading, not text inside code), checked text for CJK characters (not a general language classifier), local links with exact path casing and safe decoded characters, files outside skill directories, required root documents, and that `llm.txt` matches the generated output. The tests cover frontmatter parsing, README-driven index generation, missing or duplicate catalog rows, atomic index updates, Markdown link parsing, and validator behavior for required documents, metadata errors, related-section headings, CJK escapes and local-link edge cases. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
 
 `.github/workflows/update-llm-txt.yml` runs on every branch push and can also be started manually. Each run installs Node.js 22 and the locked dependencies with `npm ci`, then runs the script tests, generator and validator. If `llm.txt` changed, it commits only that file back as `github-actions[bot]` with `[skip ci]`; the skip marker prevents the bot commit from starting another workflow run. If the branch advanced while the job ran, it fetches the pushed tip, reinstalls the dependencies with `npm ci`, reruns the script tests, regenerates and validates on that latest commit, then retries the push without force-pushing, for up to three attempts in total. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
+
+## Releases and package publishing
+
+`npm run build` creates the flat npm payload at `dist/skills/<name>/`; `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 00:00 UTC. Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to npm and GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
 
 ## Contributing
 

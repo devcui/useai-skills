@@ -74,6 +74,35 @@ On every branch push, [.github/workflows/update-llm-txt.yml](.github/workflows/u
 
 The workflow can also be run manually from a branch. The bot's index commit is automation: it is not a review approval and does not replace running the validator locally. A pull request that changes a skill description or adds/removes a skill should normally include the regenerated index; the workflow repairs an out-of-date index after a push but cannot turn an invalid skill into a valid one.
 
+## Releases and package publishing
+
+The publishable package is `@devcui/useai-skills`. `npm run build` copies each skill's leaf directory to `dist/skills/<name>/`, including any local assets, so the archive has the flat `skills/<name>/SKILL.md` layout that package-based skill managers look for. `prepack` runs the build; `files` in `package.json` ships only `dist/skills` and `llm.txt`, plus npm's standard README, LICENSE and package metadata. Run `npm pack --dry-run` to inspect the payload.
+
+Release notes are generated from commit subjects using [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): for example `feat(scope): add a workflow` or `fix: correct the count`, optionally marked breaking with `!` after the type or scope, or a `BREAKING CHANGE:` footer. The generator groups recognized types, lists breaking changes first and puts unrecognized subjects under Other Changes. Merge commits are skipped, so use a conventional squash-merge title. Commit links use the repository URL.
+
+### Stable releases
+
+Stable publishing runs only for a `vMAJOR.MINOR.PATCH` tag that already exists. From a clean default branch, run:
+
+```text
+npm version 1.1.0 -m "chore(release): v%s"
+git push --follow-tags
+```
+
+`npm version` updates `package.json` and `package-lock.json`, commits them and creates the annotated tag. The tag must equal the `package.json` version; the workflow stops before publishing when they differ. [.github/workflows/release.yml](.github/workflows/release.yml) then checks out the tagged commit, installs locked dependencies, runs the script tests and validator, packs the archive, writes `SHA256SUMS`, and builds notes from commits since the newest reachable stable tag (all commits for the first release). It publishes the archive to npm with the `latest` dist-tag, to GitHub Packages with the `latest` dist-tag, and as a GitHub Release marked latest, with the tarball and checksum attached.
+
+### Nightly builds
+
+[.github/workflows/nightly.yml](.github/workflows/nightly.yml) runs every day at 00:00 UTC (08:00 Asia/Shanghai) and can also be started manually with `workflow_dispatch`. It builds the commit that triggered the run, normally the default-branch HEAD. Starting from the `package.json` version `X.Y.Z`, the build version is `X.Y.(Z+1)-nightly.<UTC date>.g<7-character commit>.<run number>.<run attempt>`, and its tag is `nightly-<date>-g<commit>-<run>-<attempt>`.
+
+The version is stamped into the packaged files on the runner only and is not committed back. The notes cover commits since the most recent reachable nightly tag, falling back to the newest reachable stable tag. The build is published to npm and GitHub Packages with the `nightly` dist-tag and appears as a prerelease GitHub Release that is not marked latest. Every nightly produces a distinct version and tag, including manual reruns.
+
+### Registry setup
+
+- npm: for the first publish, add an `NPM_TOKEN` repository secret containing a granular token that may publish this package. The workflow uses it when present. Afterward, configure npm Trusted Publishing for both `release.yml` and `nightly.yml`, then remove the secret so the workflow uses GitHub OIDC instead. Trusted Publishing requires npm CLI 11.5.1 or newer, provided by the Node.js 24 setup.
+- GitHub Packages: the workflow authenticates with the job's `GITHUB_TOKEN` and publishes under the `@devcui` scope. If the owner or scope changes, update `package.json` and the scope in both workflow files.
+- GitHub Releases and GitHub Packages use the job permissions declared in the workflow files: `contents: write`, `packages: write`, `id-token: write` and `attestations: write`. Repository or organization settings must allow these writes. For a public repository, the workflow records build provenance and publishes with `--provenance`. For a private repository it skips both provenance steps, since npm provenance and GitHub attestations for private source repositories are not available.
+
 ## Review and licensing
 
 - Reviewers check scope, meaning preservation, ownership boundaries, source quality, English clarity and whether the validator's checks are enough for this change. The validator cannot judge design quality or runtime behavior.

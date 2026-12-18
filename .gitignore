@@ -1,4 +1,4 @@
-# dependencies (bun install)
+# dependencies (npm ci)
 node_modules
 
 # output
@@ -34,7 +34,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 
 *.log
-package-lock.json
 .codebuddy/
 .agent/
 .agents/
@@ -52,8 +51,3 @@ bin/_chunks/
 bin/cli-wrapper.mjs
 bin/cli.d.mts
 .cli-preview-out/
-
-# Python caches
-__pycache__/
-*.py[cod]
-.venv/

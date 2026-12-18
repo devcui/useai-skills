@@ -45,21 +45,21 @@ The `design/ui` branch separates visual standards from behavior and accessibilit
 
 | Skill | What it covers |
 |---|---|
-| [`tob-color-and-brand`](skills/design/ui/tob-color-and-brand/SKILL.md) | Enterprise visual position, brand and imagery, semantic color roles, pairing and area budgets. |
-| [`tob-typography-and-layout`](skills/design/ui/tob-typography-and-layout/SKILL.md) | Type families and scale, wrapping and alignment, mixed-script text, spacing, grids and containers. |
-| [`tob-surfaces-and-icons`](skills/design/ui/tob-surfaces-and-icons/SKILL.md) | Radii and borders, elevation, surface materials and iconography. |
-| [`tob-data-viz-and-density`](skills/design/ui/tob-data-viz-and-density/SKILL.md) | Dashboard charts, axes and marks, legends and the density modes for dense workflows. |
-| [`tob-visual-review`](skills/design/ui/tob-visual-review/SKILL.md) | Rule precedence, visual conflict handling, caps and the ToB visual self-check. |
+| [`tob-color-and-brand`](skills/design/ui/tob-color-and-brand/SKILL.md) | Light-only enterprise visual baseline: position, brand and imagery, semantic color roles, pairing and area budgets. |
+| [`tob-typography-and-layout`](skills/design/ui/tob-typography-and-layout/SKILL.md) | Light-only enterprise typography and layout: type scale, mixed-script text, spacing, grids and containers. |
+| [`tob-surfaces-and-icons`](skills/design/ui/tob-surfaces-and-icons/SKILL.md) | Light-only enterprise surfaces and iconography: radii, borders, elevation, materials and icon rules. |
+| [`tob-data-viz-and-density`](skills/design/ui/tob-data-viz-and-density/SKILL.md) | Light-only enterprise charts: axes and marks, legends, semantic colors and the density modes for dense workflows. |
+| [`tob-visual-review`](skills/design/ui/tob-visual-review/SKILL.md) | Light-only ToB visual review: rule precedence, conflict handling, caps and the complete visual self-check. |
 
 ### ToC visual skills (consumer mobile)
 
 | Skill | What it covers |
 |---|---|
-| [`toc-brand-and-color`](skills/design/ui/toc-brand-and-color/SKILL.md) | The optional light brand layer for consumer apps and H5: brand, imagery, color roles and balance. |
-| [`toc-typography-and-layout`](skills/design/ui/toc-typography-and-layout/SKILL.md) | Type hierarchy, wrapping and numerals, spacing rhythm, canvas and content width. |
-| [`toc-shapes-surfaces-icons`](skills/design/ui/toc-shapes-surfaces-icons/SKILL.md) | Corner radii, strokes, shadows, materials and icon rules for mobile surfaces. |
-| [`toc-data-viz-and-density`](skills/design/ui/toc-data-viz-and-density/SKILL.md) | Mobile charts, semantic chart colors, labels and comfortable versus compact views. |
-| [`toc-visual-review`](skills/design/ui/toc-visual-review/SKILL.md) | Priority, hard visual budgets, self-check and caveats for ToC visual review. |
+| [`toc-brand-and-color`](skills/design/ui/toc-brand-and-color/SKILL.md) | The optional light-theme brand layer for consumer apps and H5: brand, imagery, color roles and balance. |
+| [`toc-typography-and-layout`](skills/design/ui/toc-typography-and-layout/SKILL.md) | Light-theme mobile typography: type hierarchy, wrapping and numerals, spacing rhythm, canvas and content width. |
+| [`toc-shapes-surfaces-icons`](skills/design/ui/toc-shapes-surfaces-icons/SKILL.md) | Light-theme mobile shapes, surfaces and icons: corner radii, strokes, shadows, materials and icon rules. |
+| [`toc-data-viz-and-density`](skills/design/ui/toc-data-viz-and-density/SKILL.md) | Light-theme mobile charts, semantic chart colors and labels, with Standard, Relaxed and Immersive density modes. |
+| [`toc-visual-review`](skills/design/ui/toc-visual-review/SKILL.md) | Light-theme ToC visual review: priority, hard visual budgets, self-check and caveats. |
 
 ### App experience skills
 
@@ -137,23 +137,24 @@ The six Material Symbols Outlined SVG examples in `skills/design/ui/app-visual-r
 
 ## Generate and validate the index
 
-`llm.txt` is a generated index, not a hand-maintained list. Create a project-local virtual environment, install the pinned validation dependencies, and run these commands from the repository root in that environment (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macOS or Linux: `source .venv/bin/activate`):
+`llm.txt` is generated directly from this README and the skill files; there are no separate metadata files. A skill's `SKILL.md` frontmatter is its metadata. This README's section headings become the index group titles, and every row in the skill tables supplies the skill name, linked path and one-line description. Sections and bullets follow their README order; no numeric order field is written. To add, rename, regroup or retitle a skill, update its skill directory and the matching README section or row. The scripts contain no category list, skill list or rank table.
+
+Use Node.js 22 or newer and run these commands from the repository root:
 
 ```text
-python -m venv .venv
-python -m pip install --requirement requirements-dev.txt
-python scripts/generate_llm_txt.py
-python scripts/validate_skills.py
-python -m unittest discover -s scripts -p "test_*.py"
+npm ci
+npm run generate
+npm run validate
+npm test
 ```
 
-`requirements-dev.txt` pins `markdown-it-py` and its URL helper; the validator uses that CommonMark parser for links and images. The generator reads every `SKILL.md` frontmatter and rewrites `llm.txt` in a stable order using only the standard library. The validator checks frontmatter (including the double-quoted JSON description rule), directory and skill names, the 500-character description limit, checked text for CJK characters (this is not a general language classifier), local links, required Related skills sections, legacy skill names, and that `llm.txt` matches the skill files. The tests run focused checks for parsing, index updates and Markdown links. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
+`package.json` pins the JavaScript tooling, and `package-lock.json` locks the dependency tree. The generator reads this README's title, introduction, top-level section headings and skill tables, compares the linked `SKILL.md` files with the actual files under `skills/`, rejects missing, duplicate or mislabeled entries, and rewrites `llm.txt` atomically. Only level-two and level-three headings form groups; quoted examples, headings at other levels, nested tables and other non-catalog content are not treated as catalog entries. Each index group is a README section heading and each bullet shows the skill name, linked path and that row's description. There are no rank numbers or generated-file notes in the index. The validator parses Markdown with `markdown-it` and checks skill frontmatter (including the double-quoted JSON description rule and decoded text for CJK characters), directory and skill names, the 500-character description limit, required Related skills sections (a top-level Markdown heading, not text inside code), checked text for CJK characters (not a general language classifier), local links with exact path casing and safe decoded characters, files outside skill directories, required root documents, and that `llm.txt` matches the generated output. The tests cover frontmatter parsing, README-driven index generation, missing or duplicate catalog rows, atomic index updates, Markdown link parsing, and validator behavior for required documents, metadata errors, related-section headings, CJK escapes and local-link edge cases. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
 
-`.github/workflows/update-llm-txt.yml` installs `requirements-dev.txt`, then runs the script tests, generator and validator on branch pushes except a push that only changes `llm.txt`, and it can also be started manually. If `llm.txt` changed, the workflow refreshes the pushed branch, regenerates and validates on its latest commit, then commits only that file back as `github-actions[bot]` with `[skip ci]`. If the branch advanced while the job ran, it retries on the refreshed commit up to three times without force-pushing. This keeps the generated file current without another workflow run. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
+`.github/workflows/update-llm-txt.yml` runs on every branch push and can also be started manually. Each run installs Node.js 22 and the locked dependencies with `npm ci`, then runs the script tests, generator and validator. If `llm.txt` changed, it commits only that file back as `github-actions[bot]` with `[skip ci]`; the skip marker prevents the bot commit from starting another workflow run. If the branch advanced while the job ran, it fetches the pushed tip, reinstalls the dependencies with `npm ci`, reruns the script tests, regenerates and validates on that latest commit, then retries the push without force-pushing, for up to three attempts in total. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. It covers scope, English writing requirements, provenance, local checks, and how the generated index behaves in CI. The generator needs only the Python standard library; validation and tests use the pinned dependencies in `requirements-dev.txt`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. It covers scope, English writing requirements, provenance, catalog conventions, local checks, and how the generated index behaves in CI. Node.js 22 or newer is the only runtime needed for the scripts; the Markdown parser is pinned in `package-lock.json`.
 
 ## License
 

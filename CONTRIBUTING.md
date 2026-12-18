@@ -19,13 +19,14 @@ Thank you for improving USEAI. The library is a set of focused instructions for 
 
 ## File format
 
-Skills live under `skills/<domain>/<group>/<name>/SKILL.md`, for example `skills/design/ui/tob-visual-review/SKILL.md`.
+Skills live under `skills/` in a directory named after the skill, for example `skills/design/ui/tob-visual-review/SKILL.md`.
 
 - `<name>` is lowercase kebab-case starting with a letter, at most 64 characters, and must exactly match the `name` field and its directory.
 - Frontmatter has exactly two flat fields, in this order: `name` and `description`. Write `name` as an unquoted lowercase kebab-case identifier; it must not be a YAML null or boolean word such as `null`, `true`, or `off`. Write `description` as a single-line, double-quoted JSON string. Plain and single-quoted descriptions are rejected so YAML and JSON consumers read the same text. No flow collections, anchors, block scalars, nested YAML, optional fields, HTML comments or extra keys.
 - `description` is a single English sentence of at most 500 characters. State the outcome and the task triggers so an agent can choose it before reading the body.
 - Use Markdown headings and short sections. Keep the skill focused; move large supporting material to the owning skill's `references/` directory or an asset folder only when it is truly needed on demand.
-- Use backticked skill names for related skills, not fragile long relative paths. Every skill includes a `## Related skills` section. The validator checks that section, flags legacy skill names, rejects CJK characters in checked Markdown, text, and SVG files, and checks local Markdown links in root documents and skill files. The CJK check is not a general language classifier.
+- Use backticked skill names for related skills, not fragile long relative paths. Every skill includes a `## Related skills` section. The validator checks that section, rejects CJK characters in checked Markdown, text, and SVG files, and checks local Markdown links in root documents and skill files. The CJK check is not a general language classifier.
+- Do not add per-directory `meta.json` files, rank numbers or sorting fields. The skill's metadata is its `SKILL.md` frontmatter. The catalog is [README.md](README.md): its level-one heading and introduction supply the index title and description, top-level level-two and level-three section headings supply group titles, and each skill table row supplies the link label, linked path and one-line description for `llm.txt`. Group and bullet order simply follow README section and row order. Add, rename or regroup a skill by updating its directory and the matching README row together. When a skill's scope, triggers or frontmatter description changes, update its README row summary in the same change and rerun `npm run generate`. The scripts contain no category list, skill list or rank table.
 
 Minimal shape:
 
@@ -48,29 +49,28 @@ description: "Use when ...; covers ... and hands ... to the owning skill."
 
 ## Adding or editing a skill
 
-1. Choose the smallest category that fits: `design/ui` for UI design and experience families, `design/animate` for motion and gesture, `coding/rules` for coding and delivery rules, or `coding/test` for testing and evidence procedures. If none fits, explain why in an issue before creating a category.
-2. Write the English skill and add any local assets it needs. Record third-party asset originals, license and modifications in a `SOURCE.md` in that asset folder, and retain the license text. Do not add proprietary screenshots, paywalled content or unlicensed code.
+1. Choose the smallest existing directory that fits: `design/ui` for UI design and experience families, `design/animate` for motion and gesture, `coding/rules` for coding and delivery rules, or `coding/test` for testing and evidence procedures. If none fits, explain why in an issue before adding a directory. No metadata file is needed for a new directory.
+2. Create the skill directory with `SKILL.md`, write the English skill and add any local assets it needs. Then add one row for the skill to the matching table in [README.md](README.md), under the heading where it should appear in `llm.txt`. Record third-party asset originals, license and modifications in a `SOURCE.md` in that asset folder, and retain the license text. Do not add proprietary screenshots, paywalled content or unlicensed code.
 3. When a rule moves out of a skill, update the references and related-skill lists in the affected files. Do not leave two owners for the same rule.
-4. Create and activate a project-local virtual environment from the repository root (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macOS or Linux: `source .venv/bin/activate`), install the pinned dependencies, and run the checks:
+4. With Node.js 22 or newer installed, run these checks from the repository root:
 
    ```text
-   python -m venv .venv
-   python -m pip install --requirement requirements-dev.txt
-   python scripts/generate_llm_txt.py
-   python scripts/validate_skills.py
-   python -m unittest discover -s scripts -p "test_*.py"
+   npm ci
+   npm run generate
+   npm run validate
+   npm test
    ```
 
-   The generator uses only the Python standard library. The validator and tests use the CommonMark parser pinned with its URL helper in `requirements-dev.txt`. Commit both your skill changes and the regenerated `llm.txt` when submitting a normal pull request, or let the push workflow update the index.
+   The scripts use Node.js and the Markdown parser pinned in `package-lock.json`. The generator reads the README catalog and skill files. Commit your skill, README catalog row and regenerated `llm.txt` changes together when submitting a normal pull request, or let the push workflow update the index.
 5. Open a pull request that explains the problem, the semantics changed, the source or user evidence behind exact values, and the checks you ran. Report checks you did not run.
 
 Do not change numbers merely because a new number looks cleaner. If a threshold or color changes, update its rationale, the affected checklists and any sibling skill that references it. Do not bulk-rewrite untouched prose while editing one rule.
 
 ## Generated index and GitHub Actions
 
-`llm.txt` is generated from `skills/**/SKILL.md` frontmatter. Do not edit it by hand.
+`llm.txt` is generated from the README headings, introduction and skill tables; the referenced `SKILL.md` files are checked against the actual skill directories. Do not edit it by hand.
 
-On a branch push, [.github/workflows/update-llm-txt.yml](.github/workflows/update-llm-txt.yml) checks out the branch, installs `requirements-dev.txt`, runs the script tests, regenerates the index and validates the repository. It commits only a changed `llm.txt` as `github-actions[bot]` with `[skip ci]`. If another commit reaches the branch while the job is running, it fetches the latest tip, resets the disposable checkout, regenerates and validates on that tip, and retries the push up to three times without force-pushing. The push paths-ignore list excludes `llm.txt`-only pushes, so the bot commit does not trigger an endless loop. The workflow requests `contents: write`; repository or organization settings must allow GitHub Actions to write to the branch. If branch protection prevents the bot from committing, regenerate the index locally and include it in the pull request.
+On every branch push, [.github/workflows/update-llm-txt.yml](.github/workflows/update-llm-txt.yml) checks out the branch, installs Node.js 22 and the locked dependencies with `npm ci`, runs `npm test`, regenerates the index and validates the repository. It commits only a changed `llm.txt` as `github-actions[bot]` with `[skip ci]`, so the bot commit does not start another run. If another commit reaches the branch while the job is running, it fetches the latest tip, resets the disposable checkout, reinstalls dependencies with `npm ci`, reruns `npm test`, regenerates and validates on that tip, and retries the push without force-pushing, for up to three attempts in total. The workflow requests `contents: write`; repository or organization settings must allow GitHub Actions to write to the branch. If branch protection prevents the bot from committing, regenerate the index locally and include it in the pull request.
 
 The workflow can also be run manually from a branch. The bot's index commit is automation: it is not a review approval and does not replace running the validator locally. A pull request that changes a skill description or adds/removes a skill should normally include the regenerated index; the workflow repairs an out-of-date index after a push but cannot turn an invalid skill into a valid one.
 

@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - "**"
-    paths-ignore:
-      - llm.txt
   workflow_dispatch:
 
 permissions:
@@ -23,15 +21,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - name: Install validation dependencies
-        run: python -m pip install --requirement requirements-dev.txt
-      - name: Run repository script tests
-        run: python -m unittest discover -s scripts -p "test_*.py"
-      - name: Refresh, regenerate, validate, and commit the index
+          node-version: "22"
+          cache: npm
+      - name: Refresh, install, test, regenerate, validate, and commit the index
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
@@ -39,11 +34,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            echo "Attempt ${attempt}: refreshing origin/${BRANCH}, regenerating, and validating."
+            echo "Attempt ${attempt}: refreshing origin/${BRANCH}, installing, testing, regenerating, and validating."
             git fetch --quiet origin "refs/heads/${BRANCH}"
             git reset --hard FETCH_HEAD
-            python scripts/generate_llm_txt.py
-            python scripts/validate_skills.py
+            npm ci
+            npm test
+            npm run generate
+            npm run validate
             git add -- llm.txt
             if git diff --cached --quiet -- llm.txt; then
               echo "llm.txt is already current."

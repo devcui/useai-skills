@@ -93,19 +93,19 @@ npm version 1.1.0 -m "chore(release): v%s"
 git push --follow-tags
 ```
 
-`npm version` updates `package.json` and `package-lock.json`, commits them and creates the annotated tag. The tag must equal the `package.json` version; the workflow stops before publishing when they differ. [.github/workflows/release.yml](.github/workflows/release.yml) then checks out the tagged commit, installs locked dependencies, runs the script tests and validator, packs the archive, writes `SHA256SUMS`, and builds notes from commits since the newest reachable stable tag (all commits for the first release). It publishes the archive to npm with the `latest` dist-tag, to GitHub Packages with the `latest` dist-tag, and as a GitHub Release marked latest, with the tarball and checksum attached.
+`npm version` updates `package.json` and `package-lock.json`, commits them and creates the annotated tag. The tag must equal the `package.json` version; the workflow stops before publishing when they differ. [.github/workflows/release.yml](.github/workflows/release.yml) then checks out the tagged commit, installs locked dependencies, runs the script tests and validator, packs the archive, writes `SHA256SUMS`, and builds notes from commits since the newest reachable stable tag (all commits for the first release). It publishes the archive to GitHub Packages with the `latest` dist-tag and as a GitHub Release marked latest, with the tarball and checksum attached.
 
 ### Nightly builds
 
 [.github/workflows/nightly.yml](.github/workflows/nightly.yml) runs every day at 00:00 UTC (08:00 Asia/Shanghai) and can also be started manually with `workflow_dispatch`. It builds the commit that triggered the run, normally the default-branch HEAD. Starting from the `package.json` version `X.Y.Z`, the build version is `X.Y.(Z+1)-nightly.<UTC date>.g<7-character commit>.<run number>.<run attempt>`, and its tag is `nightly-<date>-g<commit>-<run>-<attempt>`.
 
-The version is stamped into the packaged files on the runner only and is not committed back. The notes cover commits since the most recent reachable nightly tag, falling back to the newest reachable stable tag. The build is published to npm and GitHub Packages with the `nightly` dist-tag and appears as a prerelease GitHub Release that is not marked latest. Every nightly produces a distinct version and tag, including manual reruns.
+The version is stamped into the packaged files on the runner only and is not committed back. The notes cover commits since the most recent reachable nightly tag, falling back to the newest reachable stable tag. The build is published to GitHub Packages with the `nightly` dist-tag and appears as a prerelease GitHub Release that is not marked latest. Every nightly produces a distinct version and tag, including manual reruns.
 
 ### Registry setup
 
-- npm: for the first publish, add an `NPM_TOKEN` repository secret containing a granular token that may publish this package. The workflow uses it when present. Afterward, configure npm Trusted Publishing for both `release.yml` and `nightly.yml`, then remove the secret so the workflow uses GitHub OIDC instead. Trusted Publishing requires npm CLI 11.5.1 or newer, provided by the Node.js 24 setup.
-- GitHub Packages: the workflow authenticates with the job's `GITHUB_TOKEN` and publishes under the `@devcui` scope. If the owner or scope changes, update `package.json` and the scope in both workflow files.
-- GitHub Releases and GitHub Packages use the job permissions declared in the workflow files: `contents: write`, `packages: write`, `id-token: write` and `attestations: write`. Repository or organization settings must allow these writes. For a public repository, the workflow records build provenance and publishes with `--provenance`. For a private repository it skips both provenance steps, since npm provenance and GitHub attestations for private source repositories are not available.
+- GitHub Packages: the workflow authenticates with the job's `GITHUB_TOKEN` and publishes under the `@devcui` scope to `https://npm.pkg.github.com`. If the owner or scope changes, update `package.json` and the scope and registry in both workflow files. Consumers need a GitHub token with `read:packages` in their `.npmrc`; see the install section of [README.md](README.md).
+- GitHub Packages requires the job permissions `contents: write` and `packages: write`. Repository or organization settings must allow these writes.
+- GitHub Releases use `contents: write`. For a public repository, the workflow also records a GitHub build attestation, which uses `id-token: write` and `attestations: write`. For a private repository it skips that attestation. GitHub Packages publishing does not use npm provenance or Trusted Publishing.
 
 ## Review and licensing
 

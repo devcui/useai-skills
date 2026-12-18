@@ -6,7 +6,14 @@ A skill is a short Markdown instruction set with a clear trigger and a narrow re
 
 ## Install
 
-The library is published on npm as `@devcui/useai-skills`. Add it to the project where your agent works and use the Vercel Labs [skills CLI](https://github.com/vercel-labs/skills) to link the bundled skills into the agent directories it supports:
+The library is published on GitHub Packages as `@devcui/useai-skills`. Add the scoped registry to the project's `.npmrc`:
+
+```ini
+@devcui:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Set `NODE_AUTH_TOKEN` to a GitHub token with `read:packages`. Then add the package to the project where your agent works and use the Vercel Labs [skills CLI](https://github.com/vercel-labs/skills) to link the bundled skills into the agent directories it supports:
 
 ```bash
 npm install --save-dev @devcui/useai-skills
@@ -14,7 +21,7 @@ npx skills sync --dry-run -y
 npx skills sync
 ```
 
-The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 37 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
+The package ships the flat payload under `dist/skills/<name>/`; `skills sync` finds all 37 skills there and installs from `node_modules/@devcui/useai-skills`. Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
@@ -168,7 +175,7 @@ npm test
 
 ## Releases and package publishing
 
-`npm run build` creates the flat npm payload at `dist/skills/<name>/`; `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 00:00 UTC. Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to npm and GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
+`npm run build` creates the flat npm payload at `dist/skills/<name>/`; `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 00:00 UTC. Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
 
 ## Contributing
 

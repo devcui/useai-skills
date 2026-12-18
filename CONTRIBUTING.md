@@ -97,7 +97,7 @@ git push --follow-tags
 
 ### Nightly builds
 
-[.github/workflows/nightly.yml](.github/workflows/nightly.yml) runs every day at 02:00 UTC (10:00 Asia/Shanghai) and can also be started manually with `workflow_dispatch`. It builds the commit that triggered the run, normally the default-branch HEAD. Starting from the `package.json` version `X.Y.Z`, the build version is `X.Y.(Z+1)-nightly.<UTC date>.g<7-character commit>.<run number>.<run attempt>`, and its tag is `nightly-<date>-g<commit>-<run>-<attempt>`.
+[.github/workflows/nightly.yml](.github/workflows/nightly.yml) runs every day at 14:00 UTC (22:00 Asia/Shanghai) and can also be started manually with `workflow_dispatch`. It builds the commit that triggered the run, normally the default-branch HEAD. Starting from the `package.json` version `X.Y.Z`, the build version is `X.Y.(Z+1)-nightly.<UTC date>.g<7-character commit>.<run number>.<run attempt>`, and its tag is `nightly-<date>-g<commit>-<run>-<attempt>`.
 
 The version is stamped into the packaged files on the runner only and is not committed back. The notes cover commits since the most recent reachable nightly tag, falling back to the newest reachable stable tag. The build is published to GitHub Packages with the `nightly` dist-tag and appears as a prerelease GitHub Release that is not marked latest. Every nightly produces a distinct version and tag, including manual reruns.
 

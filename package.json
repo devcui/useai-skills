@@ -1,6 +1,6 @@
 {
   "name": "@devcui/useai-skills",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A reusable library of English skills for AI agents.",
   "license": "Apache-2.0",
   "type": "module",

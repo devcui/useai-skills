@@ -143,7 +143,7 @@ test('skill metadata is a two-space-indented string map with required author and
 
 test('the skill template stays parseable and validation rejects missing metadata', async (t) => {
   const template = parseSkillText(
-    await readFile(new URL('../templates/SKILL.md', import.meta.url), 'utf8'),
+    await readFile(new URL('../../templates/SKILL.md', import.meta.url), 'utf8'),
     'templates/SKILL.md',
   );
   assert.deepEqual(template.metadata, { author: 'your-github-handle', version: '1.0.0' });

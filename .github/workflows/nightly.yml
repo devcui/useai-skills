@@ -2,7 +2,7 @@ name: Nightly
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 2 * * *" # 10:00 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
         run: |
           DATE="$(date -u +%Y%m%d)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          node scripts/release-version.js nightly \
+          node scripts/ci/release-version.js nightly \
             --date "$DATE" \
             --sha "$GITHUB_SHA" \
             --run-number "$RUN_NUMBER" \
@@ -66,7 +66,7 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           DATE: ${{ steps.version.outputs.date }}
         run: >-
-          node scripts/release-notes.js
+          node scripts/ci/release-notes.js
           --channel nightly
           --version "$VERSION"
           --tag "$TAG"

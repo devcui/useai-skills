@@ -20,10 +20,10 @@
     "llm.txt"
   ],
   "scripts": {
-    "build": "node scripts/build-package-skills.js",
-    "generate": "node scripts/generate-llm-txt.js",
-    "validate": "node scripts/validate-skills.js",
-    "test": "node --test scripts/repository-scripts.test.js scripts/release-scripts.test.js",
+    "build": "node scripts/ci/build-package-skills.js",
+    "generate": "node scripts/ci/generate-llm-txt.js",
+    "validate": "node scripts/ci/validate-skills.js",
+    "test": "node --test scripts/ci/repository-scripts.test.js scripts/ci/release-scripts.test.js",
     "prepack": "npm run build"
   },
   "dependencies": {

@@ -34,7 +34,7 @@ jobs:
         run: npm ci
       - name: Derive the release version from the tag
         id: version
-        run: node scripts/release-version.js stable --tag "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+        run: node scripts/ci/release-version.js stable --tag "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
       - name: Run script tests
         run: npm test
       - name: Validate skills and the generated index
@@ -50,7 +50,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: >-
-          node scripts/release-notes.js
+          node scripts/ci/release-notes.js
           --channel stable
           --version "$VERSION"
           --tag "$GITHUB_REF_NAME"

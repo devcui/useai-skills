@@ -1,0 +1,160 @@
+# USEAI Skills
+
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, plus the engineering rules that carry a change from planning through verification and delivery.
+
+A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
+
+## Use the library
+
+1. Describe the task and the outcome you want.
+2. Point your agent at the relevant skills. For browsing, use [llm.txt](llm.txt); it lists every skill with a one-line description and its source path.
+3. Ask the agent to read only the selected `SKILL.md` files before it starts. If a rule says the work belongs to another skill, load that skill next instead of inventing an answer.
+
+Start with the smallest set of skills that covers the job. For a question or a review, do not force an implementation workflow; for a code or file change, add the relevant delivery and testing skills.
+
+## Choose by task
+
+| Task | Start with | Add when needed |
+|---|---|---|
+| Scope a multi-step repository change, run a review-to-fix loop, or decide what is ready to deliver | `delivery-and-review-workflow` | `code-change-practices`, `testing-strategy`, `ui-evidence-and-recheck` |
+| Implement or review application code | `code-clarity-and-types` | `error-handling-and-diagnostics`, `code-change-practices`, and the relevant testing skills |
+| Handle retries, cancellations, unknown outcomes, polling, or task state | `async-state-and-retries` | `web-task-flows-and-states`, `app-feedback-and-states` |
+| Check whether a fact is current or diagnose an API, page, cache, or resource failure | `evidence-and-troubleshooting` | `testing-strategy` |
+| Review or tune only the light visual layer of an enterprise PC Web, admin, dashboard, or SaaS interface | `tob-visual-review` | The owning `tob-*` topic skills such as `tob-color-and-brand`, `tob-typography-and-layout`, `tob-surfaces-and-icons`, and `tob-data-viz-and-density`; add `web-*` only when behavior or accessibility is in scope |
+| Review or tune only the light brand and visual layer of a consumer mobile App or H5 | `toc-visual-review` | The owning `toc-*` topic skills such as `toc-brand-and-color`, `toc-typography-and-layout`, `toc-shapes-surfaces-icons`, and `toc-data-viz-and-density`; add `app-*` or `web-*` only when behavior or accessibility is in scope |
+| Design or review the complete experience of an enterprise PC Web, admin, dashboard, or SaaS interface | `web-task-flows-and-states` | The task-specific `web-*` skills, plus the light visual layer through `tob-visual-review` and its `tob-*` topics |
+| Design or review a complete consumer mobile App | `app-experience-foundations` | The task-specific `app-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and optional light-brand skills from `toc-brand-and-color` onward |
+| Design or review the complete experience of a mobile H5 site or a browser flow used on phones | `web-task-flows-and-states` | The task-specific `web-*` skills, `interaction-motion` or `gesture-haptics-and-sound`, and the light visual layer through `toc-visual-review` and its `toc-*` topics |
+| Verify a UI fix or choose the right layer for a regression check | `ui-evidence-and-recheck` | `testing-strategy`, plus the relevant visual or behavior skill |
+
+## Library layout
+
+```text
+skills/
+  design/
+    ui/       26 skills: ToB (5), ToC (5), App (8), Web (8)
+    animate/  2 skills: interaction motion, gesture/haptics/sound
+  coding/
+    rules/    6 skills: code rules, delivery, async state, evidence
+    test/     3 skills: testing, UI evidence, text encoding
+```
+
+The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family.
+
+### ToB visual skills (enterprise PC Web)
+
+| Skill | What it covers |
+|---|---|
+| [`tob-color-and-brand`](skills/design/ui/tob-color-and-brand/SKILL.md) | Enterprise visual position, brand and imagery, semantic color roles, pairing and area budgets. |
+| [`tob-typography-and-layout`](skills/design/ui/tob-typography-and-layout/SKILL.md) | Type families and scale, wrapping and alignment, mixed-script text, spacing, grids and containers. |
+| [`tob-surfaces-and-icons`](skills/design/ui/tob-surfaces-and-icons/SKILL.md) | Radii and borders, elevation, surface materials and iconography. |
+| [`tob-data-viz-and-density`](skills/design/ui/tob-data-viz-and-density/SKILL.md) | Dashboard charts, axes and marks, legends and the density modes for dense workflows. |
+| [`tob-visual-review`](skills/design/ui/tob-visual-review/SKILL.md) | Rule precedence, visual conflict handling, caps and the ToB visual self-check. |
+
+### ToC visual skills (consumer mobile)
+
+| Skill | What it covers |
+|---|---|
+| [`toc-brand-and-color`](skills/design/ui/toc-brand-and-color/SKILL.md) | The optional light brand layer for consumer apps and H5: brand, imagery, color roles and balance. |
+| [`toc-typography-and-layout`](skills/design/ui/toc-typography-and-layout/SKILL.md) | Type hierarchy, wrapping and numerals, spacing rhythm, canvas and content width. |
+| [`toc-shapes-surfaces-icons`](skills/design/ui/toc-shapes-surfaces-icons/SKILL.md) | Corner radii, strokes, shadows, materials and icon rules for mobile surfaces. |
+| [`toc-data-viz-and-density`](skills/design/ui/toc-data-viz-and-density/SKILL.md) | Mobile charts, semantic chart colors, labels and comfortable versus compact views. |
+| [`toc-visual-review`](skills/design/ui/toc-visual-review/SKILL.md) | Priority, hard visual budgets, self-check and caveats for ToC visual review. |
+
+### App experience skills
+
+| Skill | What it covers |
+|---|---|
+| [`app-experience-foundations`](skills/design/ui/app-experience-foundations/SKILL.md) | Scope and priority, workflow, core platform principles, information architecture and navigation. |
+| [`app-layout-and-touch`](skills/design/ui/app-layout-and-touch/SKILL.md) | Safe areas, touch targets, reachability, adaptive layout, large text and input methods. |
+| [`app-visual-roles-and-icons`](skills/design/ui/app-visual-roles-and-icons/SKILL.md) | App type and color roles, materials, dark/high-contrast fallback values, icons and brand. |
+| [`app-forms-and-validation`](skills/design/ui/app-forms-and-validation/SKILL.md) | Content and voice, data entry, validation timing, errors and recovery. |
+| [`app-feedback-and-states`](skills/design/ui/app-feedback-and-states/SKILL.md) | Feedback hierarchy, loading, empty/error states, undo, notifications and system surfaces. |
+| [`app-privacy-and-accessibility`](skills/design/ui/app-privacy-and-accessibility/SKILL.md) | Permission and trust design, privacy, screen readers, contrast and motor/cognitive access. |
+| [`app-platform-adaptation`](skills/design/ui/app-platform-adaptation/SKILL.md) | Platform differences across iOS/iPadOS, Android, HarmonyOS, One UI, HyperOS and WeChat Mini Programs. |
+| [`app-review-and-handoff`](skills/design/ui/app-review-and-handoff/SKILL.md) | Anti-patterns, review gates, P0 checks, release questions and the one-page handoff. |
+
+### Web experience skills
+
+| Skill | What it covers |
+|---|---|
+| [`web-task-flows-and-states`](skills/design/ui/web-task-flows-and-states/SKILL.md) | Web task constraints, navigation, and the complete set of page states from loading through permission denied. |
+| [`web-tables-and-filters`](skills/design/ui/web-tables-and-filters/SKILL.md) | Dense tables, sorting, filtering, pagination, selection and overflow behavior. |
+| [`web-forms-and-recovery`](skills/design/ui/web-forms-and-recovery/SKILL.md) | Labels, validation feedback, saving, duplicate submissions and recovery from mistakes. |
+| [`web-keyboard-focus-and-dialogs`](skills/design/ui/web-keyboard-focus-and-dialogs/SKILL.md) | Keyboard operation, visible focus, focus trapping and return, modal dialogs, drawers and live feedback. |
+| [`web-accessibility-and-themes`](skills/design/ui/web-accessibility-and-themes/SKILL.md) | WCAG 2.2 AA baseline, semantics and ARIA, zoom/reflow, dark, forced-colors and reduced-transparency behavior. |
+| [`web-responsive-and-input`](skills/design/ui/web-responsive-and-input/SKILL.md) | Responsive breakpoints and layouts for touch, mouse and hybrid devices. |
+| [`web-permissions-and-trust`](skills/design/ui/web-permissions-and-trust/SKILL.md) | Role and browser-capability permissions, safe error copy, user control and trust. |
+| [`web-review-and-handoff`](skills/design/ui/web-review-and-handoff/SKILL.md) | Web review flow, P0 checklist, evidence and the one-page handoff. |
+
+### Motion and gesture skills
+
+| Skill | What it covers |
+|---|---|
+| [`interaction-motion`](skills/design/animate/interaction-motion/SKILL.md) | Purposeful motion, transitions, interruptibility, reduced-motion behavior and motion checks. |
+| [`gesture-haptics-and-sound`](skills/design/animate/gesture-haptics-and-sound/SKILL.md) | Platform gestures, gesture conflicts, haptics and sound with accessible alternatives. |
+
+### Coding rules
+
+| Skill | What it covers |
+|---|---|
+| [`code-clarity-and-types`](skills/coding/rules/code-clarity-and-types/SKILL.md) | Simplicity, clear interfaces, explicit parameters, strict typing, pure functions and focused comments. |
+| [`error-handling-and-diagnostics`](skills/coding/rules/error-handling-and-diagnostics/SKILL.md) | Explicit failures, actionable errors, safe user messages, structured logs and redaction. |
+| [`code-change-practices`](skills/coding/rules/code-change-practices/SKILL.md) | Dependencies, documentation, modularity, reuse, minimal change and respected repository conventions. |
+| [`delivery-and-review-workflow`](skills/coding/rules/delivery-and-review-workflow/SKILL.md) | Scope, accepted contracts, one-pass delivery, review-to-fix loops, ownership and commit hygiene. |
+| [`async-state-and-retries`](skills/coding/rules/async-state-and-retries/SKILL.md) | Truthful progress and task state, idempotent retries, cancellation, polling, ordering and caches. |
+| [`evidence-and-troubleshooting`](skills/coding/rules/evidence-and-troubleshooting/SKILL.md) | Current evidence, unverified claims, rendered UI proof and layered diagnosis of failing resources. |
+
+### Testing and verification
+
+| Skill | What it covers |
+|---|---|
+| [`testing-strategy`](skills/coding/test/testing-strategy/SKILL.md) | Choosing test layers, targeted diagnosis versus final validation, regression protection and reporting. |
+| [`ui-evidence-and-recheck`](skills/coding/test/ui-evidence-and-recheck/SKILL.md) | Baseline capture, UI evidence conditions, before/after comparison and same-condition recheck. |
+| [`text-encoding-safety`](skills/coding/test/text-encoding-safety/SKILL.md) | Safe edits to non-ASCII files, encoding and line-ending checks, and recovery from garbled text. |
+
+## How skills combine
+
+- For an enterprise admin interface, use the `web-*` skills for behavior, states and accessibility, then add the `tob-*` skills for the light visual layer. Load `web-tables-and-filters`, `web-forms-and-recovery` or `web-keyboard-focus-and-dialogs` only when the page contains those concerns.
+- For a native mobile app, start with `app-experience-foundations`, then load the `app-*` topics the screen needs. Add `toc-brand-and-color` and the other `toc-*` visual skills when a consumer product needs a brand layer; App keeps the final say on dark, high-contrast and reduced-transparency behavior.
+- For a mobile H5 experience, use the `web-*` skills for interaction and accessibility and the `toc-*` skills for brand and visual polish. `interaction-motion` and `gesture-haptics-and-sound` cover motion and gesture concerns for either family.
+- For implementation work, load the `coding/rules` skills that match the change. For example, an idempotent payment retry uses `async-state-and-retries` and `error-handling-and-diagnostics`; a fix is not finished until `testing-strategy` and, for a UI issue, `ui-evidence-and-recheck` say what evidence is still missing.
+- `delivery-and-review-workflow` is the coordination skill for multi-step work: it keeps the accepted scope, review findings and uncommitted changes distinct. It does not replace the specialist skills above.
+
+Each `SKILL.md` names the related skills it expects. When a rule explicitly hands an issue to another skill, follow that handoff rather than copying the rule into a new place.
+
+## Visual role and token handoff
+
+- Every surface has one visual source. The `tob-*` skills own light visual roles and values for enterprise PC Web. The `toc-*` skills own the optional light brand and visual layer for consumer mobile App and H5. The `app-*` skills own native App experience and its shared fallback for dark, high-contrast, and reduced-transparency roles in `app-visual-roles-and-icons`; `web-*` owns complete browser behavior and themes and reuses that shared fallback when no existing design system exists. Light brand and dark fallback are not competing brands, and engineering must not infer either one from default component-library values.
+- There is one token owner per product. This library defines visual roles, values, and constraints; it does not deliver CSS variables, token JSON, or component specifications. The product names one design-system or visual lead as the sole owner of machine-readable tokens. That owner exports once from the visual source above and records the source skill and section, version or date, derived or overridden items, and contrast acceptance. Engineering, skill authors, and other roles do not issue competing tokens from the same source. If no owner is named, the handoff must say "tokens pending export" and cannot claim visual sign-off.
+- Every exported token includes at least the role name, value, allowed background and state, text or graphics use, and source. Brand substitution changes only brand roles; semantic roles keep their meaning. Readability takes priority when decorative choices conflict, and derived values are recalculated before entering the token table. Brand inputs, derivation, and conflict rules remain in each visual family's brand guidance. Default values are team baselines, not platform mandates.
+
+## Assets and provenance
+
+Skills distinguish official platform requirements from team-chosen baselines and show their sources where a rule depends on a standard. Those references are guidance, not a claim of certification.
+
+The six Material Symbols Outlined SVG examples in `skills/design/ui/app-visual-roles-and-icons/assets/open-resources/` are third-party assets under Apache License 2.0. Their source URLs and license are recorded in [`SOURCE.md`](skills/design/ui/app-visual-roles-and-icons/assets/open-resources/SOURCE.md). Proprietary Apple HIG screenshots are not included.
+
+## Generate and validate the index
+
+`llm.txt` is a generated index, not a hand-maintained list. Create a project-local virtual environment, install the pinned validation dependencies, and run these commands from the repository root in that environment (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macOS or Linux: `source .venv/bin/activate`):
+
+```text
+python -m venv .venv
+python -m pip install --requirement requirements-dev.txt
+python scripts/generate_llm_txt.py
+python scripts/validate_skills.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+`requirements-dev.txt` pins `markdown-it-py` and its URL helper; the validator uses that CommonMark parser for links and images. The generator reads every `SKILL.md` frontmatter and rewrites `llm.txt` in a stable order using only the standard library. The validator checks frontmatter (including the double-quoted JSON description rule), directory and skill names, the 500-character description limit, checked text for CJK characters (this is not a general language classifier), local links, required Related skills sections, legacy skill names, and that `llm.txt` matches the skill files. The tests run focused checks for parsing, index updates and Markdown links. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
+
+`.github/workflows/update-llm-txt.yml` installs `requirements-dev.txt`, then runs the script tests, generator and validator on branch pushes except a push that only changes `llm.txt`, and it can also be started manually. If `llm.txt` changed, the workflow refreshes the pushed branch, regenerates and validates on its latest commit, then commits only that file back as `github-actions[bot]` with `[skip ci]`. If the branch advanced while the job ran, it retries on the refreshed commit up to three times without force-pushing. This keeps the generated file current without another workflow run. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. It covers scope, English writing requirements, provenance, local checks, and how the generated index behaves in CI. The generator needs only the Python standard library; validation and tests use the pinned dependencies in `requirements-dev.txt`.
+
+## License
+
+The project is licensed under the Apache License 2.0; see [LICENSE](LICENSE). Third-party assets retain their own attribution and license notices.

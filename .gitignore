@@ -52,3 +52,8 @@ bin/_chunks/
 bin/cli-wrapper.mjs
 bin/cli.d.mts
 .cli-preview-out/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/

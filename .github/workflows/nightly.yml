@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "0 14 * * *" # 22:00 Asia/Shanghai
   workflow_dispatch:
-  push:
-    tags:
-      - "nightly-test-*"
 
 permissions:
   contents: read

@@ -2,6 +2,12 @@
 
 Links to local files below are relative to the source repository. In the published npm package, the same files are under `dist/skills/`.
 
+## ncmdump
+
+The `ncm-to-mp3` skill under `skills/tools/ncm-to-mp3/` bundles the unmodified Windows x64 CLI executable and license texts from [taurusxin/ncmdump](https://github.com/taurusxin/ncmdump) release [`v2.0.0`](https://github.com/taurusxin/ncmdump/releases/tag/v2.0.0), annotated tag `f9cdd6eee1d882afecf68f73d97e2b7a9ec4ac23`, commit `947892db72ba46d6e0f75927b2ac1ce0f4e63ab5`. It is not adapted from an upstream agent skill: [`SKILL.md`](skills/tools/ncm-to-mp3/SKILL.md) and [`SOURCE.md`](skills/tools/ncm-to-mp3/SOURCE.md) are local usage and provenance documentation.
+
+The bundled executable is `scripts/ncmdump.exe` from the official `ncmdump-cli-2.0.0-windows-x64.zip` asset (archive SHA-256 `46070b537a6a159e11af42fa04edd1a325078a353befbe08aee9810003e92752`). The upstream MIT [`LICENSE.txt`](skills/tools/ncm-to-mp3/scripts/LICENSE.txt) and the five dependency texts for cxxopts, nlohmann-json, TagLib, utfcpp, and zlib are retained verbatim under `scripts/licenses/`. The archive's `libncmdump.dll` is excluded because upstream states that the CLI does not need it. No binary bytes were modified. Per-file SHA-256 values, pinned source references, behavioral observations, and the update procedure are recorded in [`SOURCE.md`](skills/tools/ncm-to-mp3/SOURCE.md).
+
 ## awesome-gamedev-agent-skills
 
 The 83 game-development skills under `skills/game-dev/` are adapted from the [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) repository, release `v3.0.1` (commit `3c9662a0a9b2a20ca064035571e51d5fc990e569`). That collection is licensed under the Apache License 2.0, and its license text is retained verbatim at [`skills/game-dev/routing/router/LICENSE`](skills/game-dev/routing/router/LICENSE). This repository's [LICENSE](LICENSE) is also Apache License 2.0; its wording and formatting differ from the upstream copy.

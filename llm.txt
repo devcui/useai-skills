@@ -1,6 +1,6 @@
 # USEAI Skills
 
-> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), the engineering rules that carry a change from planning through verification and delivery, a CNB MCP integration for repository and CI operations, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, CLI workflow, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, and a music-production skill for original instrumental composition, arrangement, rendering, and mastering.
+> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), the engineering rules that carry a change from planning through verification and delivery, GitHub and CNB MCP integrations for repository, collaboration, and CI operations, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, CLI workflow, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, and a music-production skill for original instrumental composition, arrangement, rendering, and mastering.
 
 ## ToB visual skills (enterprise PC Web)
 
@@ -73,6 +73,7 @@
 
 ## Developer service integrations
 
+- [github-mcp](skills/coding/integrations/github-mcp/SKILL.md): Official GitHub MCP: hosted remote access or local stdio, Docker, and self-hosted HTTP, authentication boundaries, repository, code, issue, pull request, Actions, and security tools, safe writes and recovery, and routing to the 18 official MCP workflow skills.
 - [cnb-mcp](skills/coding/integrations/cnb-mcp/SKILL.md): Official CNB MCP: connecting the Node.js stdio server, resolving workspace and host, checking status, OAuth device login or CNB_TOKEN, requesting platform guides, making read or write calls through cnb_run, and routing deeper workflows to the 11 official CNB companion skills.
 
 ## 3D modeling

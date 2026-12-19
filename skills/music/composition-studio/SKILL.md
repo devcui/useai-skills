@@ -1,5 +1,5 @@
 ---
-name: music-production
+name: composition-studio
 description: "Use when the user wants original instrumental music, even if they only call it a song or ask for a score, loop, arrangement, revision, MIDI, stems or mix: game, film, video or visual-novel cues, orchestral, piano, jazz, rock, pop, electronic, chiptune or lo-fi pieces; scripts check, perform, render, mix and master every note the agent writes to MIDI, stems, MP3 and seamless game loops, with no audio-generation model and every note editable and re-renderable."
 metadata:
   author: "owoevan-dev"
@@ -10,7 +10,7 @@ metadata:
   compatibility: "Python 3.10+ with NumPy. FluidSynth 2.x and FFmpeg 6 or newer: pinned portable builds on Windows x64, the system packages on Linux and macOS. Sound banks are downloaded once from this project's GitHub release (twenty-five built here, six repacked unchanged from FreePats), each checked against a pinned SHA-256, with each publisher's own download as the fallback. No GPU and no audio model. Needs a shell, internet access for the setup and a folder that persists (tested: Claude Code, Codex)."
 ---
 
-# Music production
+# Composition Studio
 
 The music is written, not generated. You decide every note, chord, velocity and placement; the scripts validate the project, question the score, perform it, render it on sampled instruments, mix and master it, and measure the result. A clean render shows the pipeline worked, not that the music does. Listening decides that.
 

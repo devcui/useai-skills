@@ -7,13 +7,12 @@ import { extractMarkdownDestinations } from './validate-skills.js';
 export const PACKAGE_SKILLS_DIR = path.join('dist', 'skills');
 export const ROUTER_NAME_OVERRIDES = new Map([
   ['agent-sprite-forge', 'useai-sprite-forge'],
-  ['music-production', 'useai-music'],
 ]);
 const OWNERSHIP_HEADING = '## Visual role and token handoff';
 const SOURCE_OWNERSHIP_LINK = '../../../../README.md#visual-role-and-token-handoff';
 const PACKAGED_OWNERSHIP_LINK = '../../../SKILL.md#visual-role-and-token-handoff';
 const MAX_DESCRIPTION_LENGTH = 500;
-const CATEGORY_LABEL_OVERRIDES = new Map([['3d', '3D']]);
+const CATEGORY_LABEL_OVERRIDES = new Map([['3d', '3D'], ['music', 'Composition Studio']]);
 
 /** @param {string} category @returns {string} */
 function labelForCategory(category) {

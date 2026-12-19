@@ -126,7 +126,7 @@ test('buildPackageSkills uses the packaged names for mapped and numeric categori
   const root = await makeDir(t);
   await writeSkill(root, 'skills/3d/sculta-3d-modeling', 'sculta-3d-modeling');
   await writeSkill(root, 'skills/agent-sprite-forge/codeart2d', 'codeart2d');
-  await writeSkill(root, 'skills/music-production', 'music-production');
+  await writeSkill(root, 'skills/music/composition-studio', 'composition-studio');
   await writeFile(
     path.join(root, 'README.md'),
     catalog([
@@ -140,7 +140,7 @@ test('buildPackageSkills uses the packaged names for mapped and numeric categori
       },
       {
         heading: 'Music production',
-        rows: [['music-production', 'skills/music-production/SKILL.md', 'Composes original music.']],
+        rows: [['composition-studio', 'skills/music/composition-studio/SKILL.md', 'Composes original music.']],
       },
     ]),
     'utf8',
@@ -156,8 +156,8 @@ test('buildPackageSkills uses the packaged names for mapped and numeric categori
   assert.match(threeD, /^# USEAI 3D guides$/m);
   assert.match(threeD, /from the 3D collection: 3D modeling;/);
   const music = await readFile(path.join(root, 'dist/skills/useai-music/SKILL.md'), 'utf8');
-  assert.match(music, /^# USEAI Music Production guides$/m);
-  assert.match(music, /\[references\/SKILL\.md\]\(references\/SKILL\.md\)/);
+  assert.match(music, /^# USEAI Composition Studio guides$/m);
+  assert.match(music, /\[references\/composition-studio\/SKILL\.md\]\(references\/composition-studio\/SKILL\.md\)/);
   assert.match(music, /`useai-3d`: 3D guides\./);
   assert.match(music, /`useai-sprite-forge`: Agent Sprite Forge guides\./);
 });

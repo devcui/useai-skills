@@ -1,6 +1,6 @@
 # USEAI Skills
 
-USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), the engineering rules that carry a change from planning through verification and delivery, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, CLI workflow, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, and a music-production skill for original instrumental composition, arrangement, rendering, and mastering.
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), the engineering rules that carry a change from planning through verification and delivery, a CNB MCP integration for repository and CI operations, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, CLI workflow, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, and a music-production skill for original instrumental composition, arrangement, rendering, and mastering.
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
@@ -23,7 +23,7 @@ npx skills sync
 
 The package ships seven category entry skills under `dist/skills/`: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-3d`, `useai-piral`, `useai-sprite-forge`, and `useai-music`. Each entry has one `SKILL.md` whose body is the index for that category, plus a `references/` folder holding the guides and their assets. Agents see these seven skills; they read an entry's `SKILL.md`, then open only the referenced guides the task needs. The guides under `references/` are supporting documents, not separately registered skills. Each entry lists the other category entries under `Related skills` for cross-category handoffs. `skills sync` installs all seven entries from `node_modules/@devcui/useai-skills`.
 
-Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 139 guides remain individual skills.
+Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 140 guides remain individual skills.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
@@ -43,6 +43,7 @@ Start with the smallest set of skills that covers the job. For a question or a r
 | Implement or review application code | `code-clarity-and-types` | `error-handling-and-diagnostics`, `code-change-practices`, and the relevant testing skills |
 | Handle retries, cancellations, unknown outcomes, polling, or task state | `async-state-and-retries` | `web-task-flows-and-states`, `app-feedback-and-states` |
 | Check whether a fact is current or diagnose an API, page, cache, or resource failure | `evidence-and-troubleshooting` | `testing-strategy` |
+| Work with CNB repositories, issues, pull requests, builds, registries, or account data through the official MCP server | `cnb-mcp` | `evidence-and-troubleshooting` for current external evidence and `error-handling-and-diagnostics` for safe failures |
 | Review or tune only the light visual layer of an enterprise PC Web, admin, dashboard, or SaaS interface | `tob-visual-review` | The owning `tob-*` topic skills such as `tob-color-and-brand`, `tob-typography-and-layout`, `tob-surfaces-and-icons`, and `tob-data-viz-and-density`; add `web-*` only when behavior or accessibility is in scope |
 | Review or tune only the light brand and visual layer of a consumer mobile App or H5 | `toc-visual-review` | The owning `toc-*` topic skills such as `toc-brand-and-color`, `toc-typography-and-layout`, `toc-shapes-surfaces-icons`, and `toc-data-viz-and-density`; add `app-*` or `web-*` only when behavior or accessibility is in scope |
 | Design, implement or review a Web interface that explicitly follows Adobe Spectrum 2 | `spectrum-design-foundations` | `spectrum-s2-composition`, `spectrum-component-guidance`, and `spectrum-content-design`; `react-spectrum-2` for React S2 or `spectrum-web-components` for Web Components Gen 2; `spectrum-visual-review`, task-specific `web-*`, `react-aria-accessibility` for custom React controls, and `interaction-motion` when in scope |
@@ -69,6 +70,7 @@ skills/
   coding/
     rules/    6 skills: code rules, delivery, async state, evidence
     test/     3 skills: testing, UI evidence, text encoding
+    integrations/ 1 skill: CNB MCP operations and login workflow
   3d/
     sculta-3d-modeling/ 1 skill: Sculta 3D modeling with CLI and MCP workflows
   piral/        4 skills: Piral architecture, pilets, CLI development, operations
@@ -88,6 +90,8 @@ skills/
 ```
 
 The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. The eight Spectrum and React Aria skills are opt-in: the Spectrum 2 guidance applies only when the product explicitly adopts Adobe Spectrum 2, the implementation is chosen as React Spectrum 2 or Spectrum Web Components Gen 2, and React Aria is used for custom controls or a project that explicitly selects it. They do not change the default ToB or ToC visual layers. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family.
+
+The `coding/integrations` branch holds original guidance for external developer services available through MCP. The `cnb-mcp` skill covers the official CNB MCP server for repositories, issues, pull requests, releases, builds, registries, workspaces, and knowledge-base retrieval. It does not bundle the server; it links the upstream repository and documents connection checks, login, and safe calls. General engineering and verification rules remain with the owning `coding/rules` and `coding/test` skills.
 
 The `game-dev` branch is the third-party game-development collection. Use `routing/router` when the route is unclear; a complete game from an open brief starts with `game-loop`, and a focused fix starts with the closest specialist. Engine skills own engine APIs, genre guides own game structure, and discipline and workflow skills cover cross-engine technique and shipping work. They are selected by the task, not loaded as a bundle.
 
@@ -183,6 +187,12 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 | [`testing-strategy`](skills/coding/test/testing-strategy/SKILL.md) | Choosing test layers, targeted diagnosis versus final validation, regression protection and reporting. |
 | [`ui-evidence-and-recheck`](skills/coding/test/ui-evidence-and-recheck/SKILL.md) | Baseline capture, UI evidence conditions, before/after comparison and same-condition recheck. |
 | [`text-encoding-safety`](skills/coding/test/text-encoding-safety/SKILL.md) | Safe edits to non-ASCII files, encoding and line-ending checks, and recovery from garbled text. |
+
+### Developer service integrations
+
+| Skill | What it covers |
+|---|---|
+| [`cnb-mcp`](skills/coding/integrations/cnb-mcp/SKILL.md) | Official CNB MCP: connecting the Node.js stdio server, resolving workspace and host, checking status, OAuth device login or `CNB_TOKEN`, requesting platform guides, making read or write calls through `cnb_run`, and routing deeper workflows to the 11 official CNB companion skills. |
 
 ## 3D modeling
 
@@ -362,6 +372,7 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 - For a native mobile app, start with `app-experience-foundations`, then load the `app-*` topics the screen needs. Add `toc-brand-and-color` and the other `toc-*` visual skills when a consumer product needs a brand layer; App keeps the final say on dark, high-contrast and reduced-transparency behavior.
 - For a mobile H5 experience, use the `web-*` skills for interaction and accessibility and the `toc-*` skills for brand and visual polish. `interaction-motion` and `gesture-haptics-and-sound` cover motion and gesture concerns for either family.
 - For implementation work, load the `coding/rules` skills that match the change. For example, an idempotent payment retry uses `async-state-and-retries` and `error-handling-and-diagnostics`; a fix is not finished until `testing-strategy` and, for a UI issue, `ui-evidence-and-recheck` say what evidence is still missing.
+- For CNB repository, Issue, pull request, release, build, registry, or knowledge-base work, load `cnb-mcp`; it owns MCP connection checks, login, host and repository context, and `cnb_run` usage. Add `evidence-and-troubleshooting` when a CNB claim needs current-source verification.
 - For a complete game from a short idea, start with `game-loop`; for a focused bug, feature, or concept whose owner is clear, start with the closest specialist. Use `router` only when the right engine or skill is unclear, then load the one chosen specialist. Add discipline, genre, or workflow skills only for the problem in front of the project, and use `web-game-playtest` to verify a browser build. Game guidance does not replace the `coding/*` delivery and testing skills when the work changes code.
 - For a parametric 3D part or assembly, load `sculta-3d-modeling`: run the published CLI through `npx -y sculta-3d` for one-shot builds and use the `sculta-mcp` server when the client supports MCP. Confirm the installed version and run a strict evaluation on a small model before relying on the local setup. Add `create-game-assets` only when the mesh feeds a game-art pipeline, and leave interface visual decisions to the design-system skills.
 - For a Piral microfrontend, start with `piral-architecture` to settle the shell and pilet boundaries. Load `piral-pilets` for pilet code, `piral-development` for local commands run through the project-local CLI with `npx --no-install`, and `piral-operations` before touching feeds, authentication, hosting, or rollout. Use the repository's `web-*` and `coding/*` skills for interface behavior and engineering rigor; Piral rules do not replace them.
@@ -386,6 +397,8 @@ The six Material Symbols Outlined SVG examples in `skills/design/ui/app-visual-r
 The Spectrum and React Aria skills are original summaries linked to official documentation; no Adobe code or assets are bundled.
 
 Sculta is an external project by wrong-nebula at [github.com/wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) under GPL-3.0-or-later. The `sculta-3d-modeling` skill is original usage guidance: it invokes the published `sculta-3d` npm package through npx and does not copy, bundle, or relicense upstream engine code. The skill records the checked release (0.4.7 on 2026-12-18) and links its official CLI and MCP references.
+
+CNB and its MCP server are maintained in the MIT-licensed [cnb/skills/cnb-skill](https://cnb.cool/cnb/skills/cnb-skill) project. The `cnb-mcp` skill is original usage guidance for the published `@cnbcool/cnb-cli` MCP server; it does not copy or bundle upstream code. It records the checked release `1.26.19` (commit `57b05a05121437fd1b206827357872ebad6d35`), links the official documentation, and maps the project's 11 upstream companion skills to the MCP workflow. The source record is in [`skills/coding/integrations/cnb-mcp/SOURCE.md`](skills/coding/integrations/cnb-mcp/SOURCE.md).
 
 Piral is an MIT-licensed open-source project by smapiot at [github.com/smapiot/piral](https://github.com/smapiot/piral). The four `piral-*` skills are original guidance that invokes the project's installed `piral-cli` through `npx`; they do not copy, bundle, or relicense upstream code. The skills record the checked Piral 1.13.0 release (2026-12-03) and link the official documentation.
 

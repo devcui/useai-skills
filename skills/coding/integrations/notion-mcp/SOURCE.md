@@ -1,0 +1,19 @@
+# Source and verification
+
+This skill is original usage guidance for Notion's official hosted MCP server. It does not copy, bundle, install, or modify Notion server code, prompts, native Skills, cookbook skills, or other assets. The official documentation remains authoritative as plans, tools, limits, and lifecycle dates change.
+
+Checked on 2026-12-19. The hosted documentation is rolling and publishes no server release pin. Reviewed vendor sources:
+
+- [Notion MCP overview](https://developers.notion.com/guides/mcp/overview) for official ownership, the hosted service, and native Skills.
+- [Connect to Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp) and the [client guide](https://developers.notion.com/guides/mcp/build-mcp-client) for the hosted endpoint, transport, OAuth PKCE flow, token lifetimes and rotation, MCP tokens, legacy SSE retirement, and the local-server distinction.
+- [Enterprise-managed authorization](https://developers.notion.com/guides/mcp/enterprise-managed-authorization) for the Enterprise, SAML, admin, and ID-JAG requirements.
+- [Supported tools](https://developers.notion.com/guides/mcp/mcp-supported-tools), [tool FAQs](https://developers.notion.com/guides/mcp/tools-faqs), and the [search](https://developers.notion.com/guides/mcp/tools-search-reference), [pages](https://developers.notion.com/guides/mcp/tools-pages-reference), [databases](https://developers.notion.com/guides/mcp/tools-databases-reference), and [comments/history](https://developers.notion.com/guides/mcp/tools-comments-reference) references for exact hosted names, dynamic catalogs, plan gates, confirmation requirements, and recovery behavior.
+- [Security best practices](https://developers.notion.com/guides/mcp/mcp-security-best-practices) for user-bound permissions, prompt injection, connected-source exposure, and admin controls.
+- [MCP rate limits](https://developers.notion.com/guides/mcp/rate-limits), API [request limits](https://developers.notion.com/reference/request-limits), and [Notion Skills with MCP](https://developers.notion.com/guides/mcp/notion-skills) for call budgets, retry behavior, history/Skill limits, and native Skills usage.
+- [Notion Help: Connect AI tools with Notion MCP](https://www.notion.com/help/notion-mcp) for the product description and admin/plan context.
+
+The official legacy repository is [makenotion/notion-mcp-server](https://github.com/makenotion/notion-mcp-server). Its [README at commit d7e3bbd62890f9efca2cd54449ac072f3bd1a4ba](https://github.com/makenotion/notion-mcp-server/blob/d7e3bbd62890f9efca2cd54449ac072f3bd1a4ba/README.md) records the local package, stdio default, integration-token authentication, v2.0.0 tool changes, and reduced maintenance status. The floating [main package manifest](https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/package.json) read on the check date showed version 2.7.0; that branch URL is not an immutable release pin. The skill treats this as the legacy alternative, not the hosted tool contract.
+
+Notion's [notion-cookbook MCP client skills](https://github.com/makenotion/notion-cookbook/tree/38ad2dcfccfcca16fda042790e1c43b28c7f8168/skills/mcp-clients) were checked at commit 38ad2dcfccfcca16fda042790e1c43b28c7f8168. They are mentioned only to distinguish vendor-native workflows from this original guidance; none is copied or required by this skill. No upstream license text or asset is redistributed here.
+
+Limits of this verification: no server was installed, configured, authenticated, or called, so per-connection availability and live schemas were not enumerated. Hosted references currently document deletion tools and a broader catalog than the pinned legacy README; the skill follows the hosted references and explicitly warns against mixing them. Rate limits, beta features, and OAuth behavior may change.

@@ -49,6 +49,23 @@ All upstream scripts and bundled asset bytes are unchanged. The disclosed vocabu
 
 ## Additional music skills
 
+### music-listening (original USEAI code)
+
+`music-listening` under `skills/music/music-listening/` is original USEAI code and documentation, first written on 2026-12-20. No third-party code or model weights are bundled. It calls independently installed open-source packages at run time: librosa 1.0.1 (ISC), soundfile 0.14.0 (BSD-3-Clause), numpy 2.5.5 (BSD), and scipy 1.18.1 (BSD), with their transitive dependencies. The librosa project had about 10,000 GitHub stars at selection time. Its primary functionality used here is deterministic signal analysis, including optional monophonic pYIN; it is not an audio-language model. Source URLs, roles, versions, and update rules are in [`SOURCE.md`](skills/music/music-listening/SOURCE.md).
+
+### songsee
+
+The `songsee` skill under `skills/music/songsee/` is new USEAI wrapper guidance for [steipete/songsee](https://github.com/steipete/songsee), pinned at commit `e2a30f7deb7a7974053c210b9d2323e465af8c25` (module pseudo-version `v0.1.5-0.20261219015141-e2a30f7deb7a`), about 89 GitHub stars at selection. The upstream project is MIT-licensed, copyright steipete. No upstream source, binary, image, or third-party Go dependency is bundled or relicensed here; the CLI is installed separately under `D:\MusicSkill\.listening-runtime\bin` on this machine. Local verification rendered a synthetic WAV to a PNG. Source metadata and update steps are in [`skills/music/songsee/SOURCE.md`](skills/music/songsee/SOURCE.md).
+
+### galdr
+
+The `galdr` skill under `skills/music/galdr/` is new original USEAI wrapper guidance for [sellemain/galdr](https://github.com/sellemain/galdr), Python package version `0.8.0` (MIT per PyPI and installed metadata), about 11 GitHub stars at selection. The upstream repository also publishes a separately MIT-0-licensed agent skill; this local wrapper is not a verbatim copy. No galdr code, wheel, or dependency is bundled or relicensed here. It was installed in the local listening runtime and its `listen` command returned exit 0 on a synthetic WAV under Windows; upstream metadata declares only Linux/macOS, so this is a local observation and experimental. Update details are in [`skills/music/galdr/SOURCE.md`](skills/music/galdr/SOURCE.md).
+
+### hear-music
+
+The `hear-music` skill under `skills/music/hear-music/` is new USEAI wrapper guidance plus the retained upstream LICENSE for [nekyialabs/hear-music](https://github.com/nekyialabs/hear-music), commit `413f77c5fb462287df6861988b8e1219b06605c0`, package version `0.2.0`, about 13 GitHub stars at selection. The upstream license is the Nekyia Labs Source-Available License: personal, educational, and non-commercial use is allowed, while commercial use requires a separate license. It is not MIT or Apache-2.0. No upstream Python code is bundled; the CLI was installed separately in the local listening runtime. On 2026-12-20 a synthetic WAV was analyzed with exit 0 producing analysis JSON, normalized WAV, spectrogram PNG, and rough MIDI. Its monophonic pitch and key heuristics can mislead on dense or out-of-domain audio, as documented in [`skills/music/hear-music/SOURCE.md`](skills/music/hear-music/SOURCE.md).
+
+
 ### SJY051/music-composition
 
 The `music-composition` skill under `skills/music/music-composition/` is adapted from [SJY051/music-composition](https://github.com/SJY051/music-composition) at commit `07cecf9c8fd15249ea3da311dc9a7c7893ff801f` (upstream version 1.0). The import retains upstream `SKILL.md`, `LICENSE.md`, `references/`, `assets/`, and `scripts/music_theory_sanity_check.py`. It omits upstream development and benchmark material (`README.md`, `README.ko.md`, `benchmarks/`, release notes, roadmaps, maintenance and validation reports, and `.gitignore`). Copyright is by SJY051 and contributors. Under upstream `LICENSE.md`, which is retained verbatim, documentation and skill content are licensed CC BY 4.0 and code is MIT. Locally, frontmatter was rebuilt in USEAI's format with source/commit metadata, the description was condensed, and a `Related skills` section was appended. For the English-only rule, native-script parenthetical glosses and artist-name forms were reduced to the adjacent romanized names, Korean vowel examples were described in English, and four Korean/Japanese search and source entries were translated. No harmony, melody, arrangement, or evaluation rule was intentionally changed. Details are in [`SOURCE.md`](skills/music/music-composition/SOURCE.md).

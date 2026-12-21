@@ -3,7 +3,7 @@ name: code-change-practices
 description: "Use when planning or making code changes, choosing or installing dependencies, documenting code, or organizing modules; covers modern project manifests, project-environment installs, dependency reuse, code as primary documentation, no duplicate docs, reading current sources, business-concern modularity, minimal scoped changes, and matching repository style."
 metadata:
   author: "devcui"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Code Change Practices
@@ -43,3 +43,7 @@ metadata:
 - `delivery-and-review-workflow` - accepted scope, delivery, review-to-fix, and commit rules.
 - `testing-strategy` - validation layers, final checks, and honest reporting of outcomes.
 - `evidence-and-troubleshooting` - verified current evidence for claims about code, runtime, or external behavior.
+- `codebase-design` - designing deep modules and choosing where an interface or seam belongs.
+- `constraint-driven-development` - executable project quality constraints and guards against weakening them.
+- `minimal-complete-change` - the anti-overengineering reuse ladder and smallest complete change.
+- `deprecation-and-migration` - replacing or removing an old path, including compatibility for independent consumers.

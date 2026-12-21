@@ -3,7 +3,7 @@ name: code-clarity-and-types
 description: "Use when writing, reviewing, or modifying code for clarity and type safety; covers priorities, Clean Code, simplicity, explicit parameters, functions, types, imports, purity, comments, and the inputs, outputs, and fallback for accepted design, accessibility, privacy, and irreversible-operation requirements."
 metadata:
   author: "devcui"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Code Clarity and Types
@@ -44,3 +44,5 @@ metadata:
 - `async-state-and-retries` - async task state, request retries, polling, caches, and refresh behavior.
 - `delivery-and-review-workflow` - scope, delivery, review-to-fix, and commit rules.
 - `testing-strategy` - validation layers, cadence, and honest reporting of outcomes.
+- `codebase-design` - deep-module interfaces, seams, adapters, and test surfaces.
+- `minimal-complete-change` - avoiding speculative abstractions and unnecessary code while keeping required behavior.

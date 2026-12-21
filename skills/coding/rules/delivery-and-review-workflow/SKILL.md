@@ -3,7 +3,7 @@ name: delivery-and-review-workflow
 description: "Use for multi-step repository work: scoping, comparing accepted contracts with agent or reviewer proposals, one-pass delivery, ownership boundaries, execution discipline, subagent integration, review-to-fix-to-recheck loops, blockers, commit rules, and diffs; covers repository and AGENTS.md inspection, user-owned decisions, evidence boundaries, and uncommitted changes."
 metadata:
   author: "devcui"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Delivery and Review Workflow
@@ -70,3 +70,10 @@ metadata:
 - `web-review-and-handoff`, `app-review-and-handoff` - domain review, severity triage, evidence handoff, and source records for Web and App experiences.
 - `interaction-motion`, `gesture-haptics-and-sound` - motion, gesture, haptic, and sound behavior when those surfaces are in scope.
 - `tob-visual-review`, `toc-visual-review` - visual review references for the selected visual direction.
+- `codebase-design` - module-interface design when a scoped change reshapes a seam.
+- `constraint-driven-development` - project-owned quality gates that review and delivery enforce.
+- `minimal-complete-change` - keeping the change minimal without shrinking the accepted scope.
+- `ci-cd-and-automation` - pipeline checks and safe feedback after failed automated gates.
+- `observability-and-instrumentation` - production signals and runbooks needed by a scoped change.
+- `deprecation-and-migration` - replacing independent consumers or data shapes through an accepted migration plan.
+- `shipping-and-launch` - launch, rollout, and rollback gates when the accepted scope reaches production.

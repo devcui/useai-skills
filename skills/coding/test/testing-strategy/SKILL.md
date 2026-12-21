@@ -3,7 +3,7 @@ name: testing-strategy
 description: "Use when choosing, running, or reviewing tests, builds, type checks, or validation after code changes to select the least costly effective layer, set the validation cadence, handle regression automation and real external calls, and report actual outcomes."
 metadata:
   author: "devcui"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Testing Strategy
 
@@ -59,3 +59,6 @@ Validate the accepted change with the repository's existing checks, then report 
 - `evidence-and-troubleshooting` - current-evidence discipline and fact disputes.
 - `async-state-and-retries`, `code-clarity-and-types`, `error-handling-and-diagnostics`, `code-change-practices` - owning constraints and fixes.
 - `tob-visual-review`, `toc-visual-review` - visual review references; select the matching UI design or motion skill when the finding belongs there.
+- `constraint-driven-development` - project-chosen gates and guards against skipped checks or weakened thresholds.
+- `observability-and-instrumentation` - verifying production telemetry and alerts rather than assuming they work.
+- `shipping-and-launch` - using test outcomes as part of a launch gate without adding tests for coverage's sake.

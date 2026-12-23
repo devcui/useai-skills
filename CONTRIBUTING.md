@@ -94,7 +94,7 @@ npm version 1.1.0 -m "chore(release): v%s"
 git push --follow-tags
 ```
 
-`npm version` updates `package.json` and `package-lock.json`, commits them and creates the annotated tag. The tag must equal the `package.json` version; the workflow stops before publishing when they differ. [.github/workflows/release.yml](.github/workflows/release.yml) then checks out the tagged commit, installs locked dependencies, runs the script tests and validator, packs the archive, writes `SHA256SUMS`, and builds notes from commits since the newest reachable stable tag (all commits for the first release). It publishes the archive to GitHub Packages with the `latest` dist-tag and as a GitHub Release marked latest, with the tarball and checksum attached.
+`npm version` updates `package.json` and `package-lock.json`, commits them and creates the annotated tag. The tag must equal the `package.json` version, and the committed [CHANGELOG.md](CHANGELOG.md) must already contain a matching `## [X.Y.Z]` section; the workflow stops before publishing when either check fails. [.github/workflows/release.yml](.github/workflows/release.yml) then checks out the tagged commit, installs locked dependencies, runs the script tests and validator, packs the archive, writes `SHA256SUMS`, and builds notes from commits since the newest reachable stable tag (all commits for the first release). It publishes the archive to GitHub Packages with the `latest` dist-tag and as a GitHub Release marked latest, with the tarball and checksum attached.
 
 ### Nightly builds
 

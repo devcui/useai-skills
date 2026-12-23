@@ -35,6 +35,18 @@ jobs:
       - name: Derive the release version from the tag
         id: version
         run: node scripts/ci/release-version.js stable --tag "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - name: Verify the changelog documents this release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const version = process.env.VERSION;
+          if (!fs.readFileSync('CHANGELOG.md', 'utf8').split(/\r?\n/).some((line) => line.startsWith(`## [${version}]`))) {
+            console.error(`CHANGELOG.md has no section for ${version}`);
+            process.exit(1);
+          }
+          NODE
       - name: Run script tests
         run: npm test
       - name: Validate skills and the generated index

@@ -1,6 +1,6 @@
 {
   "name": "@devcui/useai-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A reusable library of English skills for AI agents.",
   "license": "Apache-2.0",
   "type": "module",
@@ -18,7 +18,8 @@
   "files": [
     "dist/skills",
     "llm.txt",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node scripts/ci/build-package-skills.js",

@@ -517,7 +517,7 @@ npm test
 
 ## Releases and package publishing
 
-`npm run build` creates eight category entry skills at `dist/skills/useai-<category>/`; each entry's generated `SKILL.md` indexes its category and its `references/` folder carries the source guides and assets. `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 14:00 UTC (22:00 Asia/Shanghai). Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
+`npm run build` creates eight category entry skills at `dist/skills/useai-<category>/`; each entry's generated `SKILL.md` indexes its category and its `references/` folder carries the source guides and assets. `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 14:00 UTC (22:00 Asia/Shanghai). Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. Stable releases also include [CHANGELOG.md](CHANGELOG.md) in the package and require its version section before publishing. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
 
 ## Contributing
 

@@ -1,9 +1,9 @@
 ---
 name: interaction-motion
-description: "Define and review purposeful interaction motion for App and Web, covering feedback, continuity, interruptibility, waiting and route transitions, timing ownership, reduced motion, safe autoplay, and the Adobe Spectrum 2 motion reference; use when specifying, implementing, or auditing animations, transitions, or loading motion."
+description: "Define and review purposeful interaction motion for App and Web, covering feedback, continuity, interruptibility, waiting and route transitions, timing ownership, reduced motion, safe autoplay, and the Adobe Spectrum 2 and IBM Carbon motion references; use when specifying, implementing, or auditing animations, transitions, or loading motion."
 metadata:
   author: "devcui"
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 # Interaction Motion
 
@@ -32,7 +32,7 @@ metadata:
 
 ## Timing and easing ownership
 
-- Reuse the existing design system and platform transitions or spring curves; do not invent durations, curves, or spring parameters. Web defines behavior and purpose and delegates rhythm and curves to the selected design system. This skill holds one attributed design-system numeric reference, the Spectrum 2 starting values below; use it only when the product has adopted Spectrum 2. App guidance leaves curves and durations to design systems and engineering and asks for qualitative intent such as fast, medium, or slow, interruptible, and gesture-following. Material presets describe feel preferences, not numeric tokens.
+- Reuse the existing design system and platform transitions or spring curves; do not invent durations, curves, or spring parameters. Web defines behavior and purpose and delegates rhythm and curves to the selected design system. This skill holds the attributed numeric references below: Spectrum 2 starting values for a product that adopted Spectrum 2, and IBM Carbon values for a product that adopted Carbon. App guidance leaves curves and durations to design systems and engineering and asks for qualitative intent such as fast, medium, or slow, interruptible, and gesture-following. Material presets describe feel preferences, not numeric tokens.
 
 ### Spectrum 2 motion reference
 
@@ -44,6 +44,32 @@ For a product that has explicitly adopted Adobe Spectrum 2, use this official [S
 - **Reduced motion and flashing safeguards:** respect both the OS reduced-motion setting and an in-app reduced-motion option; the app setting applies to motion already running. Replace displacement/scaling with a simple fade when that still communicates the change, do not cover content or use parallax under reduced motion, and preserve critical feedback; reduced motion does not always mean zero motion. Never let anything flash more than **3 times in any one-second period**, and do not pulse or flash saturated red, including error states. Motion that starts automatically and lasts more than **5 seconds** needs a pause, stop, or hide control. Any looping motion needs a finite time/repetition limit and a stable fallback with explanation/action; an interrupted or failed animation resolves to a stable state. Long generative or loading waits must offer a way out. These are Adobe's published accessibility rules, not the optional timing suggestions above.
 - **Enter, exit, and interruption:** use quick-settling entrances and ease-in exits; use ease-in-out for collapsing or returning elements near their origin. Anchor entrance to the opener or docked edge and reverse that path on exit. Animate only properties that change. Motion must be interruptible: retarget from the element's current position/state; do not jump, reset, or block the next action. Keep hover, press, focus, toggle, validation, and drag microinteractions short, small, and tied to that interaction; Adobe gives no extra numeric table for them.
 - **Choreography:** let one element or group lead each interaction. Parts of the same unit move simultaneously; use sequence only where cause or order requires it, and do not delay an action the user can already take. Stagger is short and bounded, with shorter delays for long lists. Under reduced motion, replace stagger with one simultaneous fade that preserves grouping and order. Adobe publishes no numeric stagger or per-element delay; do not invent one.
+
+### IBM Carbon motion reference
+
+For a product that has explicitly adopted IBM Carbon or IBM Design Language for digital UI, use Carbon's official [Motion](https://carbondesignsystem.com/building-blocks/foundations/motion/overview) guidance together with the rules above. Carbon's values are reference tokens and design guidance, not replacement accessibility thresholds.
+
+- **Two styles:** *Productive* motion is subtle, efficient, and responsive for task-focused moments such as button states, dropdowns, revealing information, and data tables or charts. *Expressive* motion is more visible and energetic; reserve it for occasional significant moments such as opening a new page, confirming a primary action, system alerts, or when movement itself conveys meaning. Do not make ordinary controls expressive by default.
+- **Use by transition:** use standard easing when the element is visible from start to finish (for example an expanding tile or reordered table row). Use entrance easing when an element appears, and exit easing when it is removed. If an element leaves the viewport but stays nearby for quick recall, such as a side panel, use standard easing instead of exit easing. Carbon's current CSS curves are below; use the `@carbon/motion` helpers when available so the product stays connected to updates.
+
+| Curve | Productive | Expressive |
+|---|---|---|
+| Standard | `cubic-bezier(0.2, 0, 0.38, 0.9)` | `cubic-bezier(0.4, 0.14, 0.3, 1)` |
+| Entrance | `cubic-bezier(0, 0, 0.38, 0.9)` | `cubic-bezier(0, 0, 0.3, 1)` |
+| Exit | `cubic-bezier(0.2, 0, 1, 0.9)` | `cubic-bezier(0.4, 0.14, 1, 1)` |
+
+- **Durations:** productive motion is faster than expressive motion, and duration grows with the distance travelled or the size of the change. The current Carbon `@carbon/motion` static tokens are:
+
+| Token | Value | Typical use |
+|---|---:|---|
+| `duration-fast-01` | 70ms | Micro-interactions such as button and toggle. |
+| `duration-fast-02` | 110ms | Micro-interactions such as a fade. |
+| `duration-moderate-01` | 150ms | Small expansions and short-distance movement. |
+| `duration-moderate-02` | 240ms | Expansion, system communication, toast. |
+| `duration-slow-01` | 400ms | Large expansion, important system notifications. |
+| `duration-slow-02` | 700ms | Background dimming. |
+
+- For custom durations, Carbon directs designers to the [IBM Motion Generator](https://ibm.github.io/motion/) to calculate a value from the element's size and travel rather than picking an arbitrary number. Carbon explicitly calls for motion alternatives and simplified or reduced-motion designs; the general reduced-motion and safety rules in this skill remain authoritative and the Carbon token table is not a pass/fail accessibility check.
 
 ## Reduced motion
 
@@ -71,6 +97,7 @@ For a product that has explicitly adopted Adobe Spectrum 2, use this official [S
 - `gesture-haptics-and-sound`: standard and custom gestures, gesture feedback, haptics, and sound; `app-layout-and-touch` and `web-responsive-and-input`: target sizes and responsive layout.
 - `app-review-and-handoff`, `web-review-and-handoff`, `testing-strategy`, `ui-evidence-and-recheck`: review, testing, and evidence. `code-clarity-and-types`: implementation; `async-state-and-retries`: async task behavior.
 - `spectrum-design-foundations`, `spectrum-s2-composition`, `react-spectrum-2`, `spectrum-visual-review`: when a product has adopted Adobe Spectrum, this skill owns its motion reference and acceptance as well as the general motion rules above.
+- `ibm-design-language`, `carbon-design-foundations`, `carbon-components-and-patterns`, `carbon-react`, `carbon-visual-review`: when a product has adopted IBM Carbon, this skill owns the Carbon motion reference, timing, reduced-motion behavior, and acceptance as well as the general motion rules above.
 
 ## Sources
 
@@ -81,5 +108,6 @@ For a product that has explicitly adopted Adobe Spectrum 2, use this official [S
 - [Xiaomi HyperOS large-screen app UX standard](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=2040), updated 2025-07-31.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [ARIA APG: Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 - [Spectrum 2 Motion fundamentals](https://spectrum.adobe.com/foundations/motion/motion-fundamentals), [Motion accessibility](https://spectrum.adobe.com/foundations/motion/motion-accessibility), [Motion behaviors](https://spectrum.adobe.com/foundations/motion/motion-behaviors), and [Choreography](https://spectrum.adobe.com/foundations/motion/choreography), read 2026-12-18.
+- [Carbon Motion](https://carbondesignsystem.com/building-blocks/foundations/motion/overview), read 2026-12-23; the [IBM Motion Generator](https://ibm.github.io/motion/); and the checked `@carbon/motion` 11.59.0 package metadata and easing/duration tokens from Carbon's motion guidance.
 
-Research baseline: 2026-12-18 (Asia/Shanghai). This fragment consolidates App and Web guidance into one motion home; the official references support the named rules, while general design advice is a synthesis and not a claim of verbatim platform law. Web uses WCAG 2.2 AA as its minimum accessibility baseline; this is not legal advice, and higher contractual or regulatory requirements prevail. Platform guidance is a design translation: recheck target OS and browser versions before release. Apart from the explicitly attributed Spectrum 2 starting values and accessibility safeguards above, the source rules reproduced here provide no numeric motion-duration, easing-curve, stagger, or flashing/frame-rate thresholds; none were added.
+Research baseline: 2026-12-23 (Asia/Shanghai); the Spectrum 2 section was added from sources read 2026-12-18. This fragment consolidates App and Web guidance into one motion home; the official references support the named rules, while general design advice is a synthesis and not a claim of verbatim platform law. Web uses WCAG 2.2 AA as its minimum accessibility baseline; this is not legal advice, and higher contractual or regulatory requirements prevail. Platform guidance is a design translation: recheck target OS and browser versions before release. Apart from the explicitly attributed Spectrum 2 and IBM Carbon references and accessibility safeguards above, the source rules reproduced here provide no numeric motion-duration, easing-curve, stagger, or flashing/frame-rate thresholds; none were added.

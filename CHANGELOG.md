@@ -5,9 +5,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-25
+
 ### Added
 
-- Expanded the IBM Design Language and Carbon coverage: added data visualization, Carbon for AI, Web Components, v10-to-v11 migration, getting-started and contribution, and Carbon MCP guides; extended the existing Carbon skills with the remaining official components, patterns, icons, pictograms, and accessibility references.
+- IBM Design Language and Carbon skills: foundations, components and patterns, content, data visualization, Carbon for AI, React and Web Components implementation, v10-to-v11 migration, getting started and contribution, and the official Carbon MCP guide. Carbon coverage now spans all 42 official components, 17 patterns, 11 foundation topics, and 10 data-visualization pages.
+- Chart.js implementation guide.
+- Apache ECharts and AntV implementation guides.
+- IBM Carbon motion reference in the interaction-motion guide.
 
 ## [1.2.0] - 2026-12-23
 

@@ -33,6 +33,13 @@ This skill applies the official Carbon content guidance and component copy rules
 - **Buttons and dialogs:** Use `{verb} + {noun}` for button labels whenever it makes the outcome specific, for example "Create workspace", "Download report", or "Delete model". Carbon allows short familiar labels such as Done, Close, Cancel, Add, or Delete only when the context is unambiguous; do not use a noun alone as the button label. Dialog confirmations should describe the result (Delete, Save, Publish) instead of vague OK or Done. Keep the title, primary button, and resulting notification aligned to the same action.
 - **Destructive confirmations:** Name the exact object and irreversible consequence. The title and action label must both make the destructive act clear; "Are you sure?" alone is not sufficient. Keep the button action exact and consistent with what is actually deleted, removed, or replaced.
 
+### Component-level copy
+
+- **Checkbox, radio, and toggle:** Keep option labels concise (fewer than three words recommended). Toggle state text is three words or fewer and uses adjectives rather than verbs; keep the visible label constant and change only the On/Off state text.
+- **Accordion, breadcrumb, progress:** Accordion titles are brief and clear. Breadcrumb links are short and name their destination. Progress indicator step labels use one or two words in verb-plus-noun form such as "Configure IdP", not vague labels such as "Processing"; optional or error detail goes in helper text.
+- **Date, time, file, and tag copy:** The label names the date or time requested, and the expected format appears in the label or helper text, not only in a placeholder. Use uppercase "AM"/"PM" without periods in 12-hour time, and state a timezone when a specific time is meant. File uploader descriptions state allowed file types and size limits; per-file errors say how to fix the problem; delete controls name the file. Tag titles use a few words (under 20 characters where possible).
+- **Search, status, and login wording:** Search uses a short, useful placeholder rather than a separate visible label, and its scope options use "All" or "Any" where a default scope applies. Status labels must carry the meaning without relying on color. The login page heading is "Log in", the first primary action is "Continue", and an invalid user ID or password gets the same generic message so the page does not reveal whether an account exists.
+
 ## Notifications and status messages
 
 - Keep a notification title short and specific. It says what happened or what the user needs to know; the body explains only the relevant detail and next step. Use the notification meaning to set the tone: information is neutral, success acknowledges completion, warning explains a risky choice, and error states a failure. A callout is guidance, not post-action success or error feedback.
@@ -65,6 +72,10 @@ This skill applies the official Carbon content guidance and component copy rules
 - `carbon-design-foundations`: visual type tokens and hierarchy; status colors and tokens.
 - `carbon-components-and-patterns`: which component, variant, placement, and sequence to use.
 - `carbon-react`: how to wire labels, helper text, errors, and notification content to props.
+- `carbon-web-components`: the same label, helper-text, error, and notification wiring for Web Components.
+- `carbon-for-ai`: AI transparency and explainability wording and the AI label.
+- `carbon-data-visualization`: chart titles, axis titles, units, legends, and dashboard copy.
+- `carbon-getting-started`: design resources and contribution context.
 - `carbon-visual-review`: rendered review checklist and reporting.
 - `web-forms-and-recovery`, `web-accessibility-and-themes`, `web-keyboard-focus-and-dialogs`: validation behavior, semantics, contrast, announcements, and inclusive access.
 
@@ -80,4 +91,6 @@ Official sources consulted on 2026-12-23 (Asia/Shanghai):
 - [Carbon Data table](https://carbondesignsystem.com/building-blocks/core/components/data-table) for title, description, and column labels
 - [Carbon Dialogs](https://carbondesignsystem.com/building-blocks/core/patterns/dialogs), [Modal](https://carbondesignsystem.com/building-blocks/core/components/modal), and [IBM Design Language: Type basics](https://www.ibm.com/design/language/typography/type-basics) for sentence case, confirmations, and titling
 
-The linked IBM Style and IBM Accessibility pages were not read in full during this review; follow their current editions for decisions this file hands to them. Carbon pages consulted were updated between 2026-08-11 and 2026-10-15.
+The component-level copy rules added on 2026-12-25 came from the Carbon component Guidelines pages for [Accordion](https://carbondesignsystem.com/building-blocks/core/components/accordion/guidelines), [Breadcrumb](https://carbondesignsystem.com/building-blocks/core/components/breadcrumb/guidelines), [Checkbox](https://carbondesignsystem.com/building-blocks/core/components/checkbox/guidelines), [Date picker](https://carbondesignsystem.com/building-blocks/core/components/date-picker/guidelines), [File uploader](https://carbondesignsystem.com/building-blocks/core/components/file-uploader/guidelines), [Progress indicator](https://carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines), [Radio button](https://carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines), [Tag](https://carbondesignsystem.com/building-blocks/core/components/tag/guidelines), and [Toggle](https://carbondesignsystem.com/building-blocks/core/components/toggle/guidelines), and the [Search](https://carbondesignsystem.com/building-blocks/core/patterns/search) and [Login](https://carbondesignsystem.com/building-blocks/core/patterns/login) pattern pages.
+
+The linked IBM Style and IBM Accessibility pages were not read in full during this review; follow their current editions for decisions this file hands to them. Carbon pages consulted were updated between 2026-08-11 and 2026-10-15; the component pages added on 2026-12-25 were updated between 2026-09-30 and 2026-10-15.

@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Expanded the IBM Design Language and Carbon coverage: added data visualization, Carbon for AI, Web Components, v10-to-v11 migration, getting-started and contribution, and Carbon MCP guides; extended the existing Carbon skills with the remaining official components, patterns, icons, pictograms, and accessibility references.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

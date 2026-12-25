@@ -89,7 +89,7 @@ Use the official IBM UI, app, and pictogram libraries at the intended size and r
 
 ## Data visualization
 
-IBM's data-visualization criteria are **understandable, essential, impactful, consistent, and contextual**. Show the message at a glance and remove decoration without removing meaning. Choose a visual model that fits the question. Use clear titles, labels, filters, and affordances so the reader can move from overview to detail. Preserve numerical integrity: proportions, axes, scale, and encodings must match the values. Match the level of complexity and detail to the audience and setting. For chart selection and accessible chart implementation, use the current Carbon Data visualization guidance and the product's Web accessibility and data-visualization owners.
+IBM's data-visualization criteria are **understandable, essential, impactful, consistent, and contextual**. Show the message at a glance and remove decoration without removing meaning. Choose a visual model that fits the question. Use clear titles, labels, filters, and affordances so the reader can move from overview to detail. Preserve numerical integrity: proportions, axes, scale, and encodings must match the values. Match the level of complexity and detail to the audience and setting. Carbon's data-visualization palette is a curated subset of this IBM palette; for chart selection, palettes, and accessible chart implementation on a Carbon surface, use `carbon-data-visualization` and the product's Web accessibility owners.
 
 ## Motion handoff
 
@@ -110,6 +110,11 @@ IBM's animation guidance asks motion to be effective, concise, simple, and engin
 - `carbon-components-and-patterns`: when and how to use Carbon component families and product patterns.
 - `carbon-content-design`: UI voice, grammar, action labels, error copy, empty-state copy, and inclusive language.
 - `carbon-react`: React implementation with `@carbon/react`.
+- `carbon-web-components`: Web Components implementation with `@carbon/web-components`.
+- `carbon-data-visualization`: Carbon chart types, anatomy, palettes, legends, and dashboards.
+- `carbon-for-ai`: Carbon for AI transparency and explainability.
+- `carbon-getting-started`: design kits and contribution context.
+- `carbon-v11-migration`: migrating an existing Carbon v10 product to v11.
 - `carbon-visual-review`: evidence-based review of a rendered Carbon surface.
 - `interaction-motion`: timing, easing, interruptibility, reduced motion, autoplay safety, and the attributed IBM Carbon motion reference.
 - `web-accessibility-and-themes`, `web-keyboard-focus-and-dialogs`, `web-forms-and-recovery`, `web-tables-and-filters`, `web-responsive-and-input`: Web behavior and accessibility.

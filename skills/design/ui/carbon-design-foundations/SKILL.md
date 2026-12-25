@@ -118,6 +118,19 @@ Body and utility styles use the suffix `-01` for productive and `-02` for expres
 - Use built-in component shapes, borders, dividers, and elevation where provided; Carbon's foundation does not ask for a new global radius or shadow scale. When a custom surface is unavoidable, derive its border from the appropriate `$border-subtle-*` or `$border-strong-*` token and keep it consistent with neighboring surfaces.
 - Do not stack border, fill, and shadow to compensate for weak grouping. Use spacing, alignment, and the layer model first.
 
+## Icons and pictograms
+
+- Use the official IBM UI icon and pictogram libraries, or their Carbon packages, rather than drawing lookalikes or mixing families. Icons are small functional symbols for actions, objects, and navigation; pictograms illustrate broad concepts or categories and never replace action icons. Do not redraw IBM assets.
+- **UI icons.** Carbon components normally use 16px artboards; 20, 24, and 32px are permitted. Keep one consistent size throughout a product; use 24 or 32px when a larger icon is needed, and keep the icon-to-text size ratio. The 16px and 20px artwork is optimized for 14px and 16px IBM Plex. Icons are solid and monochromatic; match adjacent text color, center-align rather than baseline-align, and use the same 4.5:1 contrast as typography. An interactive icon's touch target is at least 44px even when the artwork is smaller. Find the import name in the official icon library; React icons use `@carbon/react/icons` as checked in `carbon-react`.
+- **Pictograms.** Use Productive for most contexts; reserve Expressive (gradients, layering, transparency) for a moment that needs strong presence. Minimum size is 48px; use original dimensions or accepted scaling increments, circle or square containers only, never crop, and keep clearance of at least one quarter of the scaled grid. Follow the published color-value and theme pairing; where the page's background ranges overlap at value 50, do not silently pick one side. Never use a pictogram as a logo or in a product-header lockup. React pictogram exports are decorative (`aria-hidden="true"`) by default; add a label only when the graphic's meaning needs to be announced.
+- **Accessible icon use.** An icon-only control needs an accessible name from its component, not a guessed icon name. Use approved icons from the library; do not download and redraw a system icon. The React API and icon import path belong to `carbon-react`; behavior and contrast acceptance belong to the owning `web-*` skills.
+
+## Accessibility baseline
+
+Carbon publishes an accessibility overview, color, developer, and keyboard page. They state that Carbon components follow the IBM Accessibility Checklist, based on WCAG AA, Section 508, and European standards, and expect support for screen readers, magnification, keyboard-only use, captions or transcripts, and cognitive access. Their guidance includes contrast for text and UI components, never relying on color alone, meaningful alternative text, semantic HTML and landmarks, visible focus, logical focus order, and keyboard-operable controls.
+
+These are shared accessibility requirements, not a second Carbon-only threshold. `web-accessibility-and-themes`, `web-keyboard-focus-and-dialogs`, `web-forms-and-recovery`, `web-tables-and-filters`, and `web-responsive-and-input` own acceptance. The Carbon-specific values kept in this skill are the interactive-icon target and icon contrast rules above. Component-specific accessibility behavior belongs on each component's Accessibility page and in `carbon-components-and-patterns`. Do not claim a screen passes because it uses Carbon components; verify the rendered result with the owning Web skills and `carbon-visual-review`.
+
 ## Motion handoff
 
 IBM's animation guidance asks motion to be effective, concise, simple, and engineered. Carbon names productive motion for task-focused, subtle feedback and expressive motion for occasional significant moments. Timing, easing, duration tokens, interruptibility, reduced-motion behavior, and safety are owned by `interaction-motion`, which carries the current Carbon motion reference for a product that adopts Carbon.
@@ -137,6 +150,10 @@ IBM's animation guidance asks motion to be effective, concise, simple, and engin
 - `carbon-components-and-patterns`: component choice, action hierarchy, forms, dialogs, notifications, tables, loading, and empty states.
 - `carbon-content-design`: interface copy, capitalization, action labels, errors, empty-state wording, and inclusive language.
 - `carbon-react`: Theme, Layer, Grid, Column, Stack, and token implementation with `@carbon/react`.
+- `carbon-web-components`: the same implementation responsibilities with `@carbon/web-components`.
+- `carbon-for-ai`: Carbon for AI transparency, explainability, AI styling, and the AI label.
+- `carbon-data-visualization`: Carbon chart and dashboard rules built on these foundations.
+- `carbon-getting-started`: design kits, official resources, and support routes.
 - `carbon-visual-review`: evidence-based review of rendered Carbon UI.
 - `interaction-motion`: all motion timing, easing, reduced-motion, and autoplay rules, including the Carbon motion reference.
 - `web-accessibility-and-themes`, `web-keyboard-focus-and-dialogs`, `web-forms-and-recovery`, `web-tables-and-filters`, `web-responsive-and-input`: owning Web behavior and accessibility constraints.
@@ -149,6 +166,9 @@ Official Carbon pages consulted on 2026-12-23 (Asia/Shanghai), with the checked 
 - [Spacing](https://carbondesignsystem.com/building-blocks/foundations/spacing/overview), [Typography overview](https://carbondesignsystem.com/building-blocks/foundations/typography/overview), [Style strategies](https://carbondesignsystem.com/building-blocks/foundations/typography/style-strategies), and [Type sets](https://carbondesignsystem.com/building-blocks/foundations/typography/type-sets)
 - [Color overview](https://carbondesignsystem.com/building-blocks/foundations/color/overview), [Color guidelines](https://carbondesignsystem.com/building-blocks/foundations/color/guidelines), [Color tokens](https://carbondesignsystem.com/building-blocks/foundations/color/tokens), and [Themes](https://carbondesignsystem.com/building-blocks/foundations/themes/overview)
 - [Motion](https://carbondesignsystem.com/building-blocks/foundations/motion/overview) and [Designing overview](https://carbondesignsystem.com/getting-started/designing/overview)
+- [Icons guidelines](https://carbondesignsystem.com/building-blocks/foundations/icons/guidelines), [Icons library](https://carbondesignsystem.com/building-blocks/foundations/icons/library), [Icons code](https://carbondesignsystem.com/building-blocks/foundations/icons/code), [Pictograms guidelines](https://carbondesignsystem.com/building-blocks/foundations/pictograms/guidelines), [Pictograms library](https://carbondesignsystem.com/building-blocks/foundations/pictograms/library), and [Pictograms code](https://carbondesignsystem.com/building-blocks/foundations/pictograms/code), read on 2026-12-25
+- [Accessibility overview](https://carbondesignsystem.com/building-blocks/foundations/accessibility/overview), [Accessibility color](https://carbondesignsystem.com/building-blocks/foundations/accessibility/color), [Accessibility developers](https://carbondesignsystem.com/building-blocks/foundations/accessibility/developers), and [Accessibility keyboard](https://carbondesignsystem.com/building-blocks/foundations/accessibility/keyboard), read on 2026-12-25
+- [Carbon for AI](https://carbondesignsystem.com/building-blocks/foundations/carbon-for-ai), read on 2026-12-25; its own design and behavior rules live in `carbon-for-ai`
 - The `@carbon/react` 1.123.0 package README and exported type declarations, checked from the npm tarball; the foundation pages were updated between 2026-08-12 and 2026-09-30.
 
 The theme values and type sizes are a checked snapshot. Recheck the installed Carbon version and its token API before using a token name or value in a new implementation.

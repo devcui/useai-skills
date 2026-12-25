@@ -13,6 +13,7 @@ Source markers `[S#]` resolve in `web-review-and-handoff`.
 ## Labels, hints, and inputs
 
 - Give every field a visible, persistent label. A placeholder is only a format example and never replaces the label. [S4][S6]
+- A named design system may document a specific component pattern that identifies its field without a separate visible label. The IBM Carbon Search pattern is one: a search icon plus a short placeholder names the field, and an accessible name is still required. Record the named source as a narrow exception, follow `carbon-components-and-patterns` for the pattern, and do not generalize it to ordinary text fields.
 - Associate the label with `label` / `for` or an equivalent accessible name, and connect help text and error text through `aria-describedby`. [S4][S6]
 - Choose appropriate input types and `autocomplete`, and prefer native controls. [S4]
 - A custom control must preserve keyboard operation, accessible name, state, and value.

@@ -12,8 +12,9 @@ This skill covers the React implementation of IBM Carbon with `@carbon/react`. I
 
 ## Scope and version check
 
-- **Applies to explicit Carbon adoption.** Use this skill when a React project has chosen IBM Carbon. For another framework or plain HTML, follow the current Carbon implementation guide for that stack; this skill does not cover `@carbon/web-components`.
+- **Applies to explicit Carbon adoption.** Use this skill when a React project has chosen IBM Carbon. For Web Components use `carbon-web-components`; for another framework, follow the current Carbon implementation guide for that stack. This skill covers `@carbon/react` only.
 - **Check installed versions first.** Run `npm ls @carbon/react @carbon/styles react react-dom` or inspect the lockfile. The checked release is `@carbon/react` 1.123.0 with `@carbon/styles` 1.122.0. If the project pins another version, read that version's [Storybook](https://react.carbondesignsystem.com/) and local `.d.ts` files instead of assuming every prop described here exists.
+- **Existing v10 code is a different job.** If the project uses `carbon-components-react`, `carbon-components`, `node-sass`, old `carbon--` Sass names, or `small` size props, stop and use `carbon-v11-migration` before installing v11 packages. Do not apply v11 guidance to v10 packages as though the upgrade had happened.
 - **Keep ownership clear.** `carbon-design-foundations` owns visual tokens and grid rules; `carbon-components-and-patterns` owns component choice and behavior; `carbon-content-design` owns copy; `web-*` skills own complete accessibility acceptance. Do not hide a design or behavior gap behind an undocumented prop or custom CSS.
 
 ## Install and include styles
@@ -93,6 +94,7 @@ Use the real component from `@carbon/react`; do not copy its rendered DOM or res
 - **Icons:** Import the specific icon from `@carbon/react/icons`; do not copy SVG path data or install a second icon family. Use `renderIcon={Add}` for a visual icon slot. When a button is icon-only, supply the component's required accessible label/description instead of relying on the icon name to be announced.
 - **Modals:** Render one modal state at a time and follow the user-initiated, single-task rules in `carbon-components-and-patterns`. Pass `launcherButtonRef` when needed so focus returns to the invoking control; never replace Carbon's focus trap with a custom one. Keyboard and focus behavior remain accepted under `web-keyboard-focus-and-dialogs`.
 - **Tabs:** The current package exports the structured `Tabs`, `TabList`, `TabPanels`, and `TabPanel` family alongside vertical and icon-tab variants. Use the matching installed API and let Carbon manage selection and keyboard behavior; do not pair the old single-component assumptions with the new compound components without checking the installed docs.
+- **AI and charts:** Carbon for AI styling, the AI label, and AI-enabled components follow `carbon-for-ai`; charts and dashboards follow `carbon-data-visualization`. Use the Carbon/AI and Carbon Charts packages with their installed types rather than treating those features as part of the core component API or inventing props.
 
 ## Styling and extension rules
 
@@ -112,6 +114,12 @@ Use the real component from `@carbon/react`; do not copy its rendered DOM or res
 - `carbon-design-foundations`: tokens, grid and breakpoint rules, themes, layers, and type styles.
 - `carbon-components-and-patterns`: selection, placement, state contracts, and pattern choice.
 - `carbon-content-design`: all visible copy and accessible naming as content.
+- `carbon-web-components`: the equivalent implementation path with `@carbon/web-components`.
+- `carbon-data-visualization`: Carbon chart and dashboard rules.
+- `carbon-for-ai`: AI label, AI styling, and AI-enabled components.
+- `carbon-v11-migration`: upgrading an existing Carbon v10 React project.
+- `carbon-getting-started`: design resources, supported stacks, and contribution routes.
+- `carbon-mcp`: official Carbon MCP lookup when it is connected; never a substitute for installed types.
 - `carbon-visual-review`: review and acceptance procedure for the rendered result.
 - `ibm-design-language`: IBM brand layer and non-product visual expression.
 - `code-clarity-and-types`, `error-handling-and-diagnostics`, `testing-strategy`, `ui-evidence-and-recheck`: implementation, error handling, tests, and UI evidence.

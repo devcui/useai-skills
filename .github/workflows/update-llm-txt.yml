@@ -1,4 +1,4 @@
-name: Update llm.txt
+name: Update generated skill indexes
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Refresh, install, test, regenerate, validate, and commit the index
+      - name: Refresh, install, test, regenerate, validate, and commit the indexes
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
@@ -41,17 +41,17 @@ jobs:
             npm test
             npm run generate
             npm run validate
-            git add -- llm.txt
-            if git diff --cached --quiet -- llm.txt; then
-              echo "llm.txt is already current."
+            git add --all -- llm.txt skills
+            if git diff --cached --quiet; then
+              echo "Generated indexes are already current."
               exit 0
             fi
-            git commit -m "chore: regenerate llm.txt [skip ci]"
+            git commit -m "chore: regenerate skill indexes [skip ci]"
             if git push origin "HEAD:refs/heads/${BRANCH}"; then
               exit 0
             fi
             echo "Push was rejected; retrying on the refreshed branch."
             sleep 3
           done
-          echo "Could not update llm.txt after 3 attempts." >&2
+          echo "Could not update generated indexes after 3 attempts." >&2
           exit 1

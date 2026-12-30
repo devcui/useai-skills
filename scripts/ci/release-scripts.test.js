@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { buildPackageSkills } from './build-package-skills.js';
+import { generateDirectoryIndexes } from './generate-llm-txt.js';
 import {
   generateReleaseNotes,
   parseCommit,
@@ -44,14 +45,28 @@ async function commit(repo, message) {
   return git(repo, ['rev-parse', 'HEAD']);
 }
 
-function catalog(sections) {
+function catalog(sections, collections) {
+  const categories = [
+    ...new Set(sections.flatMap(({ rows }) => rows.map(([, relativePath]) => relativePath.split('/')[1]))),
+  ].sort();
+  const descriptions =
+    collections ??
+    categories.map((category) => [`useai-${category}`, `Packaged guidance for ${category} tasks.`]);
   return [
     '# Fixture skills',
     '',
     'Test catalog for packaging.',
     '',
-    ...sections.flatMap(({ heading, rows }) => [
+    '## Installed collection descriptions',
+    '',
+    '| Collection entry | Description |',
+    '| --- | --- |',
+    ...descriptions.map(([name, description]) => `| ${name} | ${description} |`),
+    '',
+    ...sections.flatMap(({ heading, rows, note }) => [
       `## ${heading}`,
+      '',
+      note ?? `Use these guides when the task matches ${heading}.`,
       '',
       '| Skill | Description |',
       '| --- | --- |',
@@ -97,24 +112,35 @@ test('buildPackageSkills builds one category SKILL.md with its guides as referen
 
   const codingEntry = await readFile(path.join(root, 'dist/skills/useai-coding/SKILL.md'), 'utf8');
   assert.match(codingEntry, /^name: useai-coding$/m);
-  assert.match(codingEntry, /from the Coding collection: Coding rules;/);
+  assert.match(
+    codingEntry,
+    /description: "Use when a task needs USEAI Coding guidance: Packaged guidance for coding tasks; start with this SKILL\.md index, then open only the guides the task needs\."/,
+  );
   assert.match(codingEntry, /### Coding rules/);
-  assert.match(codingEntry, /\*\*alpha-skill\*\*: Checks alpha behavior\./);
-  assert.match(codingEntry, /\[references\/rules\/alpha-skill\/SKILL\.md\]\(references\/rules\/alpha-skill\/SKILL\.md\)/);
+  assert.match(codingEntry, /Use these guides when the task matches Coding rules\./);
+  assert.match(codingEntry, /\[the group index\]\(indexes\/coding-rules\.md\)/);
+  assert.doesNotMatch(codingEntry, /\*\*alpha-skill\*\*/);
   assert.match(codingEntry, /## Related skills\n\n[\s\S]*`useai-design`: Design guides\./);
   assert.doesNotMatch(codingEntry.match(/## Related skills[\s\S]*/)[0], /`useai-coding`/);
   assert.equal(existsSync(path.join(root, 'dist/skills/useai-coding/index.md')), false);
+  const codingRules = await readFile(path.join(root, 'dist/skills/useai-coding/indexes/coding-rules.md'), 'utf8');
+  assert.match(codingRules, /^# Coding rules$/m);
+  assert.match(codingRules, /Return to \[useai-coding\]\(\.\.\/SKILL\.md\)/);
+  assert.match(codingRules, /\[`alpha-skill`\]\(\.\.\/references\/rules\/alpha-skill\/SKILL\.md\)/);
+  assert.match(codingRules, /Checks alpha behavior\./);
   assert.equal(
     await readFile(path.join(root, 'dist/skills/useai-coding/references/rules/alpha-skill/SKILL.md'), 'utf8'),
     await readFile(path.join(root, 'skills/coding/rules/alpha-skill/SKILL.md'), 'utf8'),
   );
 
   const designEntry = await readFile(path.join(root, 'dist/skills/useai-design/SKILL.md'), 'utf8');
-  assert.match(designEntry, /from the Design collection: Design skills;/);
-  assert.match(designEntry, /\*\*zeta-skill\*\*: Shapes the zeta layout\./);
-  assert.match(designEntry, /\[references\/ui\/zeta-skill\/SKILL\.md\]\(references\/ui\/zeta-skill\/SKILL\.md\)/);
-  assert.match(designEntry, /\[references\/ui\/other-skill\/SKILL\.md\]\(references\/ui\/other-skill\/SKILL\.md\)/);
+  assert.match(designEntry, /description: "Use when a task needs USEAI Design guidance: Packaged guidance for design tasks;/);
+  assert.match(designEntry, /\[the group index\]\(indexes\/design-skills\.md\)/);
+  assert.doesNotMatch(designEntry, /\*\*zeta-skill\*\*/);
   assert.match(designEntry, /## Related skills\n\n[\s\S]*`useai-coding`: Coding guides\./);
+  const designSkills = await readFile(path.join(root, 'dist/skills/useai-design/indexes/design-skills.md'), 'utf8');
+  assert.match(designSkills, /\[`zeta-skill`\]\(\.\.\/references\/ui\/zeta-skill\/SKILL\.md\)/);
+  assert.match(designSkills, /\[`other-skill`\]\(\.\.\/references\/ui\/other-skill\/SKILL\.md\)/);
   assert.equal(
     await readFile(path.join(root, 'dist/skills/useai-design/references/ui/zeta-skill/SKILL.md'), 'utf8'),
     await readFile(path.join(root, 'skills/design/ui/zeta-skill/SKILL.md'), 'utf8'),
@@ -122,10 +148,10 @@ test('buildPackageSkills builds one category SKILL.md with its guides as referen
   assert.equal(await readFile(path.join(root, 'dist/skills/useai-design/references/ui/zeta-skill/assets/note.txt'), 'utf8'), 'asset');
 });
 
-test('buildPackageSkills uses the packaged names for mapped and numeric categories', async (t) => {
+test('buildPackageSkills groups nested guides by top-level category and keeps the 3D label', async (t) => {
   const root = await makeDir(t);
   await writeSkill(root, 'skills/3d/sculta-3d-modeling', 'sculta-3d-modeling');
-  await writeSkill(root, 'skills/agent-sprite-forge/codeart2d', 'codeart2d');
+  await writeSkill(root, 'skills/game-dev/agent-sprite-forge/codeart2d', 'codeart2d');
   await writeSkill(root, 'skills/music/composition-studio', 'composition-studio');
   await writeFile(
     path.join(root, 'README.md'),
@@ -136,7 +162,8 @@ test('buildPackageSkills uses the packaged names for mapped and numeric categori
       },
       {
         heading: 'Agent Sprite Forge',
-        rows: [['codeart2d', 'skills/agent-sprite-forge/codeart2d/SKILL.md', 'Draws code-first art.']],
+        note: 'Keep these sibling guides together.',
+        rows: [['codeart2d', 'skills/game-dev/agent-sprite-forge/codeart2d/SKILL.md', 'Draws code-first art.']],
       },
       {
         heading: 'Music production',
@@ -146,20 +173,36 @@ test('buildPackageSkills uses the packaged names for mapped and numeric categori
     'utf8',
   );
 
+  await generateDirectoryIndexes(root);
+  const forgeIndex = await readFile(path.join(root, 'skills/game-dev/agent-sprite-forge/README.md'), 'utf8');
+  assert.match(forgeIndex, /## Agent Sprite Forge\n\nKeep these sibling guides together\./);
+
   const result = await buildPackageSkills(root);
   assert.deepEqual(result.hubs, [
     { name: 'useai-3d', count: 1 },
-    { name: 'useai-sprite-forge', count: 1 },
+    { name: 'useai-game-dev', count: 1 },
     { name: 'useai-music', count: 1 },
   ]);
   const threeD = await readFile(path.join(root, 'dist/skills/useai-3d/SKILL.md'), 'utf8');
   assert.match(threeD, /^# USEAI 3D guides$/m);
-  assert.match(threeD, /from the 3D collection: 3D modeling;/);
+  assert.match(threeD, /description: "Use when a task needs USEAI 3D guidance: Packaged guidance for 3d tasks;/);
+  assert.match(threeD, /\[references\/sculta-3d-modeling\/SKILL\.md\]\(references\/sculta-3d-modeling\/SKILL\.md\)/);
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-3d/indexes')), false);
+  const gameDev = await readFile(path.join(root, 'dist/skills/useai-game-dev/SKILL.md'), 'utf8');
+  assert.match(gameDev, /^# USEAI Game Dev guides$/m);
+  assert.match(gameDev, /### Agent Sprite Forge\n\nKeep these sibling guides together\.\n\nGuides in this group: 1\. Read \[the group index\]\(indexes\/agent-sprite-forge\.md\)\./);
+  const forgeGroup = await readFile(path.join(root, 'dist/skills/useai-game-dev/indexes/agent-sprite-forge.md'), 'utf8');
+  assert.match(forgeGroup, /Keep these sibling guides together\./);
+  assert.match(forgeGroup, /\[`codeart2d`\]\(\.\.\/references\/agent-sprite-forge\/codeart2d\/SKILL\.md\)/);
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-game-dev/references/README.md')), false);
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-game-dev/references/agent-sprite-forge/README.md')), false);
   const music = await readFile(path.join(root, 'dist/skills/useai-music/SKILL.md'), 'utf8');
   assert.match(music, /^# USEAI Composition Studio guides$/m);
+  assert.match(music, /\*\*composition-studio\*\*: Composes original music\./);
   assert.match(music, /\[references\/composition-studio\/SKILL\.md\]\(references\/composition-studio\/SKILL\.md\)/);
+  assert.equal(existsSync(path.join(root, 'dist/skills/useai-music/indexes')), false);
   assert.match(music, /`useai-3d`: 3D guides\./);
-  assert.match(music, /`useai-sprite-forge`: Agent Sprite Forge guides\./);
+  assert.match(music, /`useai-game-dev`: Game Dev guides\./);
 });
 
 test('buildPackageSkills rewrites shared visual-role links and appends the ownership section only where needed', async (t) => {
@@ -199,6 +242,52 @@ test('buildPackageSkills rewrites shared visual-role links and appends the owner
   assert.match(designEntry, /\n## Visual role and token handoff\n\nChoose roles before colors\.\n$/);
   const codingEntry = await readFile(path.join(root, 'dist/skills/useai-coding/SKILL.md'), 'utf8');
   assert.doesNotMatch(codingEntry, /Visual role and token handoff/);
+});
+
+test('buildPackageSkills uses installed collection descriptions and rejects missing, unknown or oversized summaries', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/design/ui/zeta-skill', 'zeta-skill');
+  const sections = [
+    {
+      heading: 'Design skills',
+      rows: [['zeta-skill', 'skills/design/ui/zeta-skill/SKILL.md', 'Shapes the zeta layout.']],
+    },
+  ];
+
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog(sections, [['useai-design', 'floor plans, CAD drawings, and interior design review']]),
+    'utf8',
+  );
+  await buildPackageSkills(root);
+  const designEntry = await readFile(path.join(root, 'dist/skills/useai-design/SKILL.md'), 'utf8');
+  assert.match(
+    designEntry,
+    /description: "Use when a task needs USEAI Design guidance: floor plans, CAD drawings, and interior design review; start with this SKILL\.md index, then open only the guides the task needs\."/,
+  );
+
+  await writeFile(path.join(root, 'README.md'), catalog(sections, []), 'utf8');
+  await assert.rejects(
+    buildPackageSkills(root),
+    /packaged collection entry "useai-design" needs a description row/,
+  );
+
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog(sections, [
+      ['useai-design', 'Shapes zeta layouts.'],
+      ['useai-ghost', 'No package owns this entry.'],
+    ]),
+    'utf8',
+  );
+  await assert.rejects(buildPackageSkills(root), /collection entry "useai-ghost" does not match any packaged category/);
+
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog(sections, [['useai-design', 'x'.repeat(450)]]),
+    'utf8',
+  );
+  await assert.rejects(buildPackageSkills(root), /Generated description for Design exceeds 500 characters/);
 });
 
 test('buildPackageSkills requires the ownership section when a guide links to it', async (t) => {

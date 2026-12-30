@@ -8,6 +8,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const INDEX_FILE = 'llm.txt';
 export const README_FILE = 'README.md';
 export const SKILL_FILE = 'SKILL.md';
+export const DIRECTORY_INDEX_FILE = 'README.md';
+export const DIRECTORY_INDEX_MARKER = '<!-- Generated directory index: edit the root README.md and run `npm run generate`. -->';
 
 const SKILLS_DIRECTORY = 'skills';
 const NAME_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -21,9 +23,9 @@ const REQUIRED_METADATA_FIELDS = ['author', 'version'];
 /**
  * @typedef {{ name: string, description: string, metadata: Record<string, string>, relativePath: string }} Skill
  * @typedef {{ name: string, description: string, relativePath: string }} CatalogEntry
- * @typedef {{ heading: string, entries: CatalogEntry[] }} CatalogGroup
- * @typedef {{ title: string, description: string, groups: CatalogGroup[] }} ReadmeCatalog
- * @typedef {{ root: string, readmePath: string, skillsPath: string, title: string, description: string, groups: CatalogGroup[], skills: Skill[] }} IndexSource
+ * @typedef {{ heading: string, note?: string, entries: CatalogEntry[] }} CatalogGroup
+ * @typedef {{ title: string, description: string, groups: CatalogGroup[], collectionDescriptions: Record<string, string> }} ReadmeCatalog
+ * @typedef {{ root: string, readmePath: string, skillsPath: string, title: string, description: string, groups: CatalogGroup[], collectionDescriptions: Record<string, string>, skills: Skill[] }} IndexSource
  */
 
 export class SkillFormatError extends Error {
@@ -176,17 +178,22 @@ export function parseSkillText(text, relativePath) {
   };
 }
 
-/** @param {string} directoryPath @returns {Promise<string[]>} */
-async function findSkillFiles(directoryPath) {
+/** @param {string} directoryPath @param {string} fileName @returns {Promise<string[]>} */
+async function findFilesNamed(directoryPath, fileName) {
   const dirents = await readdir(directoryPath, { withFileTypes: true });
   const files = [];
   for (const entry of [...dirents].sort((a, b) => compareText(a.name, b.name))) {
     if (!entry.isDirectory() && !entry.isFile()) continue;
     const entryPath = path.join(directoryPath, entry.name);
-    if (entry.isDirectory()) files.push(...(await findSkillFiles(entryPath)));
-    else if (entry.name === SKILL_FILE) files.push(entryPath);
+    if (entry.isDirectory()) files.push(...(await findFilesNamed(entryPath, fileName)));
+    else if (entry.name === fileName) files.push(entryPath);
   }
   return files;
+}
+
+/** @param {string} directoryPath @returns {Promise<string[]>} */
+async function findSkillFiles(directoryPath) {
+  return findFilesNamed(directoryPath, SKILL_FILE);
 }
 
 /** @param {string} root @returns {Promise<{ skillsPath: string, skills: Skill[] }>} */
@@ -292,7 +299,10 @@ export function parseReadmeCatalog(text, displayPath = README_FILE) {
   let heading = '';
   let inFirstSection = false;
   let currentGroup = null;
+  let pendingNote = [];
+  let tableSeenInSection = false;
   const groups = [];
+  const collectionDescriptions = {};
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
     if (token.type === 'heading_open') {
@@ -313,16 +323,50 @@ export function parseReadmeCatalog(text, displayPath = README_FILE) {
         heading = '';
         currentGroup = null;
       }
+      pendingNote = [];
+      tableSeenInSection = false;
       index += 1;
       continue;
     }
-    if (token.type === 'paragraph_open' && token.level === 0 && title && !description && !inFirstSection) {
-      description = plainText(tokens[index + 1]);
+    if (token.type === 'paragraph_open' && token.level === 0) {
+      if (title && !description && !inFirstSection) {
+        description = plainText(tokens[index + 1]);
+        continue;
+      }
+      if (title && heading && !tableSeenInSection) {
+        const note = plainText(tokens[index + 1]);
+        if (note) pendingNote.push(note);
+      }
       continue;
     }
     if (token.type !== 'table_open' || token.level !== 0) continue;
+    tableSeenInSection = true;
     const table = readTable(tokens, index);
     index = table.end;
+    if (
+      table.rows.length > 0 &&
+      table.rows[0].length >= 2 &&
+      plainText(table.rows[0][0][0]) === 'Collection entry' &&
+      plainText(table.rows[0][1][0]) === 'Description'
+    ) {
+      for (const cells of table.rows.slice(1)) {
+        if (cells.length < 2) throw new SkillFormatError(`${displayPath}: collection description row needs two cells`);
+        const collectionName = plainText(cells[0][0]);
+        const collectionDescription = plainText(cells[1][0]);
+        if (!/^useai-[a-z0-9-]+$/.test(collectionName)) {
+          throw new SkillFormatError(`${displayPath}: invalid collection entry '${collectionName}'`);
+        }
+        if (!collectionDescription) {
+          throw new SkillFormatError(`${displayPath}: collection entry '${collectionName}' has no description`);
+        }
+        if (Object.hasOwn(collectionDescriptions, collectionName)) {
+          throw new SkillFormatError(`${displayPath}: collection entry '${collectionName}' is listed more than once`);
+        }
+        collectionDescriptions[collectionName] = collectionDescription;
+      }
+      pendingNote = [];
+      continue;
+    }
     for (const cells of table.rows) {
       if (cells.length < 2 || cells[0].length === 0) continue;
       const link = firstLink(cells[0][0]);
@@ -337,15 +381,17 @@ export function parseReadmeCatalog(text, displayPath = README_FILE) {
       if (!entry.description) throw new SkillFormatError(`${displayPath}: skill '${entry.name}' has no description`);
       if (currentGroup === null) {
         currentGroup = { heading, entries: [] };
+        if (pendingNote.length > 0) currentGroup.note = pendingNote.join(' ');
         groups.push(currentGroup);
       }
       currentGroup.entries.push(entry);
     }
+    pendingNote = [];
   }
   if (!title) throw new SkillFormatError(`${displayPath}: missing level-one title`);
   if (!description) throw new SkillFormatError(`${displayPath}: missing introduction paragraph`);
   if (groups.length === 0) throw new SkillFormatError(`${displayPath}: no skill table rows found`);
-  return { title, description, groups };
+  return { title, description, groups, collectionDescriptions };
 }
 
 /**
@@ -391,6 +437,7 @@ export async function loadIndexSource(root) {
     title: catalog.title,
     description: catalog.description,
     groups: catalog.groups,
+    collectionDescriptions: catalog.collectionDescriptions,
     skills,
   };
 }
@@ -405,6 +452,147 @@ export function renderIndex(source) {
     }
   }
   return `${lines.join('\n')}\n`;
+}
+
+/** @param {string} value @returns {string} */
+function tableCell(value) {
+  return value.replace(/\s+/g, ' ').replaceAll('|', '\\|').trim();
+}
+
+/**
+ * Render one README.md navigation index for every catalog container directory.
+ * Directories with SKILL.md are guides, and resource folders inside guides
+ * are left untouched.
+ * @param {IndexSource} source
+ * @returns {Map<string, string>}
+ */
+export function renderDirectoryIndexes(source) {
+  const skillDirectories = [...new Set(source.skills.map((skill) => path.posix.dirname(skill.relativePath)))];
+  /** @type {Map<string, Set<string>>} */
+  const containers = new Map();
+  for (const skillDirectory of skillDirectories) {
+    let directory = path.posix.dirname(skillDirectory);
+    while (directory === 'skills' || directory.startsWith('skills/')) {
+      if (!containers.has(directory)) containers.set(directory, new Set());
+      if (directory === 'skills') break;
+      directory = path.posix.dirname(directory);
+    }
+  }
+  for (const directory of containers.keys()) {
+    if (directory === 'skills') continue;
+    containers.get(path.posix.dirname(directory))?.add(directory);
+  }
+
+  /** @param {string} directory @returns {number} */
+  const countUnder = (directory) =>
+    source.skills.filter((skill) => skill.relativePath.startsWith(`${directory}/`)).length;
+
+  const indexes = new Map();
+  for (const directory of [...containers.keys()].sort()) {
+    const rootReadme = path.posix.relative(directory, README_FILE);
+    const childDirectories = [...containers.get(directory)].sort();
+    const directGroups = source.groups
+      .map((group) => ({
+        ...(group.note ? { note: group.note } : {}),
+        heading: group.heading,
+        entries: group.entries.filter(
+          (entry) => path.posix.dirname(path.posix.dirname(entry.relativePath)) === directory,
+        ),
+      }))
+      .filter((group) => group.entries.length > 0);
+    const lines = [
+      DIRECTORY_INDEX_MARKER,
+      '',
+      `# ${directory}`,
+      '',
+      `This is a generated navigation index for the guides under this directory. The canonical catalog is the root [README.md](${rootReadme}); update that catalog and run \`npm run generate\` instead of editing this file.`,
+      '',
+      `Guides in this directory tree: ${countUnder(directory)}.`,
+    ];
+    if (childDirectories.length > 0) {
+      lines.push('', '## Subdirectories', '', '| Directory | What it covers | Guides |', '| --- | --- | --- |');
+      for (const child of childDirectories) {
+        const childName = path.posix.basename(child);
+        const childGroups = source.groups.filter((group) =>
+          group.entries.some((entry) => entry.relativePath.startsWith(`${child}/`)),
+        );
+        const directChildGroups = childGroups.filter((group) =>
+          group.entries.some(
+            (entry) => path.posix.dirname(path.posix.dirname(entry.relativePath)) === child,
+          ),
+        );
+        const directSummary = directChildGroups.map((group) => group.note ?? group.heading).join(' ');
+        const nestedHeadings = childGroups
+          .filter((group) => !directChildGroups.includes(group))
+          .map((group) => group.heading);
+        const summary = [
+          ...(directSummary ? [directSummary] : []),
+          ...(nestedHeadings.length > 0 ? [`Deeper groups: ${nestedHeadings.join('; ')}.`] : []),
+        ].join(' ');
+        lines.push(`| [${childName}/](${childName}/README.md) | ${tableCell(summary)} | ${countUnder(child)} |`);
+      }
+    }
+    for (const group of directGroups) {
+      lines.push('', `## ${group.heading}`);
+      if (group.note) lines.push('', group.note);
+      lines.push('', '| Skill | What it covers |', '| --- | --- |');
+      for (const entry of group.entries) {
+        const link = path.posix.relative(directory, entry.relativePath);
+        lines.push(`| [\`${entry.name}\`](${link}) | ${tableCell(entry.description)} |`);
+      }
+    }
+    indexes.set(`${directory}/${DIRECTORY_INDEX_FILE}`, `${lines.join('\n')}\n`);
+  }
+  return indexes;
+}
+
+/**
+ * Write the navigation README.md file for each skill container directory.
+ * @param {string} root
+ * @returns {Promise<{ changed: boolean, readmeCount: number, removedCount: number }>}
+ */
+export async function generateDirectoryIndexes(root) {
+  const source = await loadIndexSource(root);
+  const indexes = renderDirectoryIndexes(source);
+  let changed = false;
+  for (const [relativePath, content] of indexes) {
+    const filePath = path.join(root, ...relativePath.split('/'));
+    let previous = null;
+    try {
+      previous = UTF8_DECODER.decode(await readFile(filePath));
+    } catch (error) {
+      const code = error instanceof Error && 'code' in error ? error.code : null;
+      if (code === 'ENOENT' || error instanceof TypeError) previous = null;
+      else throw error;
+    }
+    if (previous === content) continue;
+    const temporaryPath = path.join(path.dirname(filePath), `.README.md.${process.pid}.${randomUUID()}.tmp`);
+    try {
+      await writeFile(temporaryPath, content, { encoding: 'utf8', flag: 'wx', flush: true });
+      await rename(temporaryPath, filePath);
+    } catch (error) {
+      await rm(temporaryPath, { force: true });
+      throw error;
+    }
+    changed = true;
+  }
+  let removedCount = 0;
+  for (const filePath of await findFilesNamed(source.skillsPath, DIRECTORY_INDEX_FILE)) {
+    if (indexes.has(toDisplayPath(root, filePath))) continue;
+    let content;
+    try {
+      content = UTF8_DECODER.decode(await readFile(filePath));
+    } catch (error) {
+      const code = error instanceof Error && 'code' in error ? error.code : null;
+      if (code === 'ENOENT' || error instanceof TypeError) continue;
+      throw error;
+    }
+    if (!content.startsWith(DIRECTORY_INDEX_MARKER)) continue;
+    await rm(filePath, { force: true });
+    removedCount += 1;
+    changed = true;
+  }
+  return { changed, readmeCount: indexes.size, removedCount };
 }
 
 /**
@@ -439,7 +627,13 @@ export async function generateIndex(root) {
 export async function main() {
   try {
     const result = await generateIndex(ROOT);
+    const directoryResult = await generateDirectoryIndexes(ROOT);
     console.log(result.changed ? `wrote ${result.index} (${result.skillCount} skills)` : `index is already up to date (${result.skillCount} skills)`);
+    console.log(
+      directoryResult.changed
+        ? `updated directory indexes (${directoryResult.readmeCount} expected, ${directoryResult.removedCount} obsolete removed)`
+        : `directory indexes are already up to date (${directoryResult.readmeCount})`,
+    );
     return 0;
   } catch (error) {
     if (error instanceof SkillFormatError) {

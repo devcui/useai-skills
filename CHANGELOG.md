@@ -5,6 +5,20 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
+### Added
+
+- Generated navigation indexes for the catalog container directories under `skills/`, with validation, automatic cleanup of obsolete generated indexes, and documentation for the workflow.
+- Package-specific group indexes under `indexes/` for categories whose guides live in nested folders.
+
+### Changed
+
+- Installed category entries now provide progressive indexes: the entry `SKILL.md` summarizes its groups, a linked group index lists the relevant guides, and categories with direct guides list them in the entry.
+- Installed entry descriptions now use task-specific summaries from the README collection-description table instead of listing group headings.
+- Moved the five Agent Sprite Forge skills under `game-dev` and removed the standalone `useai-sprite-forge` package entry.
+- Removed the Piral collection and its four skills.
+
 ## [1.4.0] - 2026-12-30
 
 ### Added

@@ -9,6 +9,7 @@ import {
   SkillFormatError,
   loadIndexSource,
   readUtf8File,
+  renderDirectoryIndexes,
   renderIndex,
   toDisplayPath,
 } from './generate-llm-txt.js';
@@ -109,7 +110,7 @@ async function readCheckedFile(filePath, displayPath, errors) {
     return await readUtf8File(filePath, displayPath);
   } catch (error) {
     if (error instanceof SkillFormatError) {
-      errors.push(error.message);
+      if (!errors.includes(error.message)) errors.push(error.message);
       return null;
     }
     throw error;
@@ -135,6 +136,9 @@ async function walkFiles(directoryPath) {
  */
 async function validateSkillTree(root, source, errors) {
   const skillDirectories = new Set(source.skills.map((skill) => path.dirname(path.resolve(root, skill.relativePath))));
+  const directoryIndexPaths = new Set(
+    [...renderDirectoryIndexes(source).keys()].map((relativePath) => path.resolve(root, relativePath)),
+  );
   const seenNames = new Map();
   for (const skill of source.skills) {
     const directoryName = path.basename(path.dirname(skill.relativePath));
@@ -171,10 +175,40 @@ async function validateSkillTree(root, source, errors) {
       if (parent === directory) break;
       directory = parent;
     }
-    if (!insideSkill) errors.push(`${displayPath}: files must live inside a skill directory`);
+    if (!insideSkill && !directoryIndexPaths.has(path.resolve(filePath))) {
+      errors.push(`${displayPath}: files must live inside a skill directory`);
+    }
     if (!CHECKED_SUFFIXES.has(path.extname(filePath).toLowerCase())) continue;
     const text = await readCheckedFile(filePath, displayPath, errors);
     if (text !== null) checkNoCjk(displayPath, text, errors);
+  }
+}
+
+/**
+ * @param {string} root
+ * @param {import('./generate-llm-txt.js').IndexSource} source
+ * @param {string[]} errors
+ */
+async function validateDirectoryIndexes(root, source, errors) {
+  for (const [relativePath, expected] of renderDirectoryIndexes(source)) {
+    const filePath = path.join(root, ...relativePath.split('/'));
+    let actual;
+    try {
+      actual = await readUtf8File(filePath, relativePath);
+    } catch (error) {
+      if (error instanceof SkillFormatError) {
+        if (!errors.includes(error.message)) errors.push(error.message);
+        continue;
+      }
+      if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+        errors.push(`${relativePath}: missing generated directory index; run npm run generate`);
+        continue;
+      }
+      throw error;
+    }
+    if (actual !== expected) {
+      errors.push(`${relativePath}: directory index is out of date; run npm run generate`);
+    }
   }
 }
 
@@ -317,6 +351,7 @@ export async function validateRepository(root) {
   }
 
   await validateSkillTree(root, source, errors);
+  await validateDirectoryIndexes(root, source, errors);
   const checkedLinks = await validateLocalLinks(root, source, errors);
 
   let currentIndex = null;

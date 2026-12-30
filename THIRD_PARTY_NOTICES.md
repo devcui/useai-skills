@@ -92,27 +92,27 @@ The `japanese-composition-skills` skill under `skills/music/japanese-composition
 
 ## agent-sprite-forge
 
-The five skills under `skills/agent-sprite-forge/` are adapted from the [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) repository at commit `7c9266a681eb78b0061fe3a497274b4576acf71a` (version 0.7.0). The import contains all 184 files from upstream `skills/` across `codeart2d`, `generate2dmap`, `generate2dmedia`, `generate2dsprite`, and `video2dsprite`, plus a text-identical copy of the upstream `LICENSE` in each of the five skill directories, for 189 files in total. Upstream repository-level documentation, plugin manifests, tests, tools, shared source modules, requirements files, and showcase assets under `src/` are not included. Keep the five imported skills installed as siblings because their scripts call one another by relative path.
+The five skills under `skills/game-dev/agent-sprite-forge/` are adapted from the [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) repository at commit `7c9266a681eb78b0061fe3a497274b4576acf71a` (version 0.7.0). The import contains all 184 files from upstream `skills/` across `codeart2d`, `generate2dmap`, `generate2dmedia`, `generate2dsprite`, and `video2dsprite`, plus a text-identical copy of the upstream `LICENSE` in each of the five skill directories, for 189 files in total. Upstream repository-level documentation, plugin manifests, tests, tools, shared source modules, requirements files, and showcase assets under `src/` are not included. Keep the five imported skills installed as siblings because their scripts call one another by relative path.
 
-The upstream project is licensed under the MIT License, Copyright (c) 2026 0x0funky. The full license text is retained at [`skills/agent-sprite-forge/generate2dsprite/LICENSE`](skills/agent-sprite-forge/generate2dsprite/LICENSE) and in the other four imported skill directories. The upstream license covers its code and documentation, not generated outputs; those remain subject to the terms of the provider or host tool that produced them.
+The upstream project is licensed under the MIT License, Copyright (c) 2026 0x0funky. The full license text is retained at [`skills/game-dev/agent-sprite-forge/generate2dsprite/LICENSE`](skills/game-dev/agent-sprite-forge/generate2dsprite/LICENSE) and in the other four imported skill directories. The upstream license covers its code and documentation, not generated outputs; those remain subject to the terms of the provider or host tool that produced them.
 
 Local changes made for the USEAI catalog:
 
 - Each imported `SKILL.md` keeps the required `name`, condenses the long upstream `description` to one sentence under 500 characters, moves license and attribution into a `metadata` block (`author`, `version`, `license`, `source`, `source_commit`, and `upstream_path`), and appends a `Related skills` section. The guidance body is otherwise unchanged apart from the modifications listed below.
-- For the repository's English-only rule, [`generate2dmap/references/prop-pack-contract.md`](skills/agent-sprite-forge/generate2dmap/references/prop-pack-contract.md) replaces the tree-glyph example label with `U+6A39`; the rule and expected prop name are unchanged.
+- For the repository's English-only rule, [`generate2dmap/references/prop-pack-contract.md`](skills/game-dev/agent-sprite-forge/generate2dmap/references/prop-pack-contract.md) replaces the tree-glyph example label with `U+6A39`; the rule and expected prop name are unchanged.
 - `codeart2d/scripts/autotile_build.py` now names the two pip packages directly in its missing-dependency error instead of pointing to the omitted upstream `requirements.txt`, and `generate2dmedia/SKILL.md` states its Python 3.10+ and Pillow prerequisites directly.
 - All 189 imported text files were normalized from CRLF to LF line endings. Apart from that normalization and the changes listed above, the imported skill content and license text are unchanged.
 
 The upstream `THIRD_PARTY_NOTICES.md` is reproduced below with its license link and local skill path adapted. It records the optional external pixelfx route; pixelfx is not bundled or installed by this repository, and its own terms and credits continue to apply when a user chooses to run it.
 
-> Agent Sprite Forge is MIT licensed (see [LICENSE](skills/agent-sprite-forge/generate2dsprite/LICENSE)) and bundles no third-party code. One optional route runs an external project that you install yourself.
+> Agent Sprite Forge is MIT licensed (see [LICENSE](skills/game-dev/agent-sprite-forge/generate2dsprite/LICENSE)) and bundles no third-party code. One optional route runs an external project that you install yourself.
 >
 > #### pixelfx
 >
 > - **Project:** [pixelfx](https://github.com/patch-gg/pixelfx), code-driven pixel-art effects and animations.
 > - **Author:** Patch.
 > - **License:** MIT. Copyright (c) 2026 Patch; Copyright (c) 2026 Hugo Duprez.
-> - **Used by:** `skills/agent-sprite-forge/generate2dsprite/scripts/fx_pixelfx.py`, which lists and renders effects for hibit games. It runs your own checkout (`--pixelfx <dir>` or `PIXELFX_DIR`, from `git clone https://github.com/patch-gg/pixelfx`) with Node.js. No pixelfx code is copied into this repository.
+> - **Used by:** `skills/game-dev/agent-sprite-forge/generate2dsprite/scripts/fx_pixelfx.py`, which lists and renders effects for hibit games. It runs your own checkout (`--pixelfx <dir>` or `PIXELFX_DIR`, from `git clone https://github.com/patch-gg/pixelfx`) with Node.js. No pixelfx code is copied into this repository.
 > - **pixelfx's own notice** credits:
 >   - Sprite Fusion's open-source pixel-art VFX (https://www.spritefusion.com/pixel-art-vfx), Copyright (c) 2026 Hugo Duprez, MIT License: adapted in pixelfx `src/core/sim.js` and the effects that say so.
 >   - Hollow Crown (https://github.com/rehan-remade/hollow-crown), Copyright (c) 2026 rehan-remade, MIT License: adapted in pixelfx `src/core/act.js`.

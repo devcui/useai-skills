@@ -1,6 +1,6 @@
 # USEAI Skills
 
-USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, and workflow work, a Sculta skill for parametric 3D modeling, a Piral microfrontend collection for architecture, pilets, and operations, a five-skill Agent Sprite Forge collection for 2D game characters, animation, maps, and code-drawn art, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, and a floor-plan interior-designer skill that turns plan images and CAD drawings into a single-file offline HTML design app.
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, and a floor-plan interior-designer skill that turns plan images and CAD drawings into a single-file offline HTML design app.
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
@@ -21,9 +21,9 @@ npx skills sync --dry-run -y
 npx skills sync
 ```
 
-The package ships eight category entry skills under `dist/skills/`: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-3d`, `useai-piral`, `useai-sprite-forge`, `useai-music`, and `useai-tools`. Each entry has one `SKILL.md` whose body is the index for that category, plus a `references/` folder holding the guides and their assets. Agents see these eight skills; they read an entry's `SKILL.md`, then open only the referenced guides the task needs. The guides under `references/` are supporting documents, not separately registered skills. Each entry lists the other category entries under `Related skills` for cross-category handoffs. `skills sync` installs all eight entries from `node_modules/@devcui/useai-skills`.
+The package ships six category entry skills under `dist/skills/`: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-3d`, `useai-music`, and `useai-tools`. Each entry has one `SKILL.md` whose body summarizes its groups; groups nested in subfolders link to generated indexes under `indexes/`, and a `references/` folder holds the guides and their assets. Agents see these six skills; they read an entry's `SKILL.md`, then open only the referenced guides the task needs. The guides under `references/` are supporting documents, not separately registered skills. Each entry lists the other category entries under `Related skills` for cross-category handoffs. `skills sync` installs all six entries from `node_modules/@devcui/useai-skills`.
 
-Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 190 guides remain individual skills.
+Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 186 guides remain individual skills.
 
 To install one guide directly from the GitHub repository without the npm package, select it by name with the skills CLI:
 
@@ -31,14 +31,14 @@ To install one guide directly from the GitHub repository without the npm package
 npx skills add devcui/useai-skills --skill <skill-name> -g -y
 ```
 
-Omit `-g` for a project-level install. This route registers the selected guide as its own skill rather than as one of the eight category hubs.
+Omit `-g` for a project-level install. This route registers the selected guide as its own skill rather than as one of the six category hubs.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
 ## Use the library
 
 1. Describe the task and the outcome you want.
-2. Point your agent at the relevant skills. For browsing, use [llm.txt](llm.txt); it lists every skill with a one-line description and its source path.
+2. Point your agent at the relevant skills. For browsing, use [llm.txt](llm.txt) for a flat list of every skill with a one-line description and its source path, or open the generated `README.md` at `skills/` or one of its category or group folders for a progressive view: each parent summarizes its child groups, each group index describes its guides, and only the selected guides need to be read.
 3. Ask the agent to read only the selected `SKILL.md` files before it starts. If a rule says the work belongs to another skill, load that skill next instead of inventing an answer.
 
 Start with the smallest set of skills that covers the job. For a question or a review, do not force an implementation workflow; for a code or file change, add the relevant delivery and testing skills.
@@ -84,7 +84,6 @@ Start with the smallest set of skills that covers the job. For a question or a r
 | Build or improve a complete game from an idea, or run repeated build, playtest, and polish rounds | `game-loop` | The selected engine skill plus only the discipline, genre, or workflow skills the current step needs; `game-loop` chooses the tools for an open brief, so `router` is not a prerequisite; `web-game-playtest` for a browser build |
 | Route a game-development task when the right engine or specialist is unclear | `router` | The engine skill it selects (for example `godot-gdscript` or `phaser-arcade-physics`), plus a discipline skill such as `game-visuals` only for the related problem; for a focused fix whose owner is already clear, start with that specialist directly |
 | Build, verify, render, or export a parametric 3D model from code, including through an MCP client | `sculta-3d-modeling` | `testing-strategy` for a modeling pipeline; `create-game-assets` only when the mesh feeds game art |
-| Build, operate, or debug a Piral microfrontend app shell, pilet, or feed | `piral-architecture` | `piral-pilets` for pilet code, `piral-development` for the local CLI workflow, and `piral-operations` for deployment and security; add relevant `web-*` and `coding/*` skills as needed |
 | Compose, arrange, or revise original instrumental music, or render MIDI, stems, or a master | `composition-studio` | `audio-design` for adaptive game music or dialogue ducking; `code-change-practices`, `code-clarity-and-types`, and `testing-strategy` only when changing the skill's scripts or checks |
 | Extract playable MP3 or FLAC audio from NetEase Cloud Music NCM files on Windows x64 | `ncm-to-mp3` | `error-handling-and-diagnostics` only when wrapping conversion failures in another application |
 | Turn a floor-plan image or CAD drawing into an interactive single-file HTML interior designer | `house-plan-designer` | `ui-evidence-and-recheck` for rendered output checks; `code-change-practices` and `testing-strategy` only when changing its scripts |
@@ -105,7 +104,6 @@ skills/
     engineering/ 7 skills: module design, executable constraints, anti-overengineering, CI/CD, observability, migration, and launch
   3d/
     sculta-3d-modeling/ 1 skill: Sculta 3D modeling with CLI and MCP workflows
-  piral/        4 skills: Piral architecture, pilets, CLI development, operations
   music/
     music-listening/            1 skill: local, time-aligned musical signal evidence for text models
     songsee/                    1 skill: local spectral and feature visualizations as images
@@ -119,7 +117,6 @@ skills/
   tools/
     ncm-to-mp3/           1 skill: Windows x64 NCM audio export with the bundled ncmdump CLI
     house-plan-designer/  1 skill: floor-plan image or CAD to single-file offline HTML interior designer
-  agent-sprite-forge/ 5 skills: 2D sprite sheets, character animation, maps, media routing, code-drawn game art
   game-dev/
     routing/       1 skill: game-development router
     godot/         16 skills
@@ -131,7 +128,23 @@ skills/
     disciplines/   16 skills
     genres/        9 skills
     workflows/     6 skills
+    agent-sprite-forge/ 5 skills: 2D sprite sheets, character animation, maps, media routing, code-drawn game art
 ```
+
+### Installed collection descriptions
+
+Each installed `useai-<category>` entry uses the following concise summary in its skill description. These summaries name common task triggers so an agent can choose a category before opening its index. Every packaged entry needs a row, and the generated wrapper plus the summary must fit within 500 characters.
+
+| Collection entry | Description |
+| --- | --- |
+| `useai-coding` | code clarity and types, error handling and diagnostics, change practices, delivery and review, async state and retries, evidence and troubleshooting, testing and verification, developer-service MCP integrations, CI/CD, observability, migration, launch, and codebase design |
+| `useai-design` | enterprise PC web visual design, consumer mobile and H5 brand layers, native app experience, browser UX and accessibility, IBM Design Language and Carbon, Adobe Spectrum 2 and React Aria, motion and gesture, and Chart.js, Apache ECharts, and AntV charting |
+| `useai-game-dev` | Godot, Unity, Unreal, Ebitengine, Phaser, PixiJS, three.js, Bevy, pygame-ce, LÖVE, Defold, and Roblox; game routing, cross-engine disciplines, genres, production workflows, and Agent Sprite Forge 2D sprites, animation, maps, and code-drawn art |
+| `useai-3d` | Sculta headless parametric 3D modeling, direct CLI and MCP setup through npx, strict geometry checks, renders, blueprints, and exports |
+| `useai-music` | music listening and analysis, spectrograms and audio charts, composition and production, songwriting, lyrics, Japanese song craft, and audio-to-MIDI transcription |
+| `useai-tools` | floor-plan images, CAD, PDF, or DXF drawings and multi-drawing sets to a single-file offline HTML interior designer with 2D/3D views and MEP routing, and Windows NCM audio export to original MP3 or FLAC |
+
+The generated navigation tree follows the catalog, not every resource folder inside a guide: `skills/`, each category, and every group folder that organizes guides have a generated `README.md` index, while a guide directory (one containing `SKILL.md`) and its internal resource folders do not. The root README remains the canonical catalog. A parent index summarizes groups directly inside each child directory from their notes and lists the titles of groups deeper in that child; a leaf index shows those group notes and the guides it contains. The `disciplines`, engine, and other group folders are navigation containers, not skills.
 
 The `design/ui` branch separates visual standards from behavior and accessibility. ToB and ToC own light visual decisions; App owns native app experience and the dark/high-contrast/reduced-transparency fallback; Web owns browser behavior, keyboard and screen-reader support, responsive behavior, and web review. The eleven IBM Design Language and Carbon skills in `design/ui` are opt-in: `ibm-design-language` owns the IBM brand layer; Carbon translates it into digital foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration and contribution guidance, and visual review. The official Carbon MCP lookup guide lives in `coding/integrations`. The eight Spectrum and React Aria skills are also opt-in: the Spectrum 2 guidance applies only when the product explicitly adopts Adobe Spectrum 2, the implementation is chosen as React Spectrum 2 or Spectrum Web Components Gen 2, and React Aria is used for custom controls or a project that explicitly selects it. Neither family changes the default ToB or ToC visual layers. Motion and gesture live in `design/animate` so they can be reused without duplicating them in each visual family. The `chartjs` and `echarts` guides cover implementation mechanics for their chart libraries; `antv` routes the AntV family and covers G2 5 implementation. All three defer visual choices to the applicable `tob-*` or `toc-*` layer or a named product design system.
 
@@ -141,17 +154,17 @@ The `game-dev` branch is the third-party game-development collection. Use `routi
 
 The `3d` branch currently holds the single `sculta-3d-modeling` skill. It owns headless parametric 3D modeling, geometry verification, renders and blueprints, export, and the Sculta MCP workflow; it invokes the published CLI and MCP server directly through `npx`. It is independent of the game-development collection and does not supply UI style rules.
 
-The `piral` branch holds four Piral 1.13.0 skills checked against the official documentation and published packages on 2026-12-18/19. Use `piral-architecture` to decide whether Piral fits and to divide ownership between the React app shell, pilets, and feed. Load `piral-pilets` for pilet source, `piral-development` for scaffolding, building, validating, debugging, and direct project-local CLI commands through `npx`, and `piral-operations` for feed, authentication, rollout, caching, performance, and SSR limits. The framework-specific rules do not replace the repository's behavior, accessibility, or coding skills.
-
 The `music` branch holds nine independent skills. `music-listening` is original USEAI code that turns a local recording into a time-aligned JSON evidence report using librosa and soundfile: estimated tempo, beats, key, and chords alongside measured energy, spectral, onset, harmonic/percussive, stereo, and optional monophonic-pitch descriptors. It reports estimates as estimates and cannot listen or judge quality. `songsee` wraps steipete's MIT-licensed local Go CLI for spectrogram and multi-feature images; a vision-capable model can interpret them, while a text-only agent must use `music-listening` or an explicit image-description step. `galdr` wraps a young MIT-licensed local Python CLI for time-ordered listening proxies; its attention/pressure labels are signal proxies, not measured emotions or musical quality, and Windows execution was smoke-tested here despite upstream listing only Linux/macOS. `hear-music` wraps a local CLI for quick metadata, spectrogram/feature images, and rough tempo/key/onset/chroma/note/MIDI outputs; it uses a non-commercial source-available license, its monophonic pitch tracker is unreliable on dense mixes, and its key output can be misleading on pure tones. `composition-studio` (upstream name `music-production`, version 0.16.1) writes every note in a project file, checks the score, renders sampled or synthesized instruments, and mixes and masters MIDI, stems, and audio without an audio-generation model. `music-composition` supplies composition decisions, theory, genre-aware options, diagnostics, and revision guidance. `vocaler-music-skills` wraps 32 guides for lyrics, hooks, melodies, song form, arrangement, mixing feedback, theory, release planning, and model-specific prompt formatting. `audio-to-midi` transcribes audio with Basic Pitch or a piano model and can separate stems with Demucs. `japanese-composition-skills` bundles English-only adaptations of Japanese melody, harmony, modulation, arrangement, mixing, vocal-production, and jazz-ad-lib references. Load only the skill needed for the task. The imported collections have separate license and adaptation conditions recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the Japanese collection has no upstream license and is marked for personal study only, and hear-music restricts use to non-commercial purposes.
 
 The `tools/ncm-to-mp3` skill bundles the unmodified Windows x64 ncmdump 2.0.0 command-line executable and its license texts. It turns a supplied NetEase Cloud Music `.ncm` file into the original MP3 or FLAC audio without transcoding, preserves the source by default, and verifies every output because the CLI can exit 0 after per-file failures. Its pinned references, hashes, and update procedure are in [`SOURCE.md`](skills/tools/ncm-to-mp3/SOURCE.md); attribution is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The `tools/house-plan-designer` skill adapts the MIT-licensed [ZWD11/house-plan-designer](https://github.com/ZWD11/house-plan-designer) repository at commit `dd5a61070ea0a251fb13a141cd9a282be36fd292`. It guides route selection and recognition for floor-plan images, CAD screenshots, vector PDFs, DXFs, and multi-drawing sets, then writes a HouseSpec description and renders a single-file offline HTML interior designer with 2D and 3D views, furnishings, MEP, ceilings, flooring, estimates, and construction drawings. The template, runtime scripts, reference images, and example generators are retained from upstream; the guidance and checked reference documentation are translated to English, and the upstream README is replaced by [`SOURCE.md`](skills/tools/house-plan-designer/SOURCE.md). The runtime scripts and template keep upstream comments, messages, and interface strings, and the upstream instructions forbid modifying the bundled template. Attribution is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forge version 0.7.0) under `skills/agent-sprite-forge/`: `generate2dsprite` creates, finishes, and exports character, prop, icon, and FX masters and sheets from generated art or existing frames; `video2dsprite` turns an approved master into an animated sprite set or processes a single supplied clip without a media account; `generate2dmap` builds maps and scenes; `generate2dmedia` resolves configured API, native host-tool, or signed-in CLI image/video routes and records spend; and `codeart2d` draws game art from code only when explicitly requested or when no media route exists. Keep all five installed as siblings because they call each other's scripts by relative path. All five need Python 3.10+ with NumPy and Pillow (SciPy is an optional accelerator). Video, sprite sets, packaging, and scene loops need FFmpeg 5.1+ on `PATH` with `libvpx-vp9` and `libx264`; codeart2d SVG rendering needs `resvg-py>=0.5,<0.6`, the resvg-js CLI, or Chrome/Edge. Image and video generation needs a configured API key, a native host media tool, or a signed-in Codex, Antigravity (images only), or Grok CLI; Node 22 is optional for JS runtimes and checks. Their attribution, license terms, and local changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The `skills/game-dev/agent-sprite-forge/` folder holds five third-party skills (Agent Sprite Forge version 0.7.0): `generate2dsprite` creates, finishes, and exports character, prop, icon, and FX masters and sheets from generated art or existing frames; `video2dsprite` turns an approved master into an animated sprite set or processes a single supplied clip without a media account; `generate2dmap` builds maps and scenes; `generate2dmedia` resolves configured API, native host-tool, or signed-in CLI image/video routes and records spend; and `codeart2d` draws game art from code only when explicitly requested or when no media route exists. Keep all five installed as siblings because they call each other's scripts by relative path. All five need Python 3.10+ with NumPy and Pillow (SciPy is an optional accelerator). Video, sprite sets, packaging, and scene loops need FFmpeg 5.1+ on `PATH` with `libvpx-vp9` and `libx264`; codeart2d SVG rendering needs `resvg-py>=0.5,<0.6`, the resvg-js CLI, or Chrome/Edge. Image and video generation needs a configured API key, a native host media tool, or a signed-in Codex, Antigravity (images only), or Grok CLI; Node 22 is optional for JS runtimes and checks. Their attribution, license terms, and local changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### ToB visual skills (enterprise PC Web)
+
+Enterprise PC interfaces: light-only color and brand, typography and layout, surfaces and icons, data visualization, and evidence-based visual review.
 
 | Skill | What it covers |
 |---|---|
@@ -163,6 +176,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### ToC visual skills (consumer mobile)
 
+Consumer mobile and H5 light-theme brand layer: color, typography, shapes, icons, data visualization, and visual review.
+
 | Skill | What it covers |
 |---|---|
 | [`toc-brand-and-color`](skills/design/ui/toc-brand-and-color/SKILL.md) | The optional light-theme brand layer for consumer apps and H5: brand, imagery, color roles and balance. |
@@ -172,6 +187,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 | [`toc-visual-review`](skills/design/ui/toc-visual-review/SKILL.md) | Light-theme ToC visual review: priority, hard visual budgets, self-check and caveats. |
 
 ### App experience skills
+
+Native and cross-platform mobile app UX: foundations and navigation, touch layout, visual roles, forms, state feedback, privacy, accessibility, platform adaptation, and review.
 
 | Skill | What it covers |
 |---|---|
@@ -186,6 +203,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### Web experience skills
 
+Browser interface behavior and accessibility: task flows and page states, tables and filters, forms and recovery, keyboard and dialogs, themes, responsive input, permissions, and review.
+
 | Skill | What it covers |
 |---|---|
 | [`web-task-flows-and-states`](skills/design/ui/web-task-flows-and-states/SKILL.md) | Web task constraints, navigation, and the complete set of page states from loading through permission denied. |
@@ -198,6 +217,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 | [`web-review-and-handoff`](skills/design/ui/web-review-and-handoff/SKILL.md) | Web review flow, P0 checklist, evidence and the one-page handoff. |
 
 ### IBM Design Language and Carbon skills (IBM UI)
+
+IBM brand and Carbon systems: foundations and tokens, components and patterns, content, data visualization, AI, React and Web Components implementation, v11 migration, contribution, and visual review. This group does not own the MCP connection or documentation lookup; the separate `carbon-mcp` guide under `coding/integrations` covers the official IBM Carbon server.
 
 | Skill | What it covers |
 |---|---|
@@ -215,6 +236,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### Spectrum and React Aria skills (Adobe UI)
 
+Adobe Spectrum 2 design and React Aria: visual foundations, composition, component choice, content, React Spectrum 2 and Web Components implementation, accessibility behavior, and visual review.
+
 | Skill | What it covers |
 |---|---|
 | [`spectrum-design-foundations`](skills/design/ui/spectrum-design-foundations/SKILL.md) | Spectrum 2 visual rules: attention hierarchy, color and gray roles, typography, spacing, states, border/rounding/elevation values, and design-data tokens. |
@@ -228,12 +251,16 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### Motion and gesture skills
 
+Interaction motion and gesture input: transitions, interruptibility, reduced motion, platform gestures, conflicts, haptics, sound, and accessible alternatives.
+
 | Skill | What it covers |
 |---|---|
 | [`interaction-motion`](skills/design/animate/interaction-motion/SKILL.md) | Purposeful motion, transitions, interruptibility, reduced-motion behavior and motion checks, including the Adobe Spectrum 2 and IBM Carbon motion references. |
 | [`gesture-haptics-and-sound`](skills/design/animate/gesture-haptics-and-sound/SKILL.md) | Platform gestures, gesture conflicts, haptics and sound with accessible alternatives. |
 
 ### Charting library implementations
+
+Charting implementation for Chart.js 4, Apache ECharts 6, and AntV G2 5: registration, scales, updates, plugins, theming, accessibility, SSR, performance, and MCP lookup.
 
 | Skill | What it covers |
 |---|---|
@@ -242,6 +269,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 | [`antv`](skills/design/ui/antv/SKILL.md) | AntV family routing and G2 5 charts: spec, encode, transforms, views, events, scales, themes, lifecycle, accessibility, SSR, and the official AntV Chart MCP server. |
 
 ### Coding rules
+
+Daily implementation and review rules: code clarity and types, errors and diagnostics, change practice, delivery and review, async state and retries, evidence and troubleshooting.
 
 | Skill | What it covers |
 |---|---|
@@ -254,6 +283,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### Testing and verification
 
+Verification choices: test layers, UI evidence and recheck, and encoding-safe edits and checks.
+
 | Skill | What it covers |
 |---|---|
 | [`testing-strategy`](skills/coding/test/testing-strategy/SKILL.md) | Choosing test layers, targeted diagnosis versus final validation, regression protection and reporting. |
@@ -261,6 +292,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 | [`text-encoding-safety`](skills/coding/test/text-encoding-safety/SKILL.md) | Safe edits to non-ASCII files, encoding and line-ending checks, and recovery from garbled text. |
 
 ### Developer service integrations
+
+Official MCP connections for repository hosting, clouds, databases, payments, observability, collaboration, design tools, IBM Carbon documentation lookup, and React Aria documentation: authentication, scopes, tools, guarded writes, and recovery.
 
 | Skill | What it covers |
 |---|---|
@@ -287,6 +320,8 @@ The `agent-sprite-forge` branch holds five third-party skills (Agent Sprite Forg
 
 ### Engineering workflow skills
 
+Architecture, quality constraints, scoped changes, CI/CD, observability, migration, and launch planning.
+
 These seven skills adapt selected MIT-licensed guidance from Matt Pocock's `mattpocock/skills`, Addy Osmani's `addyosmani/agent-skills`, and DietrichGebert's `ponytail`. They add architecture design, executable quality constraints, anti-overengineering decisions, CI/CD, production observability, migration, and launch planning without replacing USEAI's existing owners for scoped delivery, code quality, testing, diagnostics, and review. Each directory has its own `SOURCE.md`; licensing and local changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Skill | What it covers |
@@ -301,32 +336,27 @@ These seven skills adapt selected MIT-licensed guidance from Matt Pocock's `matt
 
 ## 3D modeling
 
+Headless parametric 3D modeling with Sculta: CLI and MCP setup, geometry checks, renders, blueprints, and exports.
+
 | Skill | What it covers |
 |---|---|
 | [`sculta-3d-modeling`](skills/3d/sculta-3d-modeling/SKILL.md) | Sculta headless parametric 3D modeling: direct CLI and MCP workflows through npx, discovering the installed language reference, strict geometry checks, renders and blueprints, and exports. |
 
-## Piral microfrontends
-
-These skills target Piral 1.13.0 and the official documentation snapshot from 2026-12-03, checked against the published packages and generated scaffolds on 2026-12-18/19. They are original guidance linked to official documentation, not copies of the upstream repository. The app-shell, pilet, and operations contracts are separated so each task loads only the needed rule set. Piral is an MIT-licensed open-source project by smapiot at [github.com/smapiot/piral](https://github.com/smapiot/piral).
-
-| Skill | What it covers |
-|---|---|
-| [`piral-architecture`](skills/piral/piral-architecture/SKILL.md) | Piral's app-shell, pilet, and feed model; runtime flow; package layers; plugin and extension points; routing and shared dependencies; trust boundaries; fit and migration limits. |
-| [`piral-pilets`](skills/piral/piral-pilets/SKILL.md) | Pilet setup and teardown, page and extension registration, shared data and events, import maps, typed APIs, framework converters, emulator workflow, and verification. |
-| [`piral-development`](skills/piral/piral-development/SKILL.md) | Scaffolding, Node and piral-cli requirements, direct project-local CLI invocation through npx, debug servers, emulator builds, build targets, validation, and version-specific command differences. |
-| [`piral-operations`](skills/piral/piral-operations/SKILL.md) | Shell hosting, the feed contract, authentication and authorization, integrity limits, rollout and rollback, caching, performance, SSR limits, Module Federation, and portability. |
-
 ## Game development skills
 
-The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1. They are a third-party collection with its own attribution. The upstream guidance is preserved; changes are limited to normalizing frontmatter metadata, turning the nine genre `Related:` paragraphs and the Ebitengine composition heading into `Related skills` sections, adding `Related skills` sections to `router`, `game-loop`, `game-visuals`, and `web-game-playtest`, and folding the upstream router into the same directory layout. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the license, source commit, notice, and complete change list. Use `router` when the right engine or skill is unclear; then load only the selected engine, discipline, genre, or workflow skill and its references.
+The `skills/game-dev/` category contains 88 guides. Its 83 core game-development skills are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1. They are a third-party collection with its own attribution. The upstream guidance is preserved; changes are limited to normalizing frontmatter metadata, turning the nine genre `Related:` paragraphs and the Ebitengine composition heading into `Related skills` sections, adding `Related skills` sections to `router`, `game-loop`, `game-visuals`, and `web-game-playtest`, and folding the upstream router into the same directory layout. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the license, source commit, notice, and complete change list. Use `router` when the right engine or skill is unclear; then load only the selected engine, discipline, genre, or workflow skill and its references. The remaining five guides are Agent Sprite Forge skills under `agent-sprite-forge/`, with their own attribution below.
 
 ### Game routing
+
+Start here when the engine, task, or right game-development guide is unclear; routes to engine, discipline, genre, and workflow skills.
 
 | Skill | What it covers |
 |---|---|
 | [`router`](skills/game-dev/routing/router/SKILL.md) | Routes a game-development request to the right engine, discipline, genre, or workflow skill; start here when the task or engine is unclear. |
 
 ### Godot skills
+
+Godot 4 development: GDScript and C#, nodes and scenes, signals, 2D and 3D, physics, UI, animation, shaders, resources, audio, multiplayer, export, and headless tests.
 
 | Skill | What it covers |
 |---|---|
@@ -349,6 +379,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 
 ### Unity skills
 
+Unity development: C# scripting, input, physics, animation, ScriptableObjects, 2D tilemaps, NavMesh, build pipelines, and size optimization.
+
 | Skill | What it covers |
 |---|---|
 | [`unity-csharp-scripting`](skills/game-dev/unity/unity-csharp-scripting/SKILL.md) | `MonoBehaviour` lifecycle, serialization, `.meta`/GUID discipline, command-line compile and test checks |
@@ -363,6 +395,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 
 ### Unreal Engine skills
 
+Unreal Engine development: Blueprints, C++ gameplay, Enhanced Input, behavior trees and StateTree, Niagara, packaging, and build logs.
+
 | Skill | What it covers |
 |---|---|
 | [`unreal-blueprints`](skills/game-dev/unreal/unreal-blueprints/SKILL.md) | Blueprint Classes vs the Level Blueprint, Event Graph, Cast, Interfaces, Event Dispatchers |
@@ -374,11 +408,15 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 
 ### Ebitengine skills
 
+Go 2D games with Ebitengine: game loop, input, pixel-art rendering, text, audio, tests, and desktop, web, and mobile builds.
+
 | Skill | What it covers |
 |---|---|
 | [`ebitengine-game`](skills/game-dev/ebitengine/ebitengine-game/SKILL.md) | Go 2D games: play-and-retry loop, input, pixel-art scaling, text, audio, tests, desktop, WASM and mobile builds |
 
 ### Web game engine skills
+
+Browser game development and playtesting: Phaser, PixiJS, three.js, real-input playtests, physics, rendering, loading, and materials.
 
 | Skill | What it covers |
 |---|---|
@@ -391,6 +429,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 | [`threejs-materials-lighting`](skills/game-dev/web-engines/threejs-materials-lighting/SKILL.md) | Standard, physical and unlit materials, lights, shadows, HDR environments, tone mapping |
 
 ### Other game engine skills
+
+Bevy, pygame-ce, LÖVE, Defold, and Roblox: ECS, game loops, saves, Luau scripting, DataStores, UI, networking, characters, physics, Studio workflows, and simulator economies.
 
 | Skill | What it covers |
 |---|---|
@@ -408,6 +448,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 | [`roblox-simulator-economy`](skills/game-dev/other-engines/roblox-simulator-economy/SKILL.md) | Simulator/tycoon/idle economy: cost curves, income per second, rebirth pacing, big numbers, paid-egg odds (Lune 0.11.2 calculator) |
 
 ### Game discipline skills
+
+Engine-neutral game disciplines: assets and visuals, AI, procedural generation, dialogue, saves, audio, shaders, physics, level design, input, feel, UI, cameras, and performance.
 
 | Skill | What it covers |
 |---|---|
@@ -430,6 +472,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 
 ### Game genre skills
 
+Genre-specific design and implementation: platformers, roguelikes, RPGs, shooters, tower defense, card games, visual novels, survival crafting, and puzzles.
+
 | Skill | What it covers |
 |---|---|
 | [`platformer`](skills/game-dev/genres/platformer/SKILL.md) | Jump feel (coyote time, jump buffer, variable height, fall gravity), wall jumps, hazards, checkpoints, jump calculator |
@@ -444,6 +488,8 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 
 ### Game workflow skills
 
+End-to-end game production: full game loop, game jams, rapid prototypes, Steam and itch publishing, and living GDD documentation.
+
 | Skill | What it covers |
 |---|---|
 | [`game-loop`](skills/game-dev/workflows/game-loop/SKILL.md) | Turn an idea into a playable game, test and refine it, then replay the finished build. Includes resumable checkpoints. |
@@ -453,7 +499,23 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 | [`itch-publish`](skills/game-dev/workflows/itch-publish/SKILL.md) | `butler push` to channels, platform tags, HTML5 builds, `--userversion`, CI uploads |
 | [`game-docs`](skills/game-dev/workflows/game-docs/SKILL.md) | One-page GDD with a feature index and short per-feature notes, kept in sync with the code |
 
+### Agent Sprite Forge skills
+
+2D game art production: sprites and animation from generation or video, maps, media-route checks, and code-drawn art.
+
+These five third-party skills (Agent Sprite Forge 0.7.0) cover 2D sprites, animation, maps, media routing, and code-drawn game art. Keep all five installed as siblings because their scripts call one another by relative path.
+
+| Skill | What it covers |
+|---|---|
+| [`generate2dsprite`](skills/game-dev/agent-sprite-forge/generate2dsprite/SKILL.md) | 2D character, creature, prop, icon, and FX pipeline: art planning and generation, existing-frame processing, master approval, keying, slicing, registration, palette checks, QA, and Aseprite or Godot exports. |
+| [`video2dsprite`](skills/game-dev/agent-sprite-forge/video2dsprite/SKILL.md) | Character and creature animation: per-action clip generation from an approved master, single-clip processing of supplied footage without a media account, gating, matting, timing, HD or pixel finishing, and engine packages. |
+| [`generate2dmap`](skills/game-dev/agent-sprite-forge/generate2dmap/SKILL.md) | 2D maps and scenes: map-art planning, data-driven layouts, collision and navigation checks, environment motion, playable previews, and Tiled, Godot 4, or LDtk export. |
+| [`generate2dmedia`](skills/game-dev/agent-sprite-forge/generate2dmedia/SKILL.md) | Media-route layer: checks providers and host tools, generates through a configured API, native host media tool, or signed-in CLI, and records spend and provenance. |
+| [`codeart2d`](skills/game-dev/agent-sprite-forge/codeart2d/SKILL.md) | Explicit-request or no-route fallback: code-drawn pixel sprites, SVG props and UI, rigged characters, JS-runtime FX, autotiles, layouts, parallax, and QA sheets. |
+
 ### Composition studio
+
+Composition and audio work: signal and listening evidence, audio charts, composition decisions, instrumental production, songwriting, lyrics, Japanese song craft, and audio-to-MIDI transcription.
 
 | Skill | What it covers |
 |---|---|
@@ -467,17 +529,9 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 | [`audio-to-midi`](skills/music/audio-to-midi/SKILL.md) | Audio-to-MIDI and MusicXML transcription with Basic Pitch or a piano model, optional Demucs stem separation, and tempo, key, chord, dynamics, and instrument estimates. |
 | [`japanese-composition-skills`](skills/music/japanese-composition-skills/SKILL.md) | Japanese popular-song techniques: melody development, harmonization, 118 progressions, 50 modulation methods, A-melo/B-melo/sabi forms, band arrangement, mixing, vocal production, and jazz ad-lib. |
 
-### Agent Sprite Forge
-
-| Skill | What it covers |
-|---|---|
-| [`generate2dsprite`](skills/agent-sprite-forge/generate2dsprite/SKILL.md) | 2D character, creature, prop, icon, and FX pipeline: art planning and generation, existing-frame processing, master approval, keying, slicing, registration, palette checks, QA, and Aseprite or Godot exports. |
-| [`video2dsprite`](skills/agent-sprite-forge/video2dsprite/SKILL.md) | Character and creature animation: per-action clip generation from an approved master, single-clip processing of supplied footage without a media account, gating, matting, timing, HD or pixel finishing, and engine packages. |
-| [`generate2dmap`](skills/agent-sprite-forge/generate2dmap/SKILL.md) | 2D maps and scenes: map-art planning, data-driven layouts, collision and navigation checks, environment motion, playable previews, and Tiled, Godot 4, or LDtk export. |
-| [`generate2dmedia`](skills/agent-sprite-forge/generate2dmedia/SKILL.md) | Media-route layer: checks providers and host tools, generates through a configured API, native host media tool, or signed-in CLI, and records spend and provenance. |
-| [`codeart2d`](skills/agent-sprite-forge/codeart2d/SKILL.md) | Explicit-request or no-route fallback: code-drawn pixel sprites, SVG props and UI, rigged characters, JS-runtime FX, autotiles, layouts, parallax, and QA sheets. |
-
 ## Tools
+
+Focused local utilities: floor-plan and CAD conversion to an offline HTML interior designer, and Windows NCM audio export to original MP3 or FLAC.
 
 | Skill | What it covers |
 |---|---|
@@ -498,7 +552,6 @@ The 83 game-development skills in `skills/game-dev/` are adapted from [awesome-g
 - For cloud, payment, observability, collaboration, or design work through another vendor's official MCP server, load the matching guide from the Developer service integrations table. It owns that service's verified server options, permission boundaries, tool routing, and write hazards. Add `evidence-and-troubleshooting` for current external facts and `async-state-and-retries` for pending approvals, long-running operations, or unknown write outcomes.
 - For a complete game from a short idea, start with `game-loop`; for a focused bug, feature, or concept whose owner is clear, start with the closest specialist. Use `router` only when the right engine or skill is unclear, then load the one chosen specialist. Add discipline, genre, or workflow skills only for the problem in front of the project, and use `web-game-playtest` to verify a browser build. Game guidance does not replace the `coding/*` delivery and testing skills when the work changes code.
 - For a parametric 3D part or assembly, load `sculta-3d-modeling`: run the published CLI through `npx -y sculta-3d` for one-shot builds and use the `sculta-mcp` server when the client supports MCP. Confirm the installed version and run a strict evaluation on a small model before relying on the local setup. Add `create-game-assets` only when the mesh feeds a game-art pipeline, and leave interface visual decisions to the design-system skills.
-- For a Piral microfrontend, start with `piral-architecture` to settle the shell and pilet boundaries. Load `piral-pilets` for pilet code, `piral-development` for local commands run through the project-local CLI with `npx --no-install`, and `piral-operations` before touching feeds, authentication, hosting, or rollout. Use the repository's `web-*` and `coding/*` skills for interface behavior and engineering rigor; Piral rules do not replace them.
 - For original instrumental music, use `composition-studio` to write, check, perform, render, mix, and master the piece. Add `audio-design` when the music must be adaptive, ducked, or integrated into a game's audio system; the skill writes instrumental parts, not lyrics or sung vocals.
 - For supplied NetEase Cloud Music `.ncm` files on Windows x64, use `ncm-to-mp3` to run the bundled CLI into a fresh output directory, verify each `[Done]` result and file, and keep the source. Expect `.mp3` or `.flac` according to the audio inside; add an explicit FFmpeg transcode only when the user needs a true MP3 from a FLAC export.
 - For a floor-plan image, CAD screenshot, vector PDF, or DXF, use `house-plan-designer` to choose the recognition route, write HouseSpec, reconcile walls, dimensions, door swings, and furniture, and deliver the single-file designer after QA. Add `ui-evidence-and-recheck` for rendered evidence and `code-change-practices` or `testing-strategy` only when changing its scripts.
@@ -509,7 +562,7 @@ Each `SKILL.md` names the related skills it expects. When a rule explicitly hand
 
 ## Visual role and token handoff
 
-- Every surface has one visual source. The `tob-*` skills own light visual roles and values for enterprise PC Web. The `toc-*` skills own the optional light brand and visual layer for consumer mobile App and H5. The `app-*` skills own native App experience and its shared fallback for dark, high-contrast, and reduced-transparency roles in `app-visual-roles-and-icons`; `web-*` owns complete browser behavior and themes and reuses that shared fallback when no existing design system exists. The Spectrum 2 skills (`spectrum-design-foundations`, `spectrum-s2-composition`, `spectrum-component-guidance`, `spectrum-content-design`, the selected implementation skill `react-spectrum-2` or `spectrum-web-components`, and `spectrum-visual-review`) own the Spectrum layer only for surfaces that explicitly adopt it, and do not combine with `tob-*` or `toc-*` on the same surface; `react-aria-accessibility` supplies accessible behavior for custom React controls and a project that explicitly chooses it, not a competing visual layer. The IBM Design Language and Carbon skills (`ibm-design-language`, `carbon-design-foundations`, `carbon-components-and-patterns`, `carbon-content-design`, `carbon-data-visualization`, `carbon-for-ai`, `carbon-react`, `carbon-web-components`, `carbon-v11-migration`, `carbon-getting-started`, `carbon-visual-review`, and the `carbon-mcp` integration) own the IBM brand and Carbon product layer only for surfaces that explicitly adopt them, and do not combine with `tob-*`, `toc-*`, or Spectrum on the same surface. Light brand and dark fallback are not competing brands, and engineering must not infer either one from default component-library values.
+- Every surface has one visual source. The `tob-*` skills own light visual roles and values for enterprise PC Web. The `toc-*` skills own the optional light brand and visual layer for consumer mobile App and H5. The `app-*` skills own native App experience and its shared fallback for dark, high-contrast, and reduced-transparency roles in `app-visual-roles-and-icons`; `web-*` owns complete browser behavior and themes and reuses that shared fallback when no existing design system exists. The Spectrum 2 skills (`spectrum-design-foundations`, `spectrum-s2-composition`, `spectrum-component-guidance`, `spectrum-content-design`, the selected implementation skill `react-spectrum-2` or `spectrum-web-components`, and `spectrum-visual-review`) own the Spectrum layer only for surfaces that explicitly adopt it, and do not combine with `tob-*` or `toc-*` on the same surface; `react-aria-accessibility` supplies accessible behavior for custom React controls and a project that explicitly chooses it, not a competing visual layer. The IBM Design Language and Carbon skills (`ibm-design-language`, `carbon-design-foundations`, `carbon-components-and-patterns`, `carbon-content-design`, `carbon-data-visualization`, `carbon-for-ai`, `carbon-react`, `carbon-web-components`, `carbon-v11-migration`, `carbon-getting-started`, and `carbon-visual-review`) own the IBM brand and Carbon product layer only for surfaces that explicitly adopt them, and do not combine with `tob-*`, `toc-*`, or Spectrum on the same surface. The `carbon-mcp` guide under `coding/integrations` owns the official IBM Carbon MCP connection and current-documentation lookup; it supplies documentation access, not a visual layer. Light brand and dark fallback are not competing brands, and engineering must not infer either one from default component-library values.
 - There is one token owner per product. This library defines visual roles, values, and constraints; it does not deliver CSS variables, token JSON, or component specifications. The product names one design-system or visual lead as the sole owner of machine-readable tokens. That owner exports once from the visual source above and records the source skill and section, version or date, derived or overridden items, and contrast acceptance. Engineering, skill authors, and other roles do not issue competing tokens from the same source. If no owner is named, the handoff must say "tokens pending export" and cannot claim visual sign-off.
 - Every exported token includes at least the role name, value, allowed background and state, text or graphics use, and source. Brand substitution changes only brand roles; semantic roles keep their meaning. Readability takes priority when decorative choices conflict, and derived values are recalculated before entering the token table. Brand inputs, derivation, and conflict rules remain in each visual family's brand guidance. Default values are team baselines, not platform mandates.
 
@@ -537,8 +590,6 @@ The seventeen additional integration skills are original USEAI guidance for offi
 
 React Aria and its official MCP server are maintained in the Apache-2.0-licensed [adobe/react-spectrum](https://github.com/adobe/react-spectrum) repository. The `react-aria-mcp` skill is original usage guidance for the published `@react-aria/mcp@1.2.1` package (commit `0a2a7e68e4d896b3ac46c3647fe48fac9ea3ae2e`); it does not copy or bundle the server, its documentation pages, or React Aria source code. The source record is in [`skills/coding/integrations/react-aria-mcp/SOURCE.md`](skills/coding/integrations/react-aria-mcp/SOURCE.md).
 
-Piral is an MIT-licensed open-source project by smapiot at [github.com/smapiot/piral](https://github.com/smapiot/piral). The four `piral-*` skills are original guidance that invokes the project's installed `piral-cli` through `npx`; they do not copy, bundle, or relicense upstream code. The skills record the checked Piral 1.13.0 release (2026-12-03) and link the official documentation.
-
 The locally named `composition-studio` skill under `skills/music/composition-studio/` is adapted from [owoevan-dev/music-skill](https://github.com/owoevan-dev/music-skill) at commit `f0119d180b793308b0fe7889d11791c54cd4b243` (version 0.16.1). Its own code and documentation are MIT-licensed, except for three GPL-3.0-or-later host scripts; bundled data and external tools and sound banks retain their own terms. The source URL, commit, license details, upstream notice, and local metadata, naming and English-only changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 `music-listening` is original USEAI code, first written on 2026-12-20. It does not bundle third-party source code or model weights. Its [source record](skills/music/music-listening/SOURCE.md) lists the external libraries it calls; `requirements.txt` pins the tested librosa 1.0.1, soundfile 0.14.0, numpy 2.5.5, and scipy 1.18.1 versions. Those packages and their transitive dependencies retain their own licenses where installed.
@@ -549,15 +600,15 @@ The `tools/ncm-to-mp3` skill bundles the unmodified Windows x64 CLI executable a
 
 The `tools/house-plan-designer` skill adapts [ZWD11/house-plan-designer](https://github.com/ZWD11/house-plan-designer) at commit `dd5a61070ea0a251fb13a141cd9a282be36fd292` under the MIT License, Copyright (c) 2026 ZWD11. The upstream `LICENSE`, template, runtime scripts, reference images, and example generators are retained; the upstream README and `.gitignore` are omitted. Local changes replace the frontmatter and translate the skill instructions, reference guides, and human-readable JSON display strings to English while preserving runtime-matched Chinese names as JSON Unicode escapes. Runtime scripts, example generators, and the template keep their upstream comments, messages, and interface text. Imported files, local changes, runtime requirements, and the lack of end-to-end revalidation during import are recorded in [`SOURCE.md`](skills/tools/house-plan-designer/SOURCE.md); full attribution is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The five Agent Sprite Forge skills under `skills/agent-sprite-forge/` are adapted from [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) at commit `7c9266a681eb78b0061fe3a497274b4576acf71a` (version 0.7.0) under the MIT License. The source, copyright, retained license copies, optional pixelfx notice, and local metadata, English-only, and line-ending changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Generation routes and their outputs remain subject to each provider's terms.
+The five Agent Sprite Forge skills under `skills/game-dev/agent-sprite-forge/` are adapted from [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) at commit `7c9266a681eb78b0061fe3a497274b4576acf71a` (version 0.7.0) under the MIT License. The source, copyright, retained license copies, optional pixelfx notice, and local metadata, English-only, and line-ending changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Generation routes and their outputs remain subject to each provider's terms.
 
 The seven skills under `skills/coding/engineering/` are adapted from three MIT-licensed collections: `codebase-design` from [mattpocock/skills](https://github.com/mattpocock/skills) at commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`; `constraint-driven-development`, `ci-cd-and-automation`, `observability-and-instrumentation`, `deprecation-and-migration`, and `shipping-and-launch` from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41`; and `minimal-complete-change`, locally renamed from `ponytail`, from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) at commit `c01848810e995f356b91dfcf5d1d24fa8c5dda67`. Each skill's `SOURCE.md` records its imported and omitted files and local changes; copyrights, retained license copies, and collection-level attribution are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The imports add no runtime dependencies; `constraint-driven-development` includes its optional Node.js quality-gate script and floor-guard reference. USEAI's delivery, testing, scope, and review rules remain authoritative over upstream workflow commands and hooks, which were not imported.
 
-The 83 skills under `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1 under Apache License 2.0. Copyright, the source commit, the upstream notice, and the local metadata/heading changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This repository's packaging includes those skills; the upstream guidance and reference files are retained, with the metadata and Related heading changes listed in the notice.
+The 83 awesome-gamedev skills under `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1 under Apache License 2.0. Copyright, the source commit, the upstream notice, and the local metadata/heading changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This repository's packaging includes those skills; the upstream guidance and reference files are retained, with the metadata and Related heading changes listed in the notice. The five Agent Sprite Forge skills in the same category retain their separate MIT attribution above.
 
-## Generate and validate the index
+## Generate and validate the indexes
 
-`llm.txt` is generated directly from this README and the skill files; there are no separate metadata files. A skill's `SKILL.md` frontmatter is its metadata: `name`, `description`, and a `metadata` block with `author` and `version`, following the optional metadata map in the [Agent Skills specification](https://agentskills.io/specification). This README's section headings become the index group titles, and every row in the skill tables supplies the skill name, linked path and one-line description. Sections and bullets follow their README order; no numeric order field is written. To add, rename, regroup or retitle a skill, update its skill directory and the matching README section or row. New skills start from the [skill template](templates/SKILL.md). The scripts contain no category list, skill list or rank table.
+`llm.txt` and a generated `README.md` navigation index in every catalog container directory under `skills/` (`skills/` itself, each category, and each group folder that organizes guides) come directly from this README and the skill files; there are no separate metadata files. A skill's `SKILL.md` frontmatter is its metadata: `name`, `description`, and a `metadata` block with `author` and `version`, following the optional metadata map in the [Agent Skills specification](https://agentskills.io/specification). This README's section headings become the index group titles, and every row in the skill tables supplies the skill name, linked path and one-line description. Sections and bullets follow their README order; no numeric order field is written. A directory containing a `SKILL.md` is a guide and gets no generated README; resource folders inside a guide are left alone. Each catalog container directory gets an index: a parent index describes a child directory using the introductory paragraphs of the groups directly inside that child and appends the titles of any groups deeper in the child; a leaf index shows each group's introductory paragraphs and its guide descriptions. Every prose paragraph before a group's table becomes part of that group's summary; write concise, task-specific text that names the domains and triggers an agent needs to choose the group. The `Collection entry` and `Description` table under Library layout supplies the summary for each installed category hub; every packaged entry needs a row, and the build enforces the 500-character installed description limit. To add, rename, regroup or retitle a skill, update its skill directory and the matching README section or row. New skills start from the [skill template](templates/SKILL.md). The scripts contain no category list, skill list or rank table.
 
 Use Node.js 22 or newer and run these commands from the repository root:
 
@@ -568,13 +619,13 @@ npm run validate
 npm test
 ```
 
-`package.json` pins the JavaScript tooling, and `package-lock.json` locks the dependency tree. The generator reads this README's title, introduction, top-level section headings and skill tables, compares the linked `SKILL.md` files with the actual files under `skills/`, rejects missing, duplicate or mislabeled entries, and rewrites `llm.txt` atomically. Only level-two and level-three headings form groups; quoted examples, headings at other levels, nested tables and other non-catalog content are not treated as catalog entries. Each index group is a README section heading and each bullet shows the skill name, linked path and that row's description. There are no rank numbers or generated-file notes in the index. The validator parses Markdown with `markdown-it` and checks skill frontmatter (including the double-quoted JSON string rules, decoded text for CJK characters, and the required `author` and `version` metadata), directory and skill names, the 500-character description limit, required Related skills sections (a top-level Markdown heading, not text inside code), checked text for CJK characters (not a general language classifier), local links with exact path casing and safe decoded characters, files outside skill directories, required root documents, and that `llm.txt` matches the generated output. The tests cover frontmatter and metadata parsing, README-driven index generation, missing or duplicate catalog rows, atomic index updates, Markdown link parsing, and validator behavior for required documents, metadata errors, related-section headings, CJK escapes and local-link edge cases. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
+`package.json` pins the JavaScript tooling, and `package-lock.json` locks the dependency tree. The generator reads this README's title, introduction, top-level section headings and skill tables, compares the linked `SKILL.md` files with the actual files under `skills/`, rejects missing, duplicate or mislabeled entries, and rewrites `llm.txt` and the directory `README.md` files atomically. A previously generated directory index whose container no longer has catalog guides is removed; the generator recognizes its own files by a marker, and files without that marker are left untouched. Only level-two and level-three headings form groups; quoted examples, headings at other levels, nested tables and other non-catalog content are not treated as catalog entries. Each index group is a README section heading and each bullet shows the skill name, linked path and that row's description. Directory indexes use the same rows for immediate guides; a child container summary combines its direct groups' notes with the titles of deeper groups, and all introductory prose before a group's table becomes that group's note in directory and packaged indexes. The installed collection description table is parsed separately and must cover every packaged category. `llm.txt` contains no rank numbers or generated-file notes. The validator parses Markdown with `markdown-it` and checks skill frontmatter (including the double-quoted JSON string rules, decoded text for CJK characters, and the required `author` and `version` metadata), directory and skill names, the 500-character description limit, required Related skills sections (a top-level Markdown heading, not text inside code), checked text for CJK characters (not a general language classifier), local links with exact path casing and safe decoded characters, files outside skill directories or generated directory-index locations, required root documents, and that `llm.txt` and every generated directory README match current output. The tests cover frontmatter and metadata parsing, README-driven index generation, directory index coverage, obsolete-index cleanup and freshness, group notes and their required package form, hierarchical package hubs and generated group indexes, package exclusion of source directory indexes, missing or duplicate catalog rows, atomic index updates, Markdown link parsing, and validator behavior for required documents, metadata errors, related-section headings, CJK escapes and local-link edge cases. The validator does not judge whether guidance is good design or correct code; use review and real testing for that.
 
-`.github/workflows/update-llm-txt.yml` runs on every branch push and can also be started manually. Each run installs Node.js 22 and the locked dependencies with `npm ci`, then runs the script tests, generator and validator. If `llm.txt` changed, it commits only that file back as `github-actions[bot]` with `[skip ci]`; the skip marker prevents the bot commit from starting another workflow run. If the branch advanced while the job ran, it fetches the pushed tip, reinstalls the dependencies with `npm ci`, reruns the script tests, regenerates and validates on that latest commit, then retries the push without force-pushing, for up to three attempts in total. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
+`.github/workflows/update-llm-txt.yml` runs on every branch push and can also be started manually. Each run installs Node.js 22 and the locked dependencies with `npm ci`, then runs the script tests, generator and validator. If `llm.txt` or a generated directory README changed, it commits only those generated files back as `github-actions[bot]` with `[skip ci]`; the skip marker prevents the bot commit from starting another workflow run. If the branch advanced while the job ran, it fetches the pushed tip, reinstalls the dependencies with `npm ci`, reruns the script tests, regenerates and validates on that latest commit, then retries the push without force-pushing, for up to three attempts in total. The repository must allow GitHub Actions to write to the branch. The index commit is automation, not a change to your skill rules.
 
 ## Releases and package publishing
 
-`npm run build` creates eight category entry skills at `dist/skills/useai-<category>/`; each entry's generated `SKILL.md` indexes its category and its `references/` folder carries the source guides and assets. `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 14:00 UTC (22:00 Asia/Shanghai). Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. Stable releases also include [CHANGELOG.md](CHANGELOG.md) in the package and require its version section before publishing. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
+`npm run build` creates six category entry skills at `dist/skills/useai-<category>/`. Each entry's generated `SKILL.md` lists its groups with their concise notes. When a group's guides sit in a nested folder, the hub links to one generated group index under `indexes/`; that index lists each guide's description and links into `references/`. A category whose guides sit directly in its folder lists those guides in the hub without an intermediate file. Every group with guides must have an introductory paragraph in the root README; the build rejects a missing note because the hub and group indexes depend on it. The repository's generated directory navigation READMEs are not copied into the package because their links assume the repository layout; the package-specific group indexes are generated with links relative to the hub, and `references/` carries the source guides and assets. The build verifies all packaged local links. `npm pack --dry-run` shows what will ship. Pushing a `vMAJOR.MINOR.PATCH` tag publishes a stable release, and [.github/workflows/nightly.yml](.github/workflows/nightly.yml) publishes a nightly prerelease every day at 14:00 UTC (22:00 Asia/Shanghai). Both builds run the tests and validator, include a changelog generated from Conventional Commits, publish to GitHub Packages, and attach the tarball and its SHA-256 checksum to a GitHub Release. Stable releases also include [CHANGELOG.md](CHANGELOG.md) in the package and require its version section before publishing. See [CONTRIBUTING.md](CONTRIBUTING.md) for the tag rules, nightly version format and registry setup.
 
 ## Contributing
 

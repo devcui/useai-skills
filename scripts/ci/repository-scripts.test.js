@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -6,6 +7,7 @@ import test from 'node:test';
 import {
   README_FILE,
   SkillFormatError,
+  generateDirectoryIndexes,
   generateIndex,
   parseName,
   parseReadmeCatalog,
@@ -69,6 +71,7 @@ async function makeValidatedLibrary(root) {
   await writeFile(path.join(root, 'CONTRIBUTING.md'), '# Contributing\n\nRun the checks.\n', 'utf8');
   await writeFile(path.join(root, 'LICENSE'), 'Apache License 2.0\n', 'utf8');
   await generateIndex(root);
+  await generateDirectoryIndexes(root);
 }
 
 test('double-quoted JSON scalars are parsed', () => {
@@ -182,6 +185,147 @@ test('README headings tables and link labels provide the generated index', async
     ].join('\n'),
   );
   assert.equal((await generateIndex(root)).changed, false);
+});
+
+test('directory indexes cover every skill container and ignore guide directories', async (t) => {
+  const root = await makeRoot(t);
+  await writeLibrary(root);
+  assert.deepEqual(await generateDirectoryIndexes(root), { changed: true, readmeCount: 4, removedCount: 0 });
+
+  const skillsIndex = await readFile(path.join(root, 'skills/README.md'), 'utf8');
+  assert.match(skillsIndex, /^# skills$/m);
+  assert.match(skillsIndex, /Guides in this directory tree: 3\./);
+  assert.match(skillsIndex, /\| \[coding\/\]\(coding\/README\.md\) \| Second group \| 1 \|/);
+  assert.match(skillsIndex, /\| \[design\/\]\(design\/README\.md\) \| Deeper groups: First group\. \| 2 \|/);
+
+  const designIndex = await readFile(path.join(root, 'skills/design/README.md'), 'utf8');
+  assert.match(designIndex, /canonical catalog is the root \[README\.md\]\(\.\.\/\.\.\/README\.md\)/);
+  assert.match(designIndex, /\| \[ui\/\]\(ui\/README\.md\) \| First group \| 2 \|/);
+
+  const uiIndex = await readFile(path.join(root, 'skills/design/ui/README.md'), 'utf8');
+  assert.match(uiIndex, /^# skills\/design\/ui$/m);
+  assert.match(uiIndex, /canonical catalog is the root \[README\.md\]\(\.\.\/\.\.\/\.\.\/README\.md\)/);
+  assert.match(
+    uiIndex,
+    /## First group\n\n\| Skill \| What it covers \|\n\| --- \| --- \|\n\| \[`zeta-skill`\]\(zeta-skill\/SKILL\.md\) \| Zeta table summary\. \|\n\| \[`alpha-skill`\]\(alpha-skill\/SKILL\.md\) \| Alpha table summary\. \|/,
+  );
+  assert.equal(existsSync(path.join(root, 'skills/design/ui/zeta-skill/README.md')), false);
+  assert.deepEqual(await generateDirectoryIndexes(root), { changed: false, readmeCount: 4, removedCount: 0 });
+});
+
+test('parent index summaries include direct group notes and deeper group titles', async (t) => {
+  const root = await makeRoot(t);
+  await writeFile(
+    path.join(root, 'README.md'),
+    [
+      '# Mixed layout',
+      '',
+      'A catalog with direct and nested groups.',
+      '',
+      '## Direct skills',
+      '',
+      'Direct task note.',
+      '',
+      '| Skill | What it covers |',
+      '|---|---|',
+      '| [`direct-skill`](skills/design/direct-skill/SKILL.md) | Direct summary. |',
+      '',
+      '## Nested skills',
+      '',
+      'Nested task note.',
+      '',
+      '| Skill | What it covers |',
+      '|---|---|',
+      '| [`nested-skill`](skills/design/ui/nested-skill/SKILL.md) | Nested summary. |',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeSkill(root, 'skills/design/direct-skill', 'direct-skill', '"Use when checking direct."');
+  await writeSkill(root, 'skills/design/ui/nested-skill', 'nested-skill', '"Use when checking nested."');
+  await generateIndex(root);
+  await generateDirectoryIndexes(root);
+
+  const skillsIndex = await readFile(path.join(root, 'skills/README.md'), 'utf8');
+  assert.match(
+    skillsIndex,
+    /\| \[design\/\]\(design\/README\.md\) \| Direct task note\. Deeper groups: Nested skills\. \| 2 \|/,
+  );
+  const designIndex = await readFile(path.join(root, 'skills/design/README.md'), 'utf8');
+  assert.match(designIndex, /\| \[ui\/\]\(ui\/README\.md\) \| Nested task note\. \| 1 \|/);
+  assert.match(designIndex, /## Direct skills\n\nDirect task note\./);
+  assert.match(designIndex, /## Subdirectories/);
+});
+
+test('Collection entry and Description table supplies installed collection summaries', () => {
+  const readme = [
+    README,
+    '## Installed collection descriptions',
+    '',
+    '| Collection entry | Description |',
+    '| --- | --- |',
+    '| `useai-design` | Visual design, motion, and charting. |',
+    '| `useai-coding` | Coding rules, testing, and integrations. |',
+    '',
+  ].join('\n');
+  const catalog = parseReadmeCatalog(readme, README_FILE);
+  assert.deepEqual(catalog.collectionDescriptions, {
+    'useai-design': 'Visual design, motion, and charting.',
+    'useai-coding': 'Coding rules, testing, and integrations.',
+  });
+});
+
+test('directory index generation removes obsolete generated indexes and preserves hand-written READMEs', async (t) => {
+  const root = await makeRoot(t);
+  await makeValidatedLibrary(root);
+  const resourceReadme = path.join(root, 'skills/design/ui/zeta-skill/references/README.md');
+  await mkdir(path.dirname(resourceReadme), { recursive: true });
+  await writeFile(resourceReadme, '# Resource notes\n', 'utf8');
+
+  await rm(path.join(root, 'skills/coding/gamma-skill'), { recursive: true });
+  const readmePath = path.join(root, 'README.md');
+  const readme = await readFile(readmePath, 'utf8');
+  const removedGroup = [
+    '## Second group',
+    '',
+    '| Skill | What it covers |',
+    '|---|---|',
+    '| [`gamma-skill`](skills/coding/gamma-skill/SKILL.md) | Gamma table summary. |',
+    '',
+    '',
+  ].join('\n');
+  await writeFile(readmePath, readme.replace(removedGroup, ''), 'utf8');
+  await generateIndex(root);
+  assert.deepEqual(await generateDirectoryIndexes(root), { changed: true, readmeCount: 3, removedCount: 1 });
+  assert.equal(existsSync(path.join(root, 'skills/coding/README.md')), false);
+  assert.equal(await readFile(resourceReadme, 'utf8'), '# Resource notes\n');
+  assert.doesNotMatch(await readFile(path.join(root, 'skills/README.md'), 'utf8'), /coding/);
+  assert.deepEqual((await validateRepository(root)).errors, []);
+
+  const retiredReadme = path.join(root, 'skills/retired/README.md');
+  await mkdir(path.dirname(retiredReadme), { recursive: true });
+  await writeFile(retiredReadme, '# Hand-written notes\n', 'utf8');
+  assert.deepEqual(await generateDirectoryIndexes(root), { changed: false, readmeCount: 3, removedCount: 0 });
+  assert.equal(await readFile(retiredReadme, 'utf8'), '# Hand-written notes\n');
+});
+
+test('README prose before a group table is kept as the group note', () => {
+  const text = [
+    '# Test Skills',
+    '',
+    'A small library for script tests.',
+    '',
+    '## Related guide group',
+    '',
+    'Keep these sibling guides together.',
+    '',
+    '| Skill | What it covers |',
+    '|---|---|',
+    '| [`zeta-skill`](skills/design/ui/zeta-skill/SKILL.md) | Zeta summary. |',
+    '',
+  ].join('\n');
+  const catalog = parseReadmeCatalog(text, README_FILE);
+  assert.equal(catalog.groups[0].note, 'Keep these sibling guides together.');
 });
 
 test('README table groups ignore non-skill tables and preserve heading titles', () => {
@@ -423,6 +567,30 @@ test('validateRepository accepts a complete library', async (t) => {
   assert.deepEqual(result.errors, []);
   assert.equal(result.skillCount, 3);
   assert.ok(result.checkedLinks > 0);
+});
+
+test('validateRepository reports missing or stale directory indexes and stray container files', async (t) => {
+  const root = await makeRoot(t);
+  await makeValidatedLibrary(root);
+  assert.deepEqual((await validateRepository(root)).errors, []);
+
+  await writeFile(path.join(root, 'skills/design/ui/README.md'), '# Stale index\n', 'utf8');
+  let result = await validateRepository(root);
+  assert.ok(result.errors.includes('skills/design/ui/README.md: directory index is out of date; run npm run generate'));
+
+  await rm(path.join(root, 'skills/coding/README.md'));
+  await writeFile(path.join(root, 'skills/design/notes.md'), 'Stray file.\n', 'utf8');
+  result = await validateRepository(root);
+  assert.ok(result.errors.includes('skills/coding/README.md: missing generated directory index; run npm run generate'));
+  assert.ok(result.errors.includes('skills/design/notes.md: files must live inside a skill directory'));
+});
+
+test('validateRepository reports an invalid UTF-8 directory index without calling it missing', async (t) => {
+  const root = await makeRoot(t);
+  await makeValidatedLibrary(root);
+  await writeFile(path.join(root, 'skills/design/ui/README.md'), Buffer.from([0xff, 0xfe]));
+  const result = await validateRepository(root);
+  assert.deepEqual(result.errors, ['skills/design/ui/README.md: not valid UTF-8']);
 });
 
 test('validateRepository reports a missing README without throwing and reports other missing documents', async (t) => {

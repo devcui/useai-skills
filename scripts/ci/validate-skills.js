@@ -6,7 +6,10 @@ import {
   INDEX_FILE,
   README_FILE,
   ROOT,
+  SKILL_FILE,
+  UPSTREAM_MARKER_FILE,
   SkillFormatError,
+  findUpstreamSuites,
   loadIndexSource,
   readUtf8File,
   renderDirectoryIndexes,
@@ -20,6 +23,23 @@ const UNSAFE_LINK_CHARACTER_PATTERN = /[\p{Cc}]/u;
 const CHECKED_SUFFIXES = new Set(['.md', '.txt', '.svg', '.json']);
 const REQUIRED_DOCUMENTS = [README_FILE, 'AGENTS.md', 'CONTRIBUTING.md', 'LICENSE', INDEX_FILE];
 const MARKDOWN_ENGINE = new MarkdownIt('commonmark').enable('table');
+
+/**
+ * A marked upstream suite keeps its original files. Its wrapper SKILL.md and
+ * UPSTREAM.md are local index files and stay subject to the normal checks; the
+ * remaining upstream text and Markdown links are intentionally preserved.
+ * @param {string} root
+ * @param {string[]} suiteDirectories
+ * @returns {(displayPath: string) => boolean}
+ */
+function createRawUpstreamClassifier(root, suiteDirectories) {
+  const suites = suiteDirectories.map((directory) => toDisplayPath(root, directory));
+  return (displayPath) => {
+    const suite = suites.find((entry) => displayPath === entry || displayPath.startsWith(`${entry}/`));
+    if (!suite) return false;
+    return displayPath !== `${suite}/${SKILL_FILE}` && displayPath !== `${suite}/${UPSTREAM_MARKER_FILE}`;
+  };
+}
 
 /** @param {string} a @param {string} b @returns {number} */
 function compareText(a, b) {
@@ -135,6 +155,7 @@ async function walkFiles(directoryPath) {
  * @param {string[]} errors
  */
 async function validateSkillTree(root, source, errors) {
+  const isRawUpstreamFile = createRawUpstreamClassifier(root, await findUpstreamSuites(source.skillsPath));
   const skillDirectories = new Set(source.skills.map((skill) => path.dirname(path.resolve(root, skill.relativePath))));
   const directoryIndexPaths = new Set(
     [...renderDirectoryIndexes(source).keys()].map((relativePath) => path.resolve(root, relativePath)),
@@ -178,6 +199,7 @@ async function validateSkillTree(root, source, errors) {
     if (!insideSkill && !directoryIndexPaths.has(path.resolve(filePath))) {
       errors.push(`${displayPath}: files must live inside a skill directory`);
     }
+    if (isRawUpstreamFile(displayPath)) continue;
     if (!CHECKED_SUFFIXES.has(path.extname(filePath).toLowerCase())) continue;
     const text = await readCheckedFile(filePath, displayPath, errors);
     if (text !== null) checkNoCjk(displayPath, text, errors);
@@ -219,12 +241,15 @@ async function validateDirectoryIndexes(root, source, errors) {
  * @returns {Promise<number>}
  */
 async function validateLocalLinks(root, source, errors) {
+  const isRawUpstreamFile = createRawUpstreamClassifier(root, await findUpstreamSuites(source.skillsPath));
   const markdownFiles = new Set([
     path.join(root, README_FILE),
     path.join(root, 'AGENTS.md'),
     path.join(root, 'CONTRIBUTING.md'),
     path.join(root, INDEX_FILE),
-    ...(await walkFiles(source.skillsPath)).filter((filePath) => path.extname(filePath).toLowerCase() === '.md'),
+    ...(await walkFiles(source.skillsPath)).filter(
+      (filePath) => path.extname(filePath).toLowerCase() === '.md' && !isRawUpstreamFile(toDisplayPath(root, filePath)),
+    ),
   ]);
   let checkedLinks = 0;
   const rootResolved = path.resolve(root);

@@ -1,7 +1,14 @@
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadIndexSource, renderDirectoryIndexes, ROOT, toDisplayPath } from './generate-llm-txt.js';
+import {
+  SKILL_FILE,
+  UPSTREAM_MARKER_FILE,
+  loadIndexSource,
+  renderDirectoryIndexes,
+  ROOT,
+  toDisplayPath,
+} from './generate-llm-txt.js';
 import { extractMarkdownDestinations } from './validate-skills.js';
 
 export const PACKAGE_SKILLS_DIR = path.join('dist', 'skills');
@@ -178,6 +185,30 @@ function findFiles(directory, suffix) {
 }
 
 /**
+ * A raw upstream file sits inside a directory carrying UPSTREAM.md and is not
+ * that suite root's SKILL.md or UPSTREAM.md. Those preserved files keep their
+ * original links; local wrapper and index files remain checked.
+ * @param {string} filePath
+ * @param {string} stopDirectory
+ * @returns {boolean}
+ */
+function isRawUpstreamFile(filePath, stopDirectory) {
+  const resolvedFile = path.resolve(filePath);
+  const stop = path.resolve(stopDirectory);
+  let cursor = path.dirname(resolvedFile);
+  while (cursor === stop || cursor.startsWith(`${stop}${path.sep}`)) {
+    if (existsSync(path.join(cursor, UPSTREAM_MARKER_FILE))) {
+      return resolvedFile !== path.join(cursor, SKILL_FILE) && resolvedFile !== path.join(cursor, UPSTREAM_MARKER_FILE);
+    }
+    if (cursor === stop) return false;
+    const parent = path.dirname(cursor);
+    if (parent === cursor) return false;
+    cursor = parent;
+  }
+  return false;
+}
+
+/**
  * The seven visual-role links in source point four levels up to the repository
  * README. In a category hub the same guides sit three levels below SKILL.md.
  * Rewrite those links and count them so the hub can carry the ownership section.
@@ -186,6 +217,7 @@ function findFiles(directory, suffix) {
 function fixOwnershipLinks(hubDirectory) {
   let rewritten = 0;
   for (const filePath of findFiles(path.join(hubDirectory, 'references'), '.md')) {
+    if (isRawUpstreamFile(filePath, hubDirectory)) continue;
     const text = readFileSync(filePath, 'utf8');
     if (!text.includes(SOURCE_OWNERSHIP_LINK)) continue;
     writeFileSync(filePath, text.replaceAll(SOURCE_OWNERSHIP_LINK, PACKAGED_OWNERSHIP_LINK), 'utf8');
@@ -230,6 +262,7 @@ export function assertPackagedLocalLinks(directory) {
   const errors = [];
   let checked = 0;
   for (const filePath of findFiles(directory, '.md')) {
+    if (isRawUpstreamFile(filePath, directory)) continue;
     const text = readFileSync(filePath, 'utf8');
     for (const href of extractMarkdownDestinations(text)) {
       if (!href || isExternalDestination(href)) continue;

@@ -1,0 +1,53 @@
+name: Canary Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to release from (defaults to current branch)"
+        required: false
+        type: string
+
+jobs:
+  canary-release:
+    name: Canary Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.branch || github.ref }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          # Writes an .npmrc that names $NODE_AUTH_TOKEN and holds no secret.
+          # The token is set on the publish step only, so it is not on disk or
+          # in the environment while install and build run. This is not full
+          # isolation: the steps share one runner, and the publish step runs
+          # code from node_modules. That needs a separate publish job.
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The three steps below are "pnpm release:snapshot" split up, so the
+      # build does not run in the step that holds the npm token.
+      - name: Version Snapshot
+        run: pnpm exec changeset version --snapshot canary
+
+      - name: Build all packages
+        run: pnpm build
+
+      - name: Publish Snapshot
+        run: pnpm exec changeset publish --tag canary --no-git-tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

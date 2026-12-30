@@ -8,6 +8,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const INDEX_FILE = 'llm.txt';
 export const README_FILE = 'README.md';
 export const SKILL_FILE = 'SKILL.md';
+export const UPSTREAM_MARKER_FILE = 'UPSTREAM.md';
 export const DIRECTORY_INDEX_FILE = 'README.md';
 export const DIRECTORY_INDEX_MARKER = '<!-- Generated directory index: edit the root README.md and run `npm run generate`. -->';
 
@@ -191,9 +192,44 @@ async function findFilesNamed(directoryPath, fileName) {
   return files;
 }
 
-/** @param {string} directoryPath @returns {Promise<string[]>} */
+/**
+ * A complete upstream suite is marked by UPSTREAM.md at its root. Its root
+ * SKILL.md is the one catalog guide; upstream files and nested SKILL.md files
+ * stay untouched supporting content and are not discovered as extra guides.
+ * @param {string} directoryPath
+ * @returns {Promise<string[]>}
+ */
 async function findSkillFiles(directoryPath) {
-  return findFilesNamed(directoryPath, SKILL_FILE);
+  const dirents = await readdir(directoryPath, { withFileTypes: true });
+  if (dirents.some((entry) => entry.isFile() && entry.name === UPSTREAM_MARKER_FILE)) {
+    return dirents.some((entry) => entry.isFile() && entry.name === SKILL_FILE)
+      ? [path.join(directoryPath, SKILL_FILE)]
+      : [];
+  }
+  const files = [];
+  for (const entry of [...dirents].sort((a, b) => compareText(a.name, b.name))) {
+    const entryPath = path.join(directoryPath, entry.name);
+    if (entry.isDirectory()) files.push(...(await findSkillFiles(entryPath)));
+    else if (entry.isFile() && entry.name === SKILL_FILE) files.push(entryPath);
+  }
+  return files;
+}
+
+/**
+ * Find the roots of marked complete upstream suites without descending into them.
+ * @param {string} directoryPath
+ * @returns {Promise<string[]>}
+ */
+export async function findUpstreamSuites(directoryPath) {
+  const dirents = await readdir(directoryPath, { withFileTypes: true });
+  if (dirents.some((entry) => entry.isFile() && entry.name === UPSTREAM_MARKER_FILE)) {
+    return [directoryPath];
+  }
+  const suites = [];
+  for (const entry of [...dirents].sort((a, b) => compareText(a.name, b.name))) {
+    if (entry.isDirectory()) suites.push(...(await findUpstreamSuites(path.join(directoryPath, entry.name))));
+  }
+  return suites;
 }
 
 /** @param {string} root @returns {Promise<{ skillsPath: string, skills: Skill[] }>} */

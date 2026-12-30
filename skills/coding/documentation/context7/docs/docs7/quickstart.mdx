@@ -1,0 +1,63 @@
+---
+title: Quickstart
+description: Publish a Docs7 site
+---
+
+## 1. Add your docs
+
+In a new folder, create a `docs.json` file:
+
+<Tip>
+You can skip this step if your project already has a `docs.json` or `mint.json` file.
+</Tip>
+
+```json docs.json
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "My docs",
+  "colors": {
+    "primary": "#16A34A"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Guide",
+        "pages": ["index"]
+      }
+    ]
+  }
+}
+```
+
+`name`, `colors.primary`, and `navigation` are required. `theme` is optional: Docs7 renders every site with the `mint` theme.
+
+Then add the first page:
+
+```mdx index.mdx
+---
+title: Introduction
+description: Welcome to my docs
+---
+
+Hello, world.
+```
+
+## 2. Publish
+
+1. Push the project to GitHub.
+2. Open the [Docs7 dashboard](https://context7.com/docs7/dashboard).
+3. Choose **Add new repository** in the site menu. The page opens on **Coding agent**; choose **Form**.
+4. Choose the repository and production branch.
+5. Set the folder that contains `docs.json`.
+6. For a private repository on Free, confirm that the site and pull request previews will be public.
+7. Click **Add**.
+
+<Frame>
+<img src="/images/docs7/publish-a-site.png" alt="Publish a site in Docs7"></img>
+</Frame>
+
+If your teamspace owns the repository's library, the site also shows on the library's **Docs7** tab in [Library Owners](/library-owners), where you can also start with **Create site**.
+
+Every push to the production branch creates a new deployment. Pull requests get a preview site.
+
+Next, learn [how production and preview builds work](/docs7/builds) or browse the [MDX components](/docs7/components/callouts).

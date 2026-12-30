@@ -662,3 +662,45 @@ test('validateRepository catches escaped CJK descriptions and unsafe or wrongly 
   assert.ok(linkErrors.includes("AGENTS.md: broken local Markdown link 'readme.md'"));
   assert.ok(linkErrors.includes("AGENTS.md: local link contains a control character 'bad%00name.md'"));
 });
+
+test('a marked upstream suite is one catalog skill and keeps its original files unchecked', async (t) => {
+  const root = await makeRoot(t);
+  await makeValidatedLibrary(root);
+  await writeSkill(root, 'skills/coding/suites/demo-suite', 'demo-suite', '"Use when checking demo suites."');
+  await writeFile(
+    path.join(root, 'skills/coding/suites/demo-suite/UPSTREAM.md'),
+    '# Upstream provenance\n\nPinned source: example/demo-suite at `111111111111`.\n',
+    'utf8',
+  );
+  await writeFile(
+    path.join(root, 'skills/coding/suites/demo-suite/README.md'),
+    '# Upstream readme\n\n\u4e2d\u6587\n\nBroken original [link](missing-upstream.md).\n',
+    'utf8',
+  );
+  await writeSkill(
+    root,
+    'skills/coding/suites/demo-suite/vendor/skills/nested',
+    'nested-upstream',
+    '"\\u4e2d\\u6587"',
+  );
+  const readmePath = path.join(root, 'README.md');
+  const readme = await readFile(readmePath, 'utf8');
+  await writeFile(
+    readmePath,
+    readme.replace(
+      '| [`gamma-skill`](skills/coding/gamma-skill/SKILL.md) | Gamma table summary. |',
+      '| [`gamma-skill`](skills/coding/gamma-skill/SKILL.md) | Gamma table summary. |\n' +
+        '| [`demo-suite`](skills/coding/suites/demo-suite/SKILL.md) | Demo suite summary. |',
+    ),
+    'utf8',
+  );
+  await generateIndex(root);
+  await generateDirectoryIndexes(root);
+
+  const result = await validateRepository(root);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.skillCount, 4);
+  const index = await readFile(path.join(root, 'llm.txt'), 'utf8');
+  assert.match(index, /\[demo-suite\]\(skills\/coding\/suites\/demo-suite\/SKILL\.md\)/);
+  assert.doesNotMatch(index, /nested-upstream/);
+});

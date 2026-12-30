@@ -4,7 +4,7 @@ This file tells AI agents how to work in the USEAI repository. It is repository 
 
 ## Before changing anything
 
-- Read the user's requested outcome and scope first. Read [README.md](README.md) for the human-facing catalog and task routes, and use [llm.txt](llm.txt) when you need a compact index of every skill.
+- Read the user's requested outcome and scope first. Read [README.md](README.md) for the human-facing catalog and task routes, and use [llm.txt](llm.txt) when you need a compact index of every curated skill.
 - Inspect the files you will change and check `git status --short` so you do not overwrite unrelated or uncommitted work.
 - Choose only the skills relevant to the task. Do not load the whole library for one small job. State the skills you are applying when that helps the user follow the work.
 - If a skill hands a concern to another skill, read that skill before deciding the rule. Do not invent a threshold or compatibility rule that no authoritative source states.
@@ -20,6 +20,13 @@ This file tells AI agents how to work in the USEAI repository. It is repository 
 - Game-development work: a complete game from an idea starts with `game-loop` (even when the engine is open), a focused fix starts with the closest specialist, and `router` under `skills/game-dev/routing/router/` is for an unclear engine, task, or skill; then load only the selected engine, discipline, genre, or workflow skill. The `skills/game-dev/` collection is imported from awesome-gamedev-agent-skills v3.0.1; preserve its Apache-2.0 attribution in `THIRD_PARTY_NOTICES.md`. The five Agent Sprite Forge skills also live under `skills/game-dev/agent-sprite-forge/`; keep their sibling layout and preserve their separate MIT attribution in `THIRD_PARTY_NOTICES.md`.
 - 3D-modeling work: use `sculta-3d-modeling` under `skills/3d/` for headless parametric modeling, strict geometry checks, renders, blueprint drawings, exports, and direct Sculta CLI and MCP setup through npx. Keep game-art and interface-design handoffs with their owning skills.
 - Delivery and review: `delivery-and-review-workflow` owns scope, accepted contracts, review-to-fix loops and commit hygiene. Do not treat an agent's review finding as permission to expand the user's accepted scope.
+
+## Choosing upstream tool suites
+
+- For script- and MCP-heavy specialist work, use the ten complete upstream repositories that now live under `skills/` as catalog skills: `maiyulao-cad` under `skills/cad/`, `windows-mcp` under `skills/desktop/`, `ffmpeg-skill` under `skills/media/`, `paddleocr` under `skills/ocr/`, `last30days` under `skills/research/`, `scrapling` under `skills/web/`, `diagram-design` under `skills/design/diagrams/`, and `graphify`, `github-mcp-server`, and `context7` under `skills/coding/`. Open the suite's root `SKILL.md` entry guide first, then follow its route to the upstream skill, installation steps, runtime requirements, credentials, and MCP configuration.
+- Use Maiyulao CAD for DWG/DXF viewing, editing, measurement, audit, and diff; Windows-MCP for Windows desktop control; PaddleOCR for OCR and document parsing; ffmpeg-skill for video and audio editing; Diagram Design for branded diagrams; Context7 for current library documentation; Graphify for code knowledge graphs; last30days for recent social and web research; Scrapling for web scraping and crawling; and the 18 bundled workflow skills of GitHub MCP Server for GitHub work.
+- The curated guidance and upstream suites serve different routes. For example, `github-mcp` is the standalone connection guide, while `github-mcp-server` contains the server code and the upstream workflow skills; `house-plan-designer` handles floor-plan and DXF-to-HTML design, while `maiyulao-cad` works directly with native CAD files.
+- Each suite is a complete upstream repository at a pinned commit inside its `skills/<category>/.../<suite>/` directory. Keep upstream files unmodified: local additions are limited to the suite's root `SKILL.md` entry guide and `UPSTREAM.md` record. Do not edit upstream READMEs, skill files, scripts, or licenses; read `UPSTREAM.md` for the pinned commit, license, file count, and relevant caveats. To source or add another suite, load `upstream-suite-integration` and follow its clone, domain-classification, entry-record, catalog, license, and verification rules.
 
 ## Maintaining skill files
 

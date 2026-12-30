@@ -339,6 +339,36 @@ test('buildPackageSkills rejects a broken link inside a packaged guide', async (
   assert.deepEqual(readdirSync(path.join(root, 'dist')), ['skills']);
 });
 
+test('buildPackageSkills preserves raw upstream files while checking the wrapper and indexes', async (t) => {
+  const root = await makeDir(t);
+  await writeSkill(root, 'skills/coding/suites/demo-suite', 'demo-suite');
+  const suiteDirectory = path.join(root, 'skills/coding/suites/demo-suite');
+  await writeFile(path.join(suiteDirectory, 'UPSTREAM.md'), '# Upstream provenance\n', 'utf8');
+  await mkdir(path.join(suiteDirectory, 'docs'), { recursive: true });
+  await writeFile(
+    path.join(suiteDirectory, 'docs/README.md'),
+    '# Original docs\n\n\u4e2d\u6587\n\n[original missing target](missing.md)\n',
+    'utf8',
+  );
+  await writeFile(
+    path.join(root, 'README.md'),
+    catalog([
+      {
+        heading: 'Coding suites',
+        rows: [['demo-suite', 'skills/coding/suites/demo-suite/SKILL.md', 'Runs the demo suite.']],
+      },
+    ]),
+    'utf8',
+  );
+
+  const result = await buildPackageSkills(root);
+  assert.equal(result.count, 1);
+  assert.equal(
+    await readFile(path.join(root, 'dist/skills/useai-coding/references/suites/demo-suite/docs/README.md'), 'utf8'),
+    await readFile(path.join(suiteDirectory, 'docs/README.md'), 'utf8'),
+  );
+});
+
 test('buildPackageSkills rejects a local link outside the packaged payload', async (t) => {
   const root = await makeDir(t);
   await writeSkill(root, 'skills/coding/rules/alpha-skill', 'alpha-skill');

@@ -5,6 +5,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-31
+
+### Added
+
+- Added ten complete upstream repositories with their skills, scripts, and MCP integrations as catalog skills under domain-specific `skills/` categories: `cad/maiyulao-cad`, `desktop/windows-mcp`, `media/ffmpeg-skill`, `ocr/paddleocr`, `research/last30days`, `web/scrapling`, `design/diagrams/diagram-design`, `coding/knowledge-graph/graphify`, `coding/github/github-mcp-server`, and `coding/documentation/context7`. Each keeps its upstream files unmodified, adds a root `SKILL.md` entry guide and `UPSTREAM.md` provenance record, and appears in the root README catalog, generated navigation indexes, `llm.txt`, and category package entries.
+- Added `upstream-suite-integration` under `coding/upstream-suites/` so future sessions can source, classify, clone, index, and verify additional complete upstream repositories under `skills/`.
+
 ## [2.0.0] - 2026-12-30
 
 ### Added

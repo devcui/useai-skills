@@ -1,0 +1,91 @@
+{
+  "language": "en",
+  "variants": [
+    {
+      "tags": [
+        "*"
+      ],
+      "gui": {
+        "title": "AI is controlling this computer",
+        "mouse_hint": "Move the mouse a significant distance",
+        "hint": "or press {shortcut} to take over",
+        "consent_title": "AI is about to take control of this computer",
+        "consent_note": "If you keep using the computer without answering, you stay in control.",
+        "consent_countdown": "Starting in {seconds} s",
+        "consent_allow": "Allow now",
+        "consent_deny": "Deny"
+      },
+      "instructions": "Use Windows-MCP to see and operate the user's Windows desktop: native apps, windows,\ndialogs, and browser pages, through screenshots, the UI Automation tree, and real mouse\nand keyboard input. Prefer a shell, file, or API tool when one can do the job without the GUI.\n\nWorkflow:\n- Screenshot first for fast visual context. Use Snapshot when you need element ids,\n  scrollable areas, or browser DOM text (use_dom=True); it is slower and its output is larger.\n- Act with Click, Type, Scroll, or Move, by loc=[x, y] or label=<element id> from the last\n  Snapshot; use Shortcut for key combinations. Convert image pixels to screen coordinates with the scale and origin\n  printed in the capture response.\n- Use WaitFor instead of repeated Snapshots when waiting for text, a window, or an element.\n- Pass window=\"name\" to capture one window, or display=[i] or region=[l, t, r, b], to save tokens.\n- AI control lasts until released: call ControlStatus with release=true when the desktop\n  work is done or before waiting on the user. If the user takes back control, stop and\n  check ControlStatus; do not fight the user for the mouse or keyboard.\n  If ControlStatus reports enabled=false (state=\"disabled\"), control coordination is off:\n  every listed tool still works and there is nothing to take or release.\n\nPowerShell, FileSystem, Registry, and Process act on the real system with no undo. Confirm\ndestructive changes with the user first.",
+      "tools": {
+        "App": {
+          "description": "Open, switch to, resize, minimize, maximize or restore an application. Keywords: open, start, launch, program, application, window, focus, resize, minimize, maximize, restore. Modes: 'launch' (Start Menu name), 'launch_executable' (executable path plus argv and optional cwd), 'switch' (focus a window), 'resize', 'minimize', 'maximize', 'restore'; without a name the last four act on the active window. Prefer background launches; ask before an action known to take focus from the user, unless they already agreed."
+        },
+        "Click": {
+          "description": "Mouse click at coordinates [x, y] or a UI element label. button is left, right or middle; clicks is 0 for hover only, 1 to select or focus, 2 to open or activate. Provide either loc or label."
+        },
+        "Clipboard": {
+          "description": "Read or write the Windows clipboard text. Keywords: copy, paste, cut, clipboard. mode=\"get\" reads it, or the paths of copied files if there is no text; mode=\"set\" overwrites it for every application sharing the clipboard."
+        },
+        "ControlStatus": {
+          "description": "Report desktop control ownership: state, enabled, policy, idle_timeout_seconds, wait_seconds. idle_timeout_seconds is how long the user must be idle after taking the desktop back before AI may take it again; wait_seconds is the time left. release=true hands the desktop back, so call it when desktop work is done or before waiting on the user. state=\"disabled\" means control coordination is off, not that tools may not act. Settings are read at start-up from config.toml [control], --control* flags or WINDOWS_MCP_CONTROL* and cannot change at runtime."
+        },
+        "DisplayInventory": {
+          "description": "Read the display layout and DPI: display index, device name, monitor and work-area bounds, resolution, orientation, primary flag, effective DPI and scale."
+        },
+        "FileSystem": {
+          "description": "File operations in nine modes: read, write, copy, move, delete, recycle, list, search, info. Keywords: file, folder, directory, read, write, copy, move, delete, recycle bin, trash. read takes offset (a 1-based line number), limit and max_output (returns at most max_output characters, 40,000 by default and 0 disables the cap, and says which line offset continues it); write append=True appends; delete is permanent, recycle moves a path or a list of paths to the Windows Recycle Bin, and both need recursive=True for a non-empty directory; list show_hidden=True includes hidden entries. Relative paths resolve from the user's Desktop, so use absolute paths elsewhere."
+        },
+        "Move": {
+          "description": "Move the pointer to loc=[x, y] or a UI element label, or drag: drag=True drags from the current position, from_loc=[x, y] makes the start explicit, duration sets how long the drag takes. XAML shell surfaces such as Start menu tiles and pinned taskbar buttons ignore synthesized drags; use their context-menu commands instead and verify with a Screenshot."
+        },
+        "MultiEdit": {
+          "description": "Fill several fields in one call from labels=[[label,text], ...] or locs=[[x,y,text], ...]."
+        },
+        "MultiSelect": {
+          "description": "Select several items in one call: labels (or locs) with press_ctrl=True for a multi-selection, False for successive clicks."
+        },
+        "Notification": {
+          "description": "Show a Windows toast with a title and message. app_id optionally names the AppUserModelID the toast is attributed to; without it the toast shows as Windows PowerShell. Keep these rare, they interrupt the user.",
+          "params": {
+            "title": "The title/heading of the toast notification.",
+            "message": "The body text of the toast notification displayed below the title.",
+            "app_id": "Optional AppUserModelID of an app in the Start menu; the notification is attributed to that app. Use the AppID column from Get-StartApps, not the app's display name. Omit it to send the notification as Windows PowerShell."
+          }
+        },
+        "PowerShell": {
+          "description": "Run a PowerShell command. Keywords: shell, run, execute, cmd, terminal, script, background, job, poll. Ask the user before commands that disturb their desktop, unless they already agreed. Output beyond max_output is cut to its head and tail with a marker saying how much was omitted. A timeout reports 'Status Code: timed out' and includes whatever was printed; it ends the console programs the command started, not GUI programs launched to run on their own. Set background=True to start a detached job and return its job_id; job_id alone shows the head and tail of its log, job_id with offset pages through it (pass the next offset from the previous answer), list jobs by omitting command and job_id, or end it with job_id and kill=True."
+        },
+        "Process": {
+          "description": "List or kill processes. Keywords: process, task manager, running tasks, kill, terminate, PID, CPU, memory. mode=\"list\" filters, sorts and limits the listing; mode=\"kill\" terminates by PID or name, and a PID is safer. Ask the user before ending one of their programs, unless they already agreed."
+        },
+        "Registry": {
+          "description": "Read or write the Windows registry. Keywords: registry, regedit, HKEY, HKCU, HKLM, settings, value. Modes get (names the type and value as stored, e.g. ExpandString keeps %VARIABLES%, Binary is .reg hex), set, list, delete. list caps its answer at max_output characters (default 20,000; 0 disables the cap) and notes how to see more when cut. Binary values are decimal/0x bytes or .reg hex; MultiString takes one string per line. Paths use PowerShell form (e.g. HKCU:\\Software\\MyApp) or HKEY_ form; paths not starting with a hive are refused, and delete without a name refuses a whole hive."
+        },
+        "Scrape": {
+          "description": "Fetch a web page as cleaned text. Keywords: scrape, fetch, browse, web, URL, extract, webpage. query focuses the extraction; use_dom=True reads the active browser tab's DOM instead of making an HTTP request (needed when the site blocks HTTP requests); use_sampling=False returns raw content."
+        },
+        "Screenshot": {
+          "description": "Fast screenshot with cursor position and window summary, without UI tree extraction. Keywords: screenshot, screen capture, see screen, observe. window (a handle, process ID, process name or title, for example window=\"vlc\") captures only that window with its open menus, also when it is covered, and cannot be combined with display or region; a minimized window stays minimized and may return no image. display counts from zero, region is [left, top, right, bottom] and takes precedence over display, and save_path works as in Snapshot. The returned image may be downscaled and starts at the captured area's top-left corner, so scale image coordinates before clicking."
+        },
+        "Scroll": {
+          "description": "Scrolls at coordinates, a UI element label, or the current pointer. type is vertical or horizontal, direction up, down, left or right, wheel_times the amount (one wheel is roughly 3-5 lines)."
+        },
+        "Shortcut": {
+          "description": "Press a key combination such as ctrl+c, alt+tab or win+r. Keywords: shortcut, hotkey, keyboard, key combination, system command."
+        },
+        "Snapshot": {
+          "description": "Screenshot plus the window list and interactive elements with labels and coordinates. Keywords: screenshot, screen capture, see screen, observe, inspect, UI elements. use_vision=True adds the image with annotation boxes (use_annotation=False leaves them out); use_ui_tree=False skips element extraction for speed; window (a handle, process ID, process name or title, for example window=\"vlc\") captures only that window with its open menus, also when it is covered, leaves out elements that a click cannot reach, and cannot be combined with display, region or ocr; a minimized window stays minimized and may return no image; display counts from zero; region=[left, top, right, bottom] narrows the capture and takes precedence over display (an invalid or out-of-bounds region raises an error); with display or region, a browser window is read only when it is the topmost app window there (or with use_dom=True), and other browser windows are only listed; width_reference_line and height_reference_line overlay a grid for spatial reasoning; use_dom=True returns browser page text instead of browser UI; save_path (absolute path, or a directory for a timestamped name) also writes a PNG, turns on use_vision and never overwrites an existing file; max_tree_elements sets the UI-tree element limit for this capture only (capped at 2,000, or the configured WINDOWS_MCP_MAX_TREE_ELEMENTS when higher; the next Snapshot uses the configured limit again); ocr=True also runs Windows OCR on the captured area and includes the recognized text (needs the ocr extra and an OCR language pack; text is capped at 20,000 characters, and a smaller region shows the rest when it is cut), ocr_language picks a BCP-47 tag, and ocr_boxes=True adds per-line and per-word screen coordinates. Use Screenshot when the image alone is enough."
+        },
+        "Type": {
+          "description": "Type text at coordinates [x, y] or a UI element label. clear=True empties the field first (an empty text with clear=True just empties it); caret_position is start, end or idle; press_enter submits afterwards. The call fails instead of pressing Enter when the field does not read back the typed text."
+        },
+        "Wait": {
+          "description": "Pause for a number of seconds, fractional values allowed, before the next action."
+        },
+        "WaitFor": {
+          "description": "Poll the accessibility tree until a condition holds: text_exists, active_window, window_exists, window_closed, element_exists, element_enabled or focused_element. window_exists and window_closed match the title of any visible top-level window, dialogs and message boxes included. Provide text and/or window_name depending on the condition. Set use_dom=True for the text of a web page. Prefer this over repeated Snapshot calls while waiting."
+        }
+      }
+    }
+  ]
+}

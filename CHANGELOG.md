@@ -5,6 +5,16 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-30
+
+### Added
+
+- House Plan Designer skill under `tools/house-plan-designer`: adapt the MIT-licensed upstream workflow for turning floor-plan images, CAD screenshots, vector PDFs, and DXF sets into a single-file offline HTML interior designer, including recognition routes, HouseSpec authoring, reconciliation, furnishing, MEP, QA, and delivery guidance.
+
+### Changed
+
+- Document how to install a single guide directly from GitHub with the skills CLI.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added

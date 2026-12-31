@@ -1,5 +1,28 @@
 # Changelog
 
+## 5.6.8
+
+- Process long `edit` audio in local blocks, including gain and loudness adjustment (#975,
+  #1002). No network service is involved. `--clean` and `--music` still buffer the track.
+- Check Mandarin terms against a local `--glossary` in `review` and `make short` (#1057).
+  Listen at the source timestamp and accept individual suggestions without retiming words.
+  Copied commands retain the caption, language and speech model options.
+  Keep the full recording's word times for corrections after narrowing a review
+  selection. Limit the last caption's display time to the clip duration.
+- Add a private [Mandarin benchmark](docs/mandarin.md) that scores uncorrected speech
+  recognition separately from glossary suggestions and caption layout.
+
+## 5.6.7
+
+- Jump from a transcript row to the original recording and copy each cut's source and clip times.
+  The times are elapsed from the start of each file (#1054).
+- Restore individual automatic pauses without undoing other edits (#1055). Split long Chinese
+  transcript rows at cue boundaries and natural breaks while preserving sentence numbers (#1056).
+- Show undo, redo and help on narrow screens (#1038). Offer manual copying if clipboard access fails
+  (#1039). Keep a finished render associated with the edit that produced it (#1041).
+- The timeline’s **Only this** action selects the entire interval and clears previous manual cuts consistently (#1037).
+  Preserve quoted filenames in the missing-output hint for multi-file edits (#1040).
+
 ## 5.6.6
 
 - Verify requested container tags before replacing a delivery. Report lost values and

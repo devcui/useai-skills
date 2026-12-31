@@ -12,4 +12,4 @@ Research recent social and web discussions across Reddit, Hacker News, and other
 
 | Skill | What it covers |
 | --- | --- |
-| [`last30days`](last30days/SKILL.md) | Complete upstream last30days repository: research skill and engine, Go MCP server with a research tool, setup, and .mcpb packaging. |
+| [`last30days`](last30days/SKILL.md) | Complete upstream last30days repository: research skill and engine, Go MCP server with research and preflight tools, setup, and .mcpb packaging. |

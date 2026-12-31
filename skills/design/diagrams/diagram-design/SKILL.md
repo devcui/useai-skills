@@ -8,9 +8,9 @@ metadata:
 
 # Diagram Design complete upstream suite
 
-This directory is a complete upstream Diagram Design repository at commit `53c31583f133f4688563c1801725712152f3729f`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
+This directory is a complete upstream Diagram Design repository at commit `faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
 
-Start with the upstream [Diagram Design skill](skills/diagram-design/SKILL.md), the upstream [README](README.md), and the bundled [MCP server](skills/diagram-design/scripts/mcp_server.py). The skill directory also contains the upstream helper scripts for rendering, exporting, checking, and style work.
+Start with the upstream [Diagram Design skill](skills/diagram-design/SKILL.md), the upstream [README](README.md), and the bundled [MCP server](skills/diagram-design/scripts/mcp_server.py). The skill directory also contains the upstream helper scripts for rendering, exporting, checking, and style work. The repository also includes an upstream maintainer-facing [security report validation skill](.agents/skills/security-report-validation/SKILL.md) for checking suspected Diagram Design security findings.
 
 - The upstream skill covers diagram selection, visual systems, interactive HTML output, SVG/PNG/PDF export, and checks; the MCP server operates on existing diagram HTML rather than generating the design from scratch.
 - Follow the upstream skill's first-run style-guide gate and its rendering requirements; the MCP server requires Python 3.9+ and its declared dependencies.

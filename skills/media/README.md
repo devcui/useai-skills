@@ -12,4 +12,4 @@ Cut, join, caption, resize, compress, and convert video and audio with checked r
 
 | Skill | What it covers |
 | --- | --- |
-| [`ffmpeg-skill`](ffmpeg-skill/SKILL.md) | Complete upstream ffmpeg-skill repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance. |
+| [`ffmpeg-skill`](ffmpeg-skill/SKILL.md) | Complete upstream ffmpeg-skill v5.6.8 repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance. |

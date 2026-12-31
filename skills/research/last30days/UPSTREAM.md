@@ -1,9 +1,9 @@
 # Upstream provenance
 
 - Upstream repository: https://github.com/mvanhorn/last30days-skill
-- Pinned commit: `9e8da8e096b8c15d1e93406d649b7ca80a78f94c`
+- Pinned commit: `9b89f81a79a0669066d2fcb3345424435c377040`
 - License: MIT (see [LICENSE](LICENSE))
-- Upstream tracked files: 988
+- Upstream tracked files: 1,045
 - Star snapshot: 88,616 on 2026-12-30
 - Local additions: this file and the root [SKILL.md](SKILL.md)
 

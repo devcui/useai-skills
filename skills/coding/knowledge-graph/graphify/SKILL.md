@@ -8,7 +8,7 @@ metadata:
 
 # Graphify complete upstream suite
 
-This directory is a complete upstream Graphify repository at commit `5e47ba759087462481ac1903a94134d394b83c48`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
+This directory is a complete upstream Graphify v0.9.139 repository at commit `ceb04c798b4043608bfa890b1eb2483cd0abc16f`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
 
 Start with the upstream [Graphify skill](skills/graphify/SKILL.md) for the workflow, the upstream [plugin skill](graphify/skill.md), and the upstream [README](README.md) for installation, CLI usage, and optional MCP setup. The bundled Python package metadata is in [pyproject.toml](pyproject.toml).
 

@@ -8,7 +8,7 @@ metadata:
 
 # ffmpeg-skill complete upstream suite
 
-This directory is a complete upstream ffmpeg-skill repository at commit `7e14f322ed0a9a42a2dbee53eb53cc3bd3cc025c`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
+This directory is a complete upstream ffmpeg-skill v5.6.8 repository at commit `feeee9ae766151b5581763a0d37be8625de762d4`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
 
 Start with the upstream [ffmpeg-skill guide](skills/ffmpeg-skill/SKILL.md) and the upstream [README](README.md) for installation, command examples, and MCP setup. The project includes a Rust CLI and MCP server.
 

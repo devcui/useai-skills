@@ -3,7 +3,15 @@
 All notable changes to `@devcui/useai-skills` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.2.0] - 2026-12-31
+
+### Added
+
+- Added the complete upstream Construction Skills for Claude Code repository as the catalog skill `claude-code-construction` under `skills/construction/`, with its fourteen construction project-engineer skills, Python scripts, Claude Code plugin, setup, hooks, evals, documentation, and MIT license retained unmodified. Added the root entry guide, `UPSTREAM.md` provenance record, catalog and generated indexes, collection entry, attribution, and route guidance.
+
+### Changed
+
+- Refreshed five vendored upstream suites to their latest commits: Maiyulao CAD to v14.0.0, Diagram Design to 2.6.306 with its added `security-report-validation` skill, ffmpeg-skill to 5.6.8, last30days to commit `9b89f81` with its added `preflight` MCP tool, and Graphify to 0.9.139. Updated their root entry guides, provenance records, catalog descriptions, and attribution counts.
 
 ## [2.1.0] - 2026-12-31
 

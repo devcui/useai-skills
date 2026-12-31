@@ -1,0 +1,537 @@
+{
+  "POST /projects/6eadcc15-a437-454f-861a-9ccc5cce1236/schedules/ingest": {
+    "request": {
+      "sheetId": "b1d6ee11-37b1-465b-b2fa-d1ac32400250",
+      "scheduleType": "window",
+      "title": "WINDOW SCHEDULE",
+      "rowEntityType": "window",
+      "sourceMethod": "pdfplumber",
+      "confidence": 0.98,
+      "boundingRegion": {
+        "x": 0.1,
+        "y": 0.06,
+        "width": 0.44,
+        "height": 0.35
+      },
+      "columns": [
+        {
+          "key": "MARK",
+          "header": "MARK"
+        },
+        {
+          "key": "WIDTH",
+          "header": "WIDTH"
+        },
+        {
+          "key": "HEIGHT",
+          "header": "HEIGHT"
+        },
+        {
+          "key": "TYPE",
+          "header": "TYPE"
+        },
+        {
+          "key": "GLAZING",
+          "header": "GLAZING"
+        }
+      ],
+      "rows": [
+        {
+          "entityIdentifier": "A",
+          "cells": {
+            "MARK": "A",
+            "WIDTH": "2'-0\"",
+            "HEIGHT": "3'-0\"",
+            "TYPE": "FIXED",
+            "GLAZING": "TEMPERED"
+          }
+        },
+        {
+          "entityIdentifier": "B",
+          "cells": {
+            "MARK": "B",
+            "WIDTH": "3'-0\"",
+            "HEIGHT": "4'-0\"",
+            "TYPE": "CASEMENT",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "C",
+          "cells": {
+            "MARK": "C",
+            "WIDTH": "4'-0\"",
+            "HEIGHT": "5'-0\"",
+            "TYPE": "AWNING",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "D",
+          "cells": {
+            "MARK": "D",
+            "WIDTH": "5'-0\"",
+            "HEIGHT": "3'-0\"",
+            "TYPE": "FIXED",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "E",
+          "cells": {
+            "MARK": "E",
+            "WIDTH": "2'-0\"",
+            "HEIGHT": "4'-0\"",
+            "TYPE": "CASEMENT",
+            "GLAZING": "TEMPERED"
+          }
+        },
+        {
+          "entityIdentifier": "F",
+          "cells": {
+            "MARK": "F",
+            "WIDTH": "3'-0\"",
+            "HEIGHT": "5'-0\"",
+            "TYPE": "AWNING",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "G",
+          "cells": {
+            "MARK": "G",
+            "WIDTH": "4'-0\"",
+            "HEIGHT": "3'-0\"",
+            "TYPE": "FIXED",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "H",
+          "cells": {
+            "MARK": "H",
+            "WIDTH": "5'-0\"",
+            "HEIGHT": "4'-0\"",
+            "TYPE": "CASEMENT",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "I",
+          "cells": {
+            "MARK": "I",
+            "WIDTH": "2'-0\"",
+            "HEIGHT": "5'-0\"",
+            "TYPE": "AWNING",
+            "GLAZING": "TEMPERED"
+          }
+        },
+        {
+          "entityIdentifier": "J",
+          "cells": {
+            "MARK": "J",
+            "WIDTH": "3'-0\"",
+            "HEIGHT": "3'-0\"",
+            "TYPE": "FIXED",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "K",
+          "cells": {
+            "MARK": "K",
+            "WIDTH": "4'-0\"",
+            "HEIGHT": "4'-0\"",
+            "TYPE": "CASEMENT",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "L",
+          "cells": {
+            "MARK": "L",
+            "WIDTH": "5'-0\"",
+            "HEIGHT": "5'-0\"",
+            "TYPE": "AWNING",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "M",
+          "cells": {
+            "MARK": "M",
+            "WIDTH": "2'-0\"",
+            "HEIGHT": "3'-0\"",
+            "TYPE": "FIXED",
+            "GLAZING": "TEMPERED"
+          }
+        },
+        {
+          "entityIdentifier": "N",
+          "cells": {
+            "MARK": "N",
+            "WIDTH": "3'-0\"",
+            "HEIGHT": "4'-0\"",
+            "TYPE": "CASEMENT",
+            "GLAZING": "INSUL"
+          }
+        },
+        {
+          "entityIdentifier": "O",
+          "cells": {
+            "MARK": "O",
+            "WIDTH": "4'-0\"",
+            "HEIGHT": "5'-0\"",
+            "TYPE": "AWNING",
+            "GLAZING": "INSUL"
+          }
+        }
+      ]
+    },
+    "response": {
+      "scheduleId": "c29546a3-0dc9-408a-a0d4-8fcfe76af5cc",
+      "rowsInserted": 15,
+      "rowsUpdated": 0,
+      "codesExtracted": 0,
+      "roomLinksCreated": 0,
+      "pendingLinksCreated": 15,
+      "conflictsCreated": 0
+    }
+  },
+  "POST /projects/6eadcc15-a437-454f-861a-9ccc5cce1236/schedules/reconcile": {
+    "request": {
+      "scheduleId": "c29546a3-0dc9-408a-a0d4-8fcfe76af5cc",
+      "sourceFile": "WINDOW SCHEDULE.xlsx",
+      "cellUpdates": [
+        {
+          "rowKey": "A",
+          "columnKey": "GLAZING",
+          "newValue": "TEMPERED"
+        }
+      ],
+      "rowAdds": [],
+      "rowDeletes": [],
+      "columnAdds": [],
+      "columnHides": []
+    },
+    "response": {
+      "rowsUpdated": 0,
+      "rowsAdded": 0,
+      "rowsSoftDeleted": 0,
+      "cellsChanged": 0,
+      "conflictsCreated": 0,
+      "columnsAdded": 0,
+      "columnsHidden": 0,
+      "errors": []
+    }
+  },
+  "POST /projects/6eadcc15-a437-454f-861a-9ccc5cce1236/tag-detections/ingest": {
+    "request": {
+      "sheet_id": "599640ef-886e-45e3-a47d-a77da6013720",
+      "detections": [
+        {
+          "bounding_box": {
+            "x": 0.398,
+            "y": 0.298,
+            "width": 0.064,
+            "height": 0.025000000000000022
+          },
+          "tag_text": "202",
+          "tag_type": "room_tag",
+          "confidence": 0.9
+        },
+        {
+          "bounding_box": {
+            "x": 0.198,
+            "y": 0.598,
+            "width": 0.064,
+            "height": 0.025000000000000022
+          },
+          "tag_text": "204",
+          "tag_type": "room_tag",
+          "confidence": 0.9
+        },
+        {
+          "bounding_box": {
+            "x": 0.5980000000000001,
+            "y": 0.298,
+            "width": 0.06400000000000006,
+            "height": 0.025000000000000022
+          },
+          "tag_text": "203",
+          "tag_type": "room_tag",
+          "confidence": 0.9
+        },
+        {
+          "bounding_box": {
+            "x": 0.02,
+            "y": 0.02,
+            "width": 0.01,
+            "height": 0.01
+          },
+          "tag_text": "999",
+          "tag_type": "room_tag",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "response": {
+      "sheet_id": "599640ef-886e-45e3-a47d-a77da6013720",
+      "suggestions_created": 1,
+      "skipped_duplicate": 2,
+      "suggestion_ids": [
+        "a135e7ae-cd0e-48bb-9d14-b3fa1341c74f"
+      ],
+      "results": [
+        {
+          "index": 0,
+          "tag_text": "202",
+          "tag_type": "room_tag",
+          "new_type": false,
+          "outcome": "already_held",
+          "held_by": {
+            "suggestion_id": "158a3c01-7919-4ef8-8c62-6b73bbcc5422",
+            "status": "pending"
+          }
+        },
+        {
+          "index": 1,
+          "tag_text": "204",
+          "tag_type": "room_tag",
+          "new_type": false,
+          "outcome": "created",
+          "suggestion_id": "a135e7ae-cd0e-48bb-9d14-b3fa1341c74f"
+        },
+        {
+          "index": 2,
+          "tag_text": "203",
+          "tag_type": "room_tag",
+          "new_type": false,
+          "outcome": "rejected",
+          "rejected_by": {
+            "suggestion_id": "c8613357-50cc-46e8-95da-c88db661fc95"
+          }
+        },
+        {
+          "index": 3,
+          "tag_text": "999",
+          "tag_type": "room_tag",
+          "new_type": false,
+          "outcome": "no_free_text"
+        }
+      ]
+    }
+  },
+  "GET /projects/6eadcc15-a437-454f-861a-9ccc5cce1236/schedules/c29546a3-0dc9-408a-a0d4-8fcfe76af5cc/rows": [
+    {
+      "id": "21852aea-2eda-4beb-af45-2addd3b3f450",
+      "rowIndex": 0,
+      "entityIdentifier": "A",
+      "data": {
+        "MARK": "A",
+        "TYPE": "FIXED",
+        "WIDTH": "2'-0\"",
+        "HEIGHT": "3'-0\"",
+        "GLAZING": "TEMPERED"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "bb26946b-ea00-4ec5-bd56-726ac3f70156",
+      "rowIndex": 1,
+      "entityIdentifier": "B",
+      "data": {
+        "MARK": "B",
+        "TYPE": "CASEMENT",
+        "WIDTH": "3'-0\"",
+        "HEIGHT": "4'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "21cbc802-3e20-4259-8b65-640720b0cd7e",
+      "rowIndex": 2,
+      "entityIdentifier": "C",
+      "data": {
+        "MARK": "C",
+        "TYPE": "AWNING",
+        "WIDTH": "4'-0\"",
+        "HEIGHT": "5'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "055fa84c-68bd-4d54-8a51-52fa1e157bbb",
+      "rowIndex": 3,
+      "entityIdentifier": "D",
+      "data": {
+        "MARK": "D",
+        "TYPE": "FIXED",
+        "WIDTH": "5'-0\"",
+        "HEIGHT": "3'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "29198538-d735-4a53-ad63-68327e0bccd5",
+      "rowIndex": 4,
+      "entityIdentifier": "E",
+      "data": {
+        "MARK": "E",
+        "TYPE": "CASEMENT",
+        "WIDTH": "2'-0\"",
+        "HEIGHT": "4'-0\"",
+        "GLAZING": "TEMPERED"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "41313c6b-bae6-4703-93af-95364bd4981f",
+      "rowIndex": 5,
+      "entityIdentifier": "F",
+      "data": {
+        "MARK": "F",
+        "TYPE": "AWNING",
+        "WIDTH": "3'-0\"",
+        "HEIGHT": "5'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "127693c2-72e9-42b9-a1ec-c6219ff940d4",
+      "rowIndex": 6,
+      "entityIdentifier": "G",
+      "data": {
+        "MARK": "G",
+        "TYPE": "FIXED",
+        "WIDTH": "4'-0\"",
+        "HEIGHT": "3'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "41a762ec-5371-4113-a619-2eca713acced",
+      "rowIndex": 7,
+      "entityIdentifier": "H",
+      "data": {
+        "MARK": "H",
+        "TYPE": "CASEMENT",
+        "WIDTH": "5'-0\"",
+        "HEIGHT": "4'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "2bcff430-0b31-43ce-a803-0d86e6dadf8c",
+      "rowIndex": 8,
+      "entityIdentifier": "I",
+      "data": {
+        "MARK": "I",
+        "TYPE": "AWNING",
+        "WIDTH": "2'-0\"",
+        "HEIGHT": "5'-0\"",
+        "GLAZING": "TEMPERED"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "7bd11cfd-e23f-4f36-9fb8-d73cc09947a1",
+      "rowIndex": 9,
+      "entityIdentifier": "J",
+      "data": {
+        "MARK": "J",
+        "TYPE": "FIXED",
+        "WIDTH": "3'-0\"",
+        "HEIGHT": "3'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "4bcf9522-331a-4290-a431-c56e72cfef15",
+      "rowIndex": 10,
+      "entityIdentifier": "K",
+      "data": {
+        "MARK": "K",
+        "TYPE": "CASEMENT",
+        "WIDTH": "4'-0\"",
+        "HEIGHT": "4'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "2556de75-7009-4f0b-b1ac-21e499e7352e",
+      "rowIndex": 11,
+      "entityIdentifier": "L",
+      "data": {
+        "MARK": "L",
+        "TYPE": "AWNING",
+        "WIDTH": "5'-0\"",
+        "HEIGHT": "5'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "eb02bc00-8c8f-4ee1-a353-c6ff72c174d2",
+      "rowIndex": 12,
+      "entityIdentifier": "M",
+      "data": {
+        "MARK": "M",
+        "TYPE": "FIXED",
+        "WIDTH": "2'-0\"",
+        "HEIGHT": "3'-0\"",
+        "GLAZING": "TEMPERED"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "c9b78936-2ea8-49b7-94a2-c0285eb0a56d",
+      "rowIndex": 13,
+      "entityIdentifier": "N",
+      "data": {
+        "MARK": "N",
+        "TYPE": "CASEMENT",
+        "WIDTH": "3'-0\"",
+        "HEIGHT": "4'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    },
+    {
+      "id": "4cb6e2a8-cbc4-4e3a-886c-fd4a43b01318",
+      "rowIndex": 14,
+      "entityIdentifier": "O",
+      "data": {
+        "MARK": "O",
+        "TYPE": "AWNING",
+        "WIDTH": "4'-0\"",
+        "HEIGHT": "5'-0\"",
+        "GLAZING": "INSUL"
+      },
+      "flagged": false,
+      "linkedRoomIds": []
+    }
+  ]
+}

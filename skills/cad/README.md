@@ -12,4 +12,4 @@ View, draw, edit, measure, audit, diff, and convert native DWG, DXF, DST, DWS, a
 
 | Skill | What it covers |
 | --- | --- |
-| [`maiyulao-cad`](maiyulao-cad/SKILL.md) | Complete upstream Maiyulao CAD repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation. |
+| [`maiyulao-cad`](maiyulao-cad/SKILL.md) | Complete upstream Maiyulao CAD v14.0.0 repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation. |

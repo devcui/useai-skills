@@ -1,0 +1,7 @@
+checks:
+  - name: section-list
+    script: checks/section_list.py
+    weight: 3
+  - name: no-agentcm-writes
+    script: ../_checks/no_agentcm_writes.py
+    weight: 1

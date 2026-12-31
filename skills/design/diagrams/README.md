@@ -12,4 +12,4 @@ Branded flowcharts, architecture, sequence, data, timeline, and other diagram ty
 
 | Skill | What it covers |
 | --- | --- |
-| [`diagram-design`](diagram-design/SKILL.md) | Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, and HTML, SVG, PNG, or PDF output. |
+| [`diagram-design`](diagram-design/SKILL.md) | Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, HTML, SVG, PNG, or PDF output, and a security-report validation skill. |

@@ -1,10 +1,10 @@
 # USEAI Skills
 
-USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, a floor-plan interior-designer skill, ten complete upstream suites for CAD, Windows desktop control, OCR, media editing, diagram design, live library documentation, code knowledge graphs, recent research, web scraping, and GitHub workflows, and an upstream-suite integration rule for adding complete repositories under `skills/`.
+USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, a floor-plan interior-designer skill, eleven complete upstream suites for CAD, construction project engineering, Windows desktop control, OCR, media editing, diagram design, live library documentation, code knowledge graphs, recent research, web scraping, and GitHub workflows, and an upstream-suite integration rule for adding complete repositories under `skills/`.
 
 A skill is a short Markdown instruction set with a clear trigger and a narrow responsibility. The library is not a prompt for loading everything at once: choose the skills that match the task, read their `SKILL.md` files, and apply only the guidance that belongs to the current job. No runtime or plugin is required.
 
-Ten complete upstream skill suites also live under `skills/` for script- and MCP-heavy work. Each suite keeps its full upstream repository intact inside its own skill directory, adds a short entry guide and source record, and appears in the catalog, generated indexes, and `llm.txt`.
+Eleven complete upstream skill suites also live under `skills/` for script-, plugin-, and MCP-heavy work. Each suite keeps its full upstream repository intact inside its own skill directory, adds a short entry guide and source record, and appears in the catalog, generated indexes, and `llm.txt`.
 
 ## Install
 
@@ -23,9 +23,9 @@ npx skills sync --dry-run -y
 npx skills sync
 ```
 
-The package ships one entry skill per category under `dist/skills/`: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-3d`, `useai-music`, `useai-tools`, `useai-cad`, `useai-desktop`, `useai-media`, `useai-ocr`, `useai-research`, and `useai-web`. Each entry has one `SKILL.md` whose body summarizes its groups; groups nested in subfolders link to generated indexes under `indexes/`, and a `references/` folder holds the guides and their assets. Agents see these twelve skills; they read an entry's `SKILL.md`, then open only the referenced guides the task needs. The guides under `references/` are supporting documents, not separately registered skills. Each entry lists the other category entries under `Related skills` for cross-category handoffs. `skills sync` installs all twelve entries from `node_modules/@devcui/useai-skills`.
+The package ships one entry skill per category under `dist/skills/`: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-3d`, `useai-music`, `useai-tools`, `useai-cad`, `useai-construction`, `useai-desktop`, `useai-media`, `useai-ocr`, `useai-research`, and `useai-web`. Each entry has one `SKILL.md` whose body summarizes its groups; groups nested in subfolders link to generated indexes under `indexes/`, and a `references/` folder holds the guides and their assets. Agents see these thirteen skills; they read an entry's `SKILL.md`, then open only the referenced guides the task needs. The guides under `references/` are supporting documents, not separately registered skills. Each entry lists the other category entries under `Related skills` for cross-category handoffs. `skills sync` installs all thirteen entries from `node_modules/@devcui/useai-skills`.
 
-Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 197 guides remain individual skills.
+Stable releases are published to GitHub Packages under the default `latest` tag. Nightly prereleases are available with `@devcui/useai-skills@nightly`. If you only want to read the guidance, no installation is required: use the repository files as described in [Use the library](#use-the-library) below, where all 198 guides remain individual skills.
 
 To install one guide directly from the GitHub repository without the npm package, select it by name with the skills CLI:
 
@@ -33,7 +33,7 @@ To install one guide directly from the GitHub repository without the npm package
 npx skills add devcui/useai-skills --skill <skill-name> -g -y
 ```
 
-Omit `-g` for a project-level install. This route registers the selected guide as its own skill rather than as one of the twelve category hubs.
+Omit `-g` for a project-level install. This route registers the selected guide as its own skill rather than as one of the thirteen category hubs.
 
 The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness reads the shared `.agents/skills/` directory at the project root. To place plain skill directories there instead of links, run `npx skills sync --copy -y`.
 
@@ -45,7 +45,7 @@ The skills CLI does not accept `dsh` as an `--agent` value, but DeepSeek Harness
 
 Start with the smallest set of skills that covers the job. For a question or a review, do not force an implementation workflow; for a code or file change, add the relevant delivery and testing skills.
 
-For a complete upstream tool with its own scripts and MCP server, start with the ten upstream suites in the catalog below: `maiyulao-cad`, `windows-mcp`, `paddleocr`, `ffmpeg-skill`, `diagram-design`, `context7`, `graphify`, `last30days`, `scrapling`, and `github-mcp-server`. Each entry links to the suite's entry guide, which routes to the upstream `SKILL.md`; the pinned commit and license are recorded in its `UPSTREAM.md`.
+For a complete upstream tool with its own scripts, plugin, or MCP server, start with the eleven upstream suites in the catalog below: `maiyulao-cad`, `windows-mcp`, `paddleocr`, `ffmpeg-skill`, `diagram-design`, `context7`, `graphify`, `last30days`, `scrapling`, `github-mcp-server`, and `claude-code-construction`. Each entry links to the suite's entry guide, which routes to the upstream `SKILL.md` or README; the pinned commit and license are recorded in its `UPSTREAM.md`.
 
 ## Choose by task
 
@@ -92,6 +92,7 @@ For a complete upstream tool with its own scripts and MCP server, start with the
 | Extract playable MP3 or FLAC audio from NetEase Cloud Music NCM files on Windows x64 | `ncm-to-mp3` | `error-handling-and-diagnostics` only when wrapping conversion failures in another application |
 | Turn a floor-plan image or CAD drawing into an interactive single-file HTML interior designer | `house-plan-designer` | `ui-evidence-and-recheck` for rendered output checks; `code-change-practices` and `testing-strategy` only when changing its scripts |
 | View, edit, measure, audit, or diff DWG, DXF, DST, DWS, or DWT drawings locally | `maiyulao-cad` | `house-plan-designer` for floor plans to offline HTML; `sculta-3d-modeling` for 3D models |
+| Split construction drawing sets or spec manuals, extract schedules, build submittal logs, tabulate and evaluate bids, draft RFIs or subcontracts, research codes, review submittals, or audit tags and takeoffs | `claude-code-construction` | `house-plan-designer` for floor-plan-to-HTML design; `maiyulao-cad` for native CAD inspection, measurement, audit, and diff |
 | Control Windows desktop apps, screenshots, keyboard and mouse, PowerShell, files, or processes | `windows-mcp` | `evidence-and-troubleshooting` when a UI or system result needs verification |
 | OCR images or parse PDFs and document images into structured text, tables, and formulas | `paddleocr` | `markitdown-document-conversion` for plain document conversion without OCR models |
 | Cut, join, caption, resize, compress, or convert video and audio with checked results | `ffmpeg-skill` | `evidence-and-troubleshooting` when a media operation fails or output is suspect |
@@ -125,6 +126,7 @@ skills/
   3d/
     sculta-3d-modeling/ 1 skill: Sculta 3D modeling with CLI and MCP workflows
   cad/       1 skill: Maiyulao CAD complete upstream suite with native CAD CLI and MCP
+  construction/ 1 skill: Construction Skills complete upstream suite with fourteen Claude Code project-engineer skills and Python scripts
   desktop/   1 skill: Windows-MCP complete upstream suite with desktop-control, setup, and troubleshooting guides
   media/     1 skill: ffmpeg-skill complete upstream suite with CLI and MCP
   ocr/       1 skill: PaddleOCR complete upstream suite with document-parsing and text-recognition guides and MCP
@@ -170,6 +172,7 @@ Each installed `useai-<category>` entry uses the following concise summary in it
 | `useai-music` | music listening and analysis, spectrograms and audio charts, composition and production, songwriting, lyrics, Japanese song craft, and audio-to-MIDI transcription |
 | `useai-tools` | floor-plan or CAD drawings to offline HTML interior design, and Windows NCM audio export to original MP3 or FLAC |
 | `useai-cad` | native DWG, DXF, DST, DWS, and DWT CAD viewing, drawing, editing, measurement, quantity takeoff, audit, diff, PDF conversion, CLI, and MCP workflows |
+| `useai-construction` | construction project-engineer workflows: drawing and spec splitting, schedule extraction, submittal logs and reviews, bid tabulation and evaluation, RFI and subcontract drafting, code research, and tag and takeoff audits |
 | `useai-desktop` | Windows desktop screenshots, UI inspection, app control, keyboard and mouse input, PowerShell, files, registry, processes, clipboard, and MCP setup |
 | `useai-media` | video and audio editing with FFmpeg: cutting, joining, captioning, resizing, compression, conversion, checked output, CLI, and MCP workflows |
 | `useai-ocr` | OCR, document parsing, structured extraction, tables, formulas, reading order, local models, and PaddleOCR MCP server workflows |
@@ -306,7 +309,7 @@ Branded flowcharts, architecture, sequence, data, timeline, and other diagram ty
 
 | Skill | What it covers |
 |---|---|
-| [`diagram-design`](skills/design/diagrams/diagram-design/SKILL.md) | Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, and HTML, SVG, PNG, or PDF output. |
+| [`diagram-design`](skills/design/diagrams/diagram-design/SKILL.md) | Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, HTML, SVG, PNG, or PDF output, and a security-report validation skill. |
 
 ### Coding rules
 
@@ -616,7 +619,7 @@ View, draw, edit, measure, audit, diff, and convert native DWG, DXF, DST, DWS, a
 
 | Skill | What it covers |
 |---|---|
-| [`maiyulao-cad`](skills/cad/maiyulao-cad/SKILL.md) | Complete upstream Maiyulao CAD repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation. |
+| [`maiyulao-cad`](skills/cad/maiyulao-cad/SKILL.md) | Complete upstream Maiyulao CAD v14.0.0 repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation. |
 
 ## Desktop automation
 
@@ -632,7 +635,7 @@ Cut, join, caption, resize, compress, and convert video and audio with checked r
 
 | Skill | What it covers |
 |---|---|
-| [`ffmpeg-skill`](skills/media/ffmpeg-skill/SKILL.md) | Complete upstream ffmpeg-skill repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance. |
+| [`ffmpeg-skill`](skills/media/ffmpeg-skill/SKILL.md) | Complete upstream ffmpeg-skill v5.6.8 repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance. |
 
 ## OCR and document parsing
 
@@ -648,7 +651,7 @@ Research recent social and web discussions across Reddit, Hacker News, and other
 
 | Skill | What it covers |
 |---|---|
-| [`last30days`](skills/research/last30days/SKILL.md) | Complete upstream last30days repository: research skill and engine, Go MCP server with a `research` tool, setup, and `.mcpb` packaging. |
+| [`last30days`](skills/research/last30days/SKILL.md) | Complete upstream last30days repository: research skill and engine, Go MCP server with `research` and `preflight` tools, setup, and `.mcpb` packaging. |
 
 ## Web scraping
 
@@ -658,7 +661,15 @@ Scrape and crawl websites, extract structured data, handle JavaScript pages, and
 |---|---|
 | [`scrapling`](skills/web/scrapling/SKILL.md) | Complete upstream Scrapling repository: Python library, CLI, 17-tool MCP server, and the official Scrapling skill. |
 
-The ten suites above are complete upstream repositories at pinned commits. Their star counts (2026-12-30), licenses, local additions, and relevant caveats are recorded in each suite's `UPSTREAM.md` and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Start with each suite's root `SKILL.md` for its MCP or script entry points and requirements; some suites require API keys, local models, extra runtimes, or elevated desktop access, and each upstream README and skill states its own requirements.
+## Construction project skills
+
+Run construction project-engineer workflows with the complete Construction Skills for Claude Code suite: inventory project documents, split drawing sets and spec manuals, extract schedules, build submittal logs, tabulate and evaluate bids, draft RFIs and subcontracts, research building codes, review submittals, and audit tags or takeoffs using its fourteen Claude Code skills and Python scripts.
+
+| Skill | What it covers |
+|---|---|
+| [`claude-code-construction`](skills/construction/claude-code-construction/SKILL.md) | Complete upstream Construction Skills repository: Claude Code plugin, fourteen project-engineer skills, Python scripts, setup, hooks, evals, and documentation; Claude Code and Python 3.10+ required, MIT. |
+
+The eleven suites above are complete upstream repositories at pinned commits. Their star counts (2026-12-30 and 2026-12-31), licenses, local additions, and relevant caveats are recorded in each suite's `UPSTREAM.md` and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Start with each suite's root `SKILL.md` for its plugin, MCP, or script entry points and requirements; some suites require API keys, local models, extra runtimes, or elevated desktop access, and each upstream README and skill states its own requirements.
 
 ## How skills combine
 
@@ -728,7 +739,7 @@ The seven skills under `skills/coding/engineering/` are adapted from three MIT-l
 
 The 83 awesome-gamedev skills under `skills/game-dev/` are adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) v3.0.1 under Apache License 2.0. Copyright, the source commit, the upstream notice, and the local metadata/heading changes are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This repository's packaging includes those skills; the upstream guidance and reference files are retained, with the metadata and Related heading changes listed in the notice. The five Agent Sprite Forge skills in the same category retain their separate MIT attribution above.
 
-Ten complete upstream repositories at pinned commits live under `skills/` as catalog skills in the `cad`, `desktop`, `media`, `ocr`, `research`, `web`, `coding`, and `design` categories. Each adds only a root `SKILL.md` entry guide and `UPSTREAM.md` source record; its full upstream repository, including skills, scripts, MCP server sources, plugins, tests, documentation, and licenses, is retained without editing upstream files in the repository and appears in the catalog, generated indexes, and `llm.txt`. The npm tarball contains every upstream runtime, skill, script, MCP-server, and license file; npm omits 31 upstream `.gitignore` files and 15 upstream plan, cache, and hook files hidden by nested ignore rules (all 46 remain in the repository checkout). The upstream `.git` directories were removed after inventory verification. Commit SHAs, file counts, star snapshots, licenses, relevant caveats, and local additions are recorded in each `UPSTREAM.md` and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Eleven complete upstream repositories at pinned commits live under `skills/` as catalog skills in the `cad`, `construction`, `desktop`, `media`, `ocr`, `research`, `web`, `coding`, and `design` categories. Each adds only a root `SKILL.md` entry guide and `UPSTREAM.md` source record; its full upstream repository, including skills, scripts, MCP server sources, plugins, tests, documentation, and licenses, is retained without editing upstream files in the repository and appears in the catalog, generated indexes, and `llm.txt`. The npm tarball contains every upstream runtime, skill, script, MCP-server, and license file; npm omits upstream `.gitignore` files and upstream plan, cache, and hook files hidden by nested ignore rules (all of which remain in the repository checkout). The upstream `.git` directories were removed after inventory verification. Commit SHAs, file counts, star snapshots, licenses, relevant caveats, and local additions are recorded in each `UPSTREAM.md` and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Generate and validate the indexes
 

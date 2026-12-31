@@ -1,6 +1,6 @@
 # USEAI Skills
 
-> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, a floor-plan interior-designer skill, ten complete upstream suites for CAD, Windows desktop control, OCR, media editing, diagram design, live library documentation, code knowledge graphs, recent research, web scraping, and GitHub workflows, and an upstream-suite integration rule for adding complete repositories under skills/.
+> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, a floor-plan interior-designer skill, eleven complete upstream suites for CAD, construction project engineering, Windows desktop control, OCR, media editing, diagram design, live library documentation, code knowledge graphs, recent research, web scraping, and GitHub workflows, and an upstream-suite integration rule for adding complete repositories under skills/.
 
 ## ToB visual skills (enterprise PC Web)
 
@@ -78,7 +78,7 @@
 
 ## Diagram design
 
-- [diagram-design](skills/design/diagrams/diagram-design/SKILL.md): Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, and HTML, SVG, PNG, or PDF output.
+- [diagram-design](skills/design/diagrams/diagram-design/SKILL.md): Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, HTML, SVG, PNG, or PDF output, and a security-report validation skill.
 
 ## Coding rules
 
@@ -288,7 +288,7 @@
 
 ## CAD and drawings
 
-- [maiyulao-cad](skills/cad/maiyulao-cad/SKILL.md): Complete upstream Maiyulao CAD repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation.
+- [maiyulao-cad](skills/cad/maiyulao-cad/SKILL.md): Complete upstream Maiyulao CAD v14.0.0 repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation.
 
 ## Desktop automation
 
@@ -296,7 +296,7 @@
 
 ## Media editing
 
-- [ffmpeg-skill](skills/media/ffmpeg-skill/SKILL.md): Complete upstream ffmpeg-skill repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance.
+- [ffmpeg-skill](skills/media/ffmpeg-skill/SKILL.md): Complete upstream ffmpeg-skill v5.6.8 repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance.
 
 ## OCR and document parsing
 
@@ -304,8 +304,12 @@
 
 ## Recent research
 
-- [last30days](skills/research/last30days/SKILL.md): Complete upstream last30days repository: research skill and engine, Go MCP server with a research tool, setup, and .mcpb packaging.
+- [last30days](skills/research/last30days/SKILL.md): Complete upstream last30days repository: research skill and engine, Go MCP server with research and preflight tools, setup, and .mcpb packaging.
 
 ## Web scraping
 
 - [scrapling](skills/web/scrapling/SKILL.md): Complete upstream Scrapling repository: Python library, CLI, 17-tool MCP server, and the official Scrapling skill.
+
+## Construction project skills
+
+- [claude-code-construction](skills/construction/claude-code-construction/SKILL.md): Complete upstream Construction Skills repository: Claude Code plugin, fourteen project-engineer skills, Python scripts, setup, hooks, evals, and documentation; Claude Code and Python 3.10+ required, MIT.

@@ -21,11 +21,24 @@ This skill is a lightweight pointer to [CursorTouch/Windows-MCP](https://github.
 - [Windows desktop control skill](https://github.com/CursorTouch/Windows-MCP/blob/ac46422f5803fe13d9f20a05f17b20b6f80f4c86/plugins/windows-mcp/skills/windows-desktop-control/SKILL.md), [setup skill](https://github.com/CursorTouch/Windows-MCP/blob/ac46422f5803fe13d9f20a05f17b20b6f80f4c86/plugins/windows-mcp/skills/windows-mcp-setup/SKILL.md), and [troubleshooting skill](https://github.com/CursorTouch/Windows-MCP/blob/ac46422f5803fe13d9f20a05f17b20b6f80f4c86/plugins/windows-mcp/skills/windows-mcp-troubleshooting/SKILL.md).
 - [LICENSE.md](https://github.com/CursorTouch/Windows-MCP/blob/ac46422f5803fe13d9f20a05f17b20b6f80f4c86/LICENSE.md) (MIT).
 
+## Quick start
+
+```json
+{
+  "mcpServers": {
+    "windows-mcp": {
+      "command": "uvx",
+      "args": ["windows-mcp", "serve"]
+    }
+  }
+}
+```
+
 ## Key details and install
 
 - Requires Windows and Python 3.14+ with `uv`; exposes 21 tools for desktop capture, UI tree inspection, mouse and keyboard input, PowerShell, filesystem, registry, process, clipboard, notification, and status operations.
 - **Security boundary:** this server has full system access with no sandbox. Run inside a VM or Windows Sandbox where possible, exclude tools you do not need, and review the upstream security notes before first use.
-- To fetch the pinned snapshot locally into `.upstreams/windows-mcp`, run `node scripts/sync-upstreams.js --only windows-mcp --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only windows-mcp --apply` fetches the pinned snapshot into `.upstreams/windows-mcp`. In consumer projects, use the quick-start configuration above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

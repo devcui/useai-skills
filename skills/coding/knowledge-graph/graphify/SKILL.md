@@ -21,11 +21,20 @@ This skill is a lightweight pointer to [Graphify-Labs/graphify](https://github.c
 - [Plugin skill](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/graphify/skill.md) for packaged plugin instructions.
 - [Package metadata](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/pyproject.toml) and [LICENSE](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/LICENSE) (Apache-2.0).
 
+## Quick start
+
+```bash
+uv tool install graphifyy      # or: pipx install graphifyy
+graphify install               # Claude Code (default)
+# graphify cursor install      # Cursor
+# graphify install --platform codex
+```
+
 ## Key details and install
 
 - Maps a repository, documentation folder, papers folder, or media collection into a queryable graph with generated HTML maps and reports.
 - Follow the upstream skill and README for exact install commands, graph output locations, and MCP flags rather than relying on commands remembered from another version.
-- To fetch the pinned snapshot locally into `.upstreams/graphify`, run `node scripts/sync-upstreams.js --only graphify --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only graphify --apply` fetches the pinned snapshot into `.upstreams/graphify`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

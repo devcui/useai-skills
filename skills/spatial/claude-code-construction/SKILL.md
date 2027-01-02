@@ -21,13 +21,21 @@ This skill is a lightweight pointer to [dleerdefi/claude-code-construction](http
 - [Plugin manifest](https://github.com/dleerdefi/claude-code-construction/blob/88e0edb22be21335beef918e7d04ec0a2202ac83/.claude-plugin/plugin.json) and [Quickstart guide](https://github.com/dleerdefi/claude-code-construction/blob/88e0edb22be21335beef918e7d04ec0a2202ac83/docs/QUICKSTART.md).
 - [LICENSE](https://github.com/dleerdefi/claude-code-construction/blob/88e0edb22be21335beef918e7d04ec0a2202ac83/LICENSE) (MIT).
 
+## Quick start
+
+```text
+/plugin marketplace add dleerdefi/claude-code-construction
+/plugin install construction@construction-skills
+```
+
+Or clone the repository and run `./setup`.
+
 ## Key details and install
 
 - The fourteen skills cover project setup and document classification, drawing-set splitting, spec-manual splitting, schedule extraction, submittal-log generation, bid tabulation and evaluation, code research, subcontract writing, RFI drafting, submittal review, project-engineer review, tag audit and takeoff, and construction guidance. Outputs are draft Excel, Word, PDF, and report files; the engineer retains award, signature, and approval decisions.
-- Install in Claude Code from its marketplace (`/plugin marketplace add dleerdefi/claude-code-construction` then `/plugin install construction@construction-skills`) or clone the repository and run `./setup`.
 - This is a Claude Code plugin with Python scripts, **not** an MCP server. Upstream requires Claude Code with a paid Claude plan or Anthropic API account, Python 3.10+, and Git Bash on Windows (Linux is expected to work but untested upstream).
 - Upstream setup creates an isolated Python environment at `~/.construction-skills/venv`; in configured construction projects, hooks restrict inline Python, writes under `.construction/` outside `.construction/skills/`, and database clients.
-- To fetch the pinned snapshot locally into `.upstreams/claude-code-construction`, run `node scripts/sync-upstreams.js --only claude-code-construction --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only claude-code-construction --apply` fetches the pinned snapshot into `.upstreams/claude-code-construction`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

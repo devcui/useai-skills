@@ -22,10 +22,19 @@ This skill is a lightweight pointer to [PaddlePaddle/PaddleOCR](https://github.c
 - [MCP server README](https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/mcp_server/README.md) for MCP backends and configuration.
 - [LICENSE](https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/LICENSE) (Apache-2.0).
 
+## Quick start
+
+```bash
+pip install -U paddleocr-mcp
+paddleocr_mcp --help
+```
+
+Configure the MCP server with command `paddleocr_mcp` and backend/model environment variables per the upstream [MCP server README](https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/mcp_server/README.md).
+
 ## Key details and install
 
 - Installation and local model downloads are substantial, and some MCP modes require model configuration or a hosted token; verify backend requirements in the upstream MCP README instead of assuming defaults.
-- To fetch the pinned snapshot locally into `.upstreams/paddleocr`, run `node scripts/sync-upstreams.js --only paddleocr --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only paddleocr --apply` fetches the pinned snapshot into `.upstreams/paddleocr`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

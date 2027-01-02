@@ -22,11 +22,24 @@ This skill is a lightweight pointer to [upstash/context7](https://github.com/ups
 - [Find Docs skill](https://github.com/upstash/context7/blob/98a38b71cfd5867f424f9f485d66212d86d90155/skills/find-docs/SKILL.md) for locating relevant documentation pages.
 - [LICENSE](https://github.com/upstash/context7/blob/98a38b71cfd5867f424f9f485d66212d86d90155/LICENSE) (MIT).
 
+## Quick start
+
+```bash
+# 1. Resolve a Context7 library ID (no global install required)
+npx -y ctx7@latest library <name> "<query>"
+
+# 2. Fetch current docs for the resolved ID (leading slash required)
+npx -y ctx7@latest docs <libraryId> "<query>"
+
+# Optional: configure Context7 MCP for your editor
+npx ctx7 setup
+```
+
 ## Key details and install
 
 - Use the MCP or CLI route to resolve a library name and fetch version-specific documentation before writing code against an external API; do not rely on remembered APIs.
 - Follow the upstream README for current setup commands and the remote MCP endpoint. API keys are optional for basic use and raise rate limits when configured.
-- To fetch the pinned snapshot locally into `.upstreams/context7`, run `node scripts/sync-upstreams.js --only context7 --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only context7 --apply` fetches the pinned snapshot into `.upstreams/context7`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

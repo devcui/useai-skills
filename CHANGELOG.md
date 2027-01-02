@@ -3,6 +3,13 @@
 All notable changes to `@devcui/useai-skills` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2027-01-02
+
+### Improved
+
+- Added verified `Quick start` CLI, plugin, and MCP commands directly inside all ten external thin-index `SKILL.md` entries so agents can invoke or install upstream tools without an extra GitHub fetch.
+- Clarified that `scripts/sync-upstreams.js` applies inside the USEAI source repository only, avoiding broken command instructions in consumer projects installed from npm.
+
 ## [3.0.0] - 2027-01-02
 
 ### Breaking Changes

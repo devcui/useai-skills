@@ -21,11 +21,24 @@ This skill is a lightweight pointer to [mvanhorn/last30days-skill](https://githu
 - [MCP server guide](https://github.com/mvanhorn/last30days-skill/blob/9b89f81a79a0669066d2fcb3345424435c377040/mcp/README.md) for the optional Go MCP server exposing `research` and `preflight`.
 - [LICENSE](https://github.com/mvanhorn/last30days-skill/blob/9b89f81a79a0669066d2fcb3345424435c377040/LICENSE) (MIT).
 
+## Quick start
+
+```bash
+npx skills add mvanhorn/last30days-skill -g
+```
+
+Or in Claude Code:
+
+```text
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+```
+
 ## Key details and install
 
 - Synthesizes recent social and web discussions with dates and citations. Optional platform keys improve coverage; browser-cookie access remains opt-in.
 - Python 3.12+ is required for the research engine; MCP users must follow the upstream build and packaging instructions for the Go server.
-- To fetch the pinned snapshot locally into `.upstreams/last30days`, run `node scripts/sync-upstreams.js --only last30days --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only last30days --apply` fetches the pinned snapshot into `.upstreams/last30days`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

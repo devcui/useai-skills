@@ -20,11 +20,31 @@ This skill is a lightweight pointer to [kajisho5/ffmpeg-skill](https://github.co
 - [Upstream ffmpeg-skill guide](https://github.com/kajisho5/ffmpeg-skill/blob/feeee9ae766151b5581763a0d37be8625de762d4/skills/ffmpeg-skill/SKILL.md) for editing workflows and safety rules.
 - [LICENSE](https://github.com/kajisho5/ffmpeg-skill/blob/feeee9ae766151b5581763a0d37be8625de762d4/LICENSE) (MIT, Copyright (c) 2026 kajisho5).
 
+## Quick start
+
+```bash
+npx ffmpeg-skill setup
+```
+
+MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "ffmpeg-skill": {
+      "command": "npx",
+      "args": ["-y", "ffmpeg-skill", "mcp"],
+      "env": { "FFMPEG_SKILL_ROOTS": "<media-dir>" }
+    }
+  }
+}
+```
+
 ## Key details and install
 
 - Ships a Rust CLI and MCP server for cutting, joining, captioning, speech cleanup, vertical reformatting, compression, and verification of edited media.
 - Treat downloaded or untrusted media as hostile input; follow the upstream sandbox and credential-isolation requirements when processing it.
-- To fetch the pinned snapshot locally into `.upstreams/ffmpeg-skill`, run `node scripts/sync-upstreams.js --only ffmpeg-skill --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only ffmpeg-skill --apply` fetches the pinned snapshot into `.upstreams/ffmpeg-skill`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

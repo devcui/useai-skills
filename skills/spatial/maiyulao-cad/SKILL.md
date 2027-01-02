@@ -22,13 +22,33 @@ This skill is a lightweight pointer to [daugf2527/maiyulao-cad](https://github.c
 - [MCP configuration](https://github.com/daugf2527/maiyulao-cad/blob/60e78eaa4d46b808a717ba169669bab25aaa4957/.mcp.json) documenting the `maiyulao-cad mcp` entry point exposing `cad_eval`.
 - [Upstream CHANGELOG](https://github.com/daugf2527/maiyulao-cad/blob/60e78eaa4d46b808a717ba169669bab25aaa4957/CHANGELOG.md) and [LICENSE](https://github.com/daugf2527/maiyulao-cad/blob/60e78eaa4d46b808a717ba169669bab25aaa4957/LICENSE).
 
+## Quick start
+
+```powershell
+# Windows installer
+irm https://raw.githubusercontent.com/daugf2527/maiyulao-cad/main/install.ps1 | iex
+```
+
+MCP configuration (`cad_eval`):
+
+```json
+{
+  "mcpServers": {
+    "maiyulao-cad": {
+      "command": "maiyulao-cad",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
 ## Key details and install
 
 - Native CAD work uses a pure Rust engine without AutoCAD, ODA, or a Python runtime; supported native formats include DWG, DXF, DST, DWS, and DWT.
-- Upstream installer for Windows: `irm https://raw.githubusercontent.com/daugf2527/maiyulao-cad/main/install.ps1 | iex`. Verify installation with the upstream health check before editing drawings.
+- Verify installation with the upstream health check before editing drawings.
 - Version 14.0.0 unifies the `view`, `draw`, `pdf`, and `qa` APIs and makes PDF-to-DWG conversion an explicit `import-pdf` command; review the upstream changelog before upgrading v13 callers.
 - Review `AGPL-3.0-only` obligations before deploying or distributing modified builds or network services built on Maiyulao CAD.
-- To fetch the pinned snapshot locally into `.upstreams/maiyulao-cad`, run `node scripts/sync-upstreams.js --only maiyulao-cad --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only maiyulao-cad --apply` fetches the pinned snapshot into `.upstreams/maiyulao-cad`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

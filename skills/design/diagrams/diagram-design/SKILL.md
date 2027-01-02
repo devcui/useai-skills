@@ -21,11 +21,24 @@ This skill is a lightweight pointer to [Cathrynlavery/diagram-design](https://gi
 - [MCP server script](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/skills/diagram-design/scripts/mcp_server.py) for the local stdio MCP server.
 - [LICENSE](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/LICENSE) (MIT).
 
+## Quick start
+
+```bash
+npx skills add cathrynlavery/diagram-design
+```
+
+Or in Claude Code:
+
+```text
+/plugin marketplace add cathrynlavery/diagram-design
+/plugin install diagram-design@diagram-design
+```
+
 ## Key details and install
 
 - Covers 54 diagram types, visual systems, interactive HTML output, SVG/PNG/PDF export, and validation checks. The MCP server operates on existing diagram HTML rather than generating designs from scratch.
 - Follow the upstream first-run style-guide gate and rendering requirements; the MCP server requires Python 3.9+ and its declared dependencies.
-- To fetch the pinned snapshot locally into `.upstreams/diagram-design`, run `node scripts/sync-upstreams.js --only diagram-design --apply`.
+- Inside the USEAI source repository only, `node scripts/sync-upstreams.js --only diagram-design --apply` fetches the pinned snapshot into `.upstreams/diagram-design`. In consumer projects, use the quick-start commands above or clone the pinned commit directly from upstream.
 
 ## Related skills
 

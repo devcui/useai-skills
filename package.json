@@ -26,6 +26,7 @@
     "generate": "node scripts/ci/generate-llm-txt.js",
     "validate": "node scripts/ci/validate-skills.js",
     "test": "node --test scripts/ci/repository-scripts.test.js scripts/ci/release-scripts.test.js",
+    "sync-upstreams": "node scripts/sync-upstreams.js",
     "prepack": "npm run build"
   },
   "dependencies": {

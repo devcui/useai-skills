@@ -704,3 +704,48 @@ test('a marked upstream suite is one catalog skill and keeps its original files 
   assert.match(index, /\[demo-suite\]\(skills\/coding\/suites\/demo-suite\/SKILL\.md\)/);
   assert.doesNotMatch(index, /nested-upstream/);
 });
+
+test('validateRepository checks THIRD_PARTY_NOTICES.md, personal paths, and skill cross-references', async (t) => {
+  const noticesRoot = await makeRoot(t);
+  await makeValidatedLibrary(noticesRoot);
+  await writeFile(
+    path.join(noticesRoot, 'THIRD_PARTY_NOTICES.md'),
+    '# Notices\n\nGarbled L\u8130VE and [missing](missing-notice.md).\n',
+    'utf8',
+  );
+  const noticeErrors = (await validateRepository(noticesRoot)).errors;
+  assert.ok(noticeErrors.some((error) => error.includes('THIRD_PARTY_NOTICES.md:3: CJK characters are not allowed')));
+  assert.ok(noticeErrors.includes("THIRD_PARTY_NOTICES.md: broken local Markdown link 'missing-notice.md'"));
+
+  const pathRoot = await makeRoot(t);
+  await makeValidatedLibrary(pathRoot);
+  await writeFile(
+    path.join(pathRoot, 'skills/coding/gamma-skill/SOURCE.md'),
+    '# Source\n\nInstalled at D:\\MusicSkill\\.listening-runtime\\bin and C:\\Users\\alice\\tools.\n',
+    'utf8',
+  );
+  const pathErrors = (await validateRepository(pathRoot)).errors;
+  assert.ok(pathErrors.some((error) => error.includes('hardcoded personal local path')));
+
+  const refRoot = await makeRoot(t);
+  await makeValidatedLibrary(refRoot);
+  const readmePath = path.join(refRoot, 'README.md');
+  const readme = await readFile(readmePath, 'utf8');
+  await writeFile(
+    readmePath,
+    `${readme}\n## Choose by task\n\n| Task | Start with | Add |\n| --- | --- | --- |\n| Demo | \`gamma-skill\` | \`ghost-helper\` |\n`,
+    'utf8',
+  );
+  const gammaPath = path.join(refRoot, 'skills/coding/gamma-skill/SKILL.md');
+  const gammaText = await readFile(gammaPath, 'utf8');
+  await writeFile(
+    gammaPath,
+    gammaText.replace('- No other fixtures.', '- `missing-related` for testing.'),
+    'utf8',
+  );
+  await generateIndex(refRoot);
+  await generateDirectoryIndexes(refRoot);
+  const refErrors = (await validateRepository(refRoot)).errors;
+  assert.ok(refErrors.some((error) => error.includes("unknown skill reference 'ghost-helper' in 'Choose by task'")));
+  assert.ok(refErrors.some((error) => error.includes("unknown skill reference 'missing-related' in 'Related skills'")));
+});

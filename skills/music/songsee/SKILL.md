@@ -4,6 +4,7 @@ description: "Use the local songsee CLI to render audio as spectrograms and mult
 metadata:
   author: "USEAI"
   version: "1.0.0"
+  mode: "index"
   license: "Apache-2.0"
   source: "https://github.com/steipete/songsee"
   source_commit: "e2a30f7deb7a7974053c210b9d2323e465af8c25"
@@ -16,19 +17,19 @@ metadata:
 
 ## Install or locate it
 
-The prepared local copy is `D:\MusicSkill\.listening-runtime\bin\songsee.exe`. On another machine install Go and the pinned revision, or use the upstream package manager instructions:
+Install Go and the pinned revision into a dedicated bin directory (or use the upstream package manager instructions):
 
 ```powershell
-$env:GOBIN = "D:\MusicSkill\.listening-runtime\bin"
+$env:GOBIN = "<bin-dir>"
 go install github.com/steipete/songsee/cmd/songsee@e2a30f7deb7a7974053c210b9d2323e465af8c25
 ```
 
-The CLI also needs `ffmpeg` on PATH for formats its built-in decoder does not handle. On this machine FFmpeg is under `D:\FFmpeg\bin`; verify it is available in the agent's PATH before relying on it.
+The CLI also needs `ffmpeg` on `PATH` for formats its built-in decoder does not handle; verify it is available before relying on it.
 
 ## Run it
 
 ```powershell
-$songsee = "D:\MusicSkill\.listening-runtime\bin\songsee.exe"
+$songsee = "<bin-dir>\songsee.exe" # or 'songsee' if on PATH
 & $songsee "track.mp3" -o "out\spectrogram.png" --viz spectrogram --format png
 & $songsee "track.mp3" -o "out\overview.png" --viz spectrogram,mel,chroma,hpss,selfsim,loudness,tempogram,mfcc,flux --format png
 & $songsee "track.mp3" -o "out\prime.png" --viz chroma,loudness --style inferno --format png --start 12.5 --duration 8

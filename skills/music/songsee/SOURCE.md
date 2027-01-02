@@ -10,7 +10,7 @@
 
 ## What was imported
 
-This folder contains original USEAI wrapper guidance only. It does not copy or vendor upstream Go source, binaries, or images. The pinned commit was installed locally with `go install github.com/steipete/songsee/cmd/songsee@e2a30f7deb7a7974053c210b9d2323e465af8c25` into `D:\MusicSkill\.listening-runtime\bin`. Upstream code and its third-party dependencies remain under their own licenses; nothing from the Go build is included in the published skill package.
+This folder contains original USEAI wrapper guidance only. It does not copy or vendor upstream Go source, binaries, or images. The pinned commit can be installed locally with `go install github.com/steipete/songsee/cmd/songsee@e2a30f7deb7a7974053c210b9d2323e465af8c25` into `<bin-dir>`. Upstream code and its third-party dependencies remain under their own licenses; nothing from the Go build is included in the published skill package.
 
 The upstream repository has no `SKILL.md` at this commit; the executable's README and CLI help were the source for this wrapper. Upstream usage: `songsee track.mp3`, `--viz`, `--style`, `-o`, `--format`, `--width`, `--height`, `--window`, `--hop`, `--min-freq`, `--max-freq`, `--start`, and `--duration`.
 

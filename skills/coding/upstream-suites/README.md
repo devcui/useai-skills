@@ -8,8 +8,8 @@ Guides in this directory tree: 1.
 
 ## Upstream suite integration
 
-Source, classify, and index complete upstream skill, script, or MCP repositories under skills/ without rewriting their instructions or scripts.
+Source, classify, and index external upstream skill, script, or MCP repositories under skills/ as lightweight thin indexes with pinned commits.
 
 | Skill | What it covers |
 | --- | --- |
-| [`upstream-suite-integration`](upstream-suite-integration/SKILL.md) | Full-repository clones at a pinned commit, domain classification, entry and provenance records, catalog and collection indexes, licenses, and verification. |
+| [`upstream-suite-integration`](upstream-suite-integration/SKILL.md) | Thin-index onboarding at a pinned commit, standardized metadata, domain placement across six categories, optional local .upstreams/ sync, license checks, and verification. |

@@ -23,13 +23,13 @@ $PYTHON scripts/listen.py "reference.mp3" -o "reference.evidence.json"
 $PYTHON scripts/listen.py "reference.mp3" -o "reference.detailed.json" --window-seconds 2 --melody
 ```
 
-Here `$PYTHON` means the explicit interpreter of that environment, never a bare `python` chosen by PATH. On the current Windows machine the prepared runtime is:
+Here `$PYTHON` means the explicit interpreter of that environment, never a bare `python` chosen by PATH. For example, on Windows:
 
 ```text
-& 'D:\MusicSkill\.listening-runtime\Scripts\python.exe' -B scripts/listen.py "reference.mp3" -o "reference.evidence.json"
+& '<venv>\Scripts\python.exe' -B scripts/listen.py "reference.mp3" -o "reference.evidence.json"
 ```
 
-That local path is an example, not a required install location. On other machines create a fresh Python 3.12 virtual environment and invoke its explicit Python executable.
+Create a fresh Python 3.12 virtual environment on each machine and invoke its explicit Python executable.
 
 Direct decoding was tested with WAV and MP3 only. M4A/AAC/MP4 are not supported by the tested libsndfile binding; convert them externally to WAV first if needed. Other formats are supported only when the installed decoder accepts them.
 

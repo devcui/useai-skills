@@ -1,6 +1,6 @@
 # USEAI Skills
 
-> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon (brand principles, visual foundations, components and patterns, content, data visualization, AI guidance, React and Web Components implementation, migration, contribution, official MCP lookup, and visual review), Adobe Spectrum 2 (visual foundations, composition, component choice, content, React Spectrum 2, Spectrum Web Components Gen 2, and React Aria), Chart.js and Apache ECharts implementation guides, an AntV family routing and G2 5 implementation guide, the engineering rules that carry a change from planning through verification and delivery, including executable quality constraints, module design, CI/CD, observability, migration, launch, and anti-overengineering guidance, official MCP integrations for repository hosting, cloud platforms, databases, payments, observability, collaboration, design work, and React Aria documentation, a game-development collection for engine, discipline, genre, workflow, and Agent Sprite Forge 2D game-art work, a Sculta skill for parametric 3D modeling, a nine-skill music collection for local audio evidence, visual audio charts, listening-proxy analysis, composition decisions, songwriting and production references, audio-to-MIDI transcription, Japanese popular-song techniques, and editable instrumental composition, arrangement, rendering, and mastering, a Windows x64 NCM audio-export skill with a bundled ncmdump CLI, a floor-plan interior-designer skill, eleven complete upstream suites for CAD, construction project engineering, Windows desktop control, OCR, media editing, diagram design, live library documentation, code knowledge graphs, recent research, web scraping, and GitHub workflows, and an upstream-suite integration rule for adding complete repositories under skills/.
+> USEAI is a reusable library of English-language skills for AI agents. It covers interface design and review for enterprise web apps, consumer mobile apps, browser experiences, motion and gesture, IBM Design Language and Carbon, Adobe Spectrum 2 and React Aria, Chart.js, Apache ECharts, and AntV charting, engineering rules and workflows, official MCP integrations, game development (including Agent Sprite Forge), music analysis, composition, production, and transcription, spatial and CAD workflows (Sculta 3D, house-plan interior design, and thin indexes for Maiyulao CAD and Construction Skills), and automation/utility tools (Windows NCM audio export plus thin indexes for Windows-MCP, ffmpeg-skill, PaddleOCR, last30days, and Scrapling).
 
 ## ToB visual skills (enterprise PC Web)
 
@@ -78,7 +78,7 @@
 
 ## Diagram design
 
-- [diagram-design](skills/design/diagrams/diagram-design/SKILL.md): Complete upstream Diagram Design repository: 54 diagram types, brand-grounded visual systems, 12 Python helpers, a local stdio MCP server, HTML, SVG, PNG, or PDF output, and a security-report validation skill.
+- [diagram-design](skills/design/diagrams/diagram-design/SKILL.md): Thin index for Diagram Design: 54 diagram types, brand-grounded visual systems, Python helpers, stdio MCP server, and HTML/SVG/PNG/PDF export.
 
 ## Coding rules
 
@@ -130,23 +130,15 @@
 
 ## Knowledge graphs
 
-- [graphify](skills/coding/knowledge-graph/graphify/SKILL.md): Complete upstream Graphify repository: extraction pipeline, graph queries, HTML maps, reports, Python package, and MCP server instructions.
-
-## GitHub MCP workflows
-
-- [github-mcp-server](skills/coding/github/github-mcp-server/SKILL.md): Complete upstream GitHub MCP Server repository: Go server and 18 bundled workflow skills, with local or remote MCP setup and tool-routing notes.
+- [graphify](skills/coding/knowledge-graph/graphify/SKILL.md): Thin index for Graphify v0.9.139: extraction pipeline, graph queries, HTML maps, reports, Python package, and MCP server instructions.
 
 ## Current library documentation
 
-- [context7](skills/coding/documentation/context7/SKILL.md): Complete upstream Context7 repository: MCP and CLI skills, find-docs workflow, server source, and setup for live documentation lookup.
+- [context7](skills/coding/documentation/context7/SKILL.md): Thin index for Context7: MCP and CLI skills, find-docs workflow, and setup for live documentation lookup.
 
 ## Upstream suite integration
 
-- [upstream-suite-integration](skills/coding/upstream-suites/upstream-suite-integration/SKILL.md): Full-repository clones at a pinned commit, domain classification, entry and provenance records, catalog and collection indexes, licenses, and verification.
-
-## 3D modeling
-
-- [sculta-3d-modeling](skills/3d/sculta-3d-modeling/SKILL.md): Sculta headless parametric 3D modeling: direct CLI and MCP workflows through npx, discovering the installed language reference, strict geometry checks, renders and blueprints, and exports.
+- [upstream-suite-integration](skills/coding/upstream-suites/upstream-suite-integration/SKILL.md): Thin-index onboarding at a pinned commit, standardized metadata, domain placement across six categories, optional local .upstreams/ sync, license checks, and verification.
 
 ## Game routing
 
@@ -269,7 +261,7 @@
 - [generate2dmedia](skills/game-dev/agent-sprite-forge/generate2dmedia/SKILL.md): Media-route layer: checks providers and host tools, generates through a configured API, native host media tool, or signed-in CLI, and records spend and provenance.
 - [codeart2d](skills/game-dev/agent-sprite-forge/codeart2d/SKILL.md): Explicit-request or no-route fallback: code-drawn pixel sprites, SVG props and UI, rigged characters, JS-runtime FX, autotiles, layouts, parallax, and QA sheets.
 
-## Composition studio
+## Music skills
 
 - [music-listening](skills/music/music-listening/SKILL.md): Local, non-generative signal evidence from recordings: estimated tempo, beats, key, major/minor triads, optional monophonic pitch, measured RMS and spectral/timbre descriptors, onset times, stereo and harmonic/percussive behavior, with explicit abstentions and limits.
 - [songsee](skills/music/songsee/SKILL.md): Local Go visualization CLI for spectrogram, mel, chroma, HPSS, self-similarity, loudness, tempogram, MFCC, and spectral-flux images; charts require a vision channel and never replace listening or quality judgment.
@@ -279,37 +271,20 @@
 - [music-composition](skills/music/music-composition/SKILL.md): Composition decisions and craft across genres: harmony, melody, counterpoint, rhythm, form, orchestration, genre conventions, diagnosis, revision, and reference research.
 - [vocaler-music-skills](skills/music/vocaler-music-skills/SKILL.md): Indexed Vocaler guides for lyrics, rhyme, hooks, melody, song form, prompts, instrument selection, arrangement, mixing feedback, theory, metadata, and release work.
 - [audio-to-midi](skills/music/audio-to-midi/SKILL.md): Audio-to-MIDI and MusicXML transcription with Basic Pitch or a piano model, optional Demucs stem separation, and tempo, key, chord, dynamics, and instrument estimates.
-- [japanese-composition-skills](skills/music/japanese-composition-skills/SKILL.md): Japanese popular-song techniques: melody development, harmonization, 118 progressions, 50 modulation methods, A-melo/B-melo/sabi forms, band arrangement, mixing, vocal production, and jazz ad-lib.
+- [japanese-composition-skills](skills/music/japanese-composition-skills/SKILL.md): Pointer-only index to Japanese popular-song techniques (melody, harmonization, 118 progressions, 50 modulations, forms, arrangement, mixing, vocals, jazz ad-lib); no upstream files bundled.
+
+## Spatial and CAD skills
+
+- [sculta-3d-modeling](skills/spatial/sculta-3d-modeling/SKILL.md): Sculta headless parametric 3D modeling: direct CLI and MCP workflows through npx, discovering the installed language reference, strict geometry checks, renders and blueprints, and exports.
+- [maiyulao-cad](skills/spatial/maiyulao-cad/SKILL.md): Thin index for Maiyulao CAD v14.0.0: pure Rust native DWG/DXF/DST/DWS/DWT CLI and cad_eval MCP tool (AGPL-3.0-only, not bundled).
+- [claude-code-construction](skills/spatial/claude-code-construction/SKILL.md): Thin index for Construction Skills v0.6.2: Claude Code plugin and 14 project-engineer skills for drawings, specs, schedules, submittals, bids, RFIs, and takeoffs (MIT, not bundled).
+- [house-plan-designer](skills/spatial/house-plan-designer/SKILL.md): Floor-plan images, CAD screenshots, vector PDFs, and DXF sets to a single-file offline HTML interior designer: recognition routes, HouseSpec authoring, reconciliation, furnishing, MEP, QA, and delivery.
 
 ## Tools
 
+- [windows-mcp](skills/tools/windows-mcp/SKILL.md): Thin index for Windows-MCP: Python MCP server with 21 desktop-control, UI, PowerShell, file, registry, process, and clipboard tools (MIT, not bundled).
+- [ffmpeg-skill](skills/tools/ffmpeg-skill/SKILL.md): Thin index for ffmpeg-skill v5.6.8: Rust CLI and MCP server for cutting, joining, captioning, resizing, compressing, and verifying media (MIT, not bundled).
+- [paddleocr](skills/tools/paddleocr/SKILL.md): Thin index for PaddleOCR: document-parsing and text-recognition skills, local models, and MCP server setup (Apache-2.0, not bundled).
+- [last30days](skills/tools/last30days/SKILL.md): Thin index for last30days: recent social and web research engine and Go MCP server with research and preflight tools (MIT, not bundled).
+- [scrapling](skills/tools/scrapling/SKILL.md): Thin index for Scrapling: Python library, CLI, stealth browsers, adaptive selectors, and 17-tool MCP server (BSD-3-Clause, not bundled).
 - [ncm-to-mp3](skills/tools/ncm-to-mp3/SKILL.md): Windows x64 NCM audio export with the bundled ncmdump 2.0.0 CLI: original MP3 or FLAC output, single-file and batch workflows, source safety, and per-file failure verification.
-- [house-plan-designer](skills/tools/house-plan-designer/SKILL.md): Floor-plan images, CAD screenshots, vector PDFs, and DXF sets to a single-file offline HTML interior designer: recognition routes, HouseSpec authoring, reconciliation, furnishing, MEP, QA, and delivery.
-
-## CAD and drawings
-
-- [maiyulao-cad](skills/cad/maiyulao-cad/SKILL.md): Complete upstream Maiyulao CAD v14.0.0 repository: pure Rust CAD engine, CLI, MCP server, installer, quantity-takeoff workflow, and full documentation.
-
-## Desktop automation
-
-- [windows-mcp](skills/desktop/windows-mcp/SKILL.md): Complete upstream Windows-MCP repository: Python MCP server with 21 tools, plugin setup, and desktop-control, setup, and troubleshooting skills.
-
-## Media editing
-
-- [ffmpeg-skill](skills/media/ffmpeg-skill/SKILL.md): Complete upstream ffmpeg-skill v5.6.8 repository: Rust CLI and MCP server, setup command, FFmpeg workflows, and safety guidance.
-
-## OCR and document parsing
-
-- [paddleocr](skills/ocr/paddleocr/SKILL.md): Complete upstream PaddleOCR repository: document-parsing and text-recognition skills, local models, MCP server source, and integration guides.
-
-## Recent research
-
-- [last30days](skills/research/last30days/SKILL.md): Complete upstream last30days repository: research skill and engine, Go MCP server with research and preflight tools, setup, and .mcpb packaging.
-
-## Web scraping
-
-- [scrapling](skills/web/scrapling/SKILL.md): Complete upstream Scrapling repository: Python library, CLI, 17-tool MCP server, and the official Scrapling skill.
-
-## Construction project skills
-
-- [claude-code-construction](skills/construction/claude-code-construction/SKILL.md): Complete upstream Construction Skills repository: Claude Code plugin, fourteen project-engineer skills, Python scripts, setup, hooks, evals, and documentation; Claude Code and Python 3.10+ required, MIT.

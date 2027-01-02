@@ -4,6 +4,7 @@ description: "Use the locally installed hear-music CLI to inspect audio metadata
 metadata:
   author: "USEAI"
   version: "0.2.0"
+  mode: "index"
   license: "Nekyia Labs Source-Available License (non-commercial); see LICENSE"
   source: "https://github.com/nekyialabs/hear-music"
   source_commit: "413f77c5fb462287df6861988b8e1219b06605c0"
@@ -13,18 +14,18 @@ metadata:
 
 New USEAI wrapper guidance for Nekyia Labs' local audio-analysis CLI. The upstream English skill exists; this folder records the tested Windows installation and safety boundaries. The upstream LICENSE is copied beside this file: personal, educational, and non-commercial use is allowed; commercial use without a separate license is prohibited.
 
-## Run on this machine
+## Run locally
 
-Installed package version `0.2.0`; executable `D:\MusicSkill\.listening-runtime\Scripts\hear-music.exe`. The directory may not be on PATH, so call it explicitly or use the module:
+Tested package version `0.2.0`; invoke the executable from your isolated virtual environment (for example `<venv>/Scripts/hear-music.exe` on Windows or `<venv>/bin/hear-music` on Linux/macOS):
 
 ```powershell
-$hm = "D:\MusicSkill\.listening-runtime\Scripts\hear-music.exe"
+$hm = "<venv>\Scripts\hear-music.exe"
 & $hm info "song.mp3"
-& $hm analyze "song.mp3" --out-dir "D:\MusicAnalysis\song-hear"
-& $hm visualize "song.mp3" --out "D:\MusicAnalysis\song-hear\visual.png"
+& $hm analyze "song.mp3" --out-dir "<analysis-dir>\song-hear"
+& $hm visualize "song.mp3" --out "<analysis-dir>\song-hear\visual.png"
 ```
 
-`doctor` may report `ok:false` only because its launcher is not on PATH even when direct invocation works; use the explicit executable. FFmpeg and ffprobe are available under `D:\FFmpeg\bin` in the tested environment.
+`doctor` may report `ok:false` only because its launcher is not on PATH even when direct invocation works; use the explicit executable. Ensure `ffmpeg` and `ffprobe` are available on `PATH`.
 
 Commands: `info` reads metadata/streams; `analyze` writes normalized WAV, spectrogram PNG, rough MIDI, and `analysis.json`; `visualize` writes waveform/mel/chroma PNGs; `spectrogram` uses FFmpeg; `midi-json` turns a MIDI file into events. Use a new output directory and never point it at source code or an input folder.
 

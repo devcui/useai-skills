@@ -19,9 +19,13 @@ import {
 
 export const MAX_DESCRIPTION_LENGTH = 500;
 const CJK_PATTERN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const PERSONAL_PATH_PATTERN = /\b(?:[A-Z]:\\Users\\[^\\\s]+|[D-Z]:\\(?:MusicSkill|MusicAnalysis|FFmpeg|Projects|Dev|Work)\b)/i;
+const HYPHENATED_SKILL_REF_PATTERN = /`([a-z][a-z0-9]*-[a-z0-9-]+)`/g;
+const IGNORED_SKILL_REFS = new Set(['no-route']);
 const UNSAFE_LINK_CHARACTER_PATTERN = /[\p{Cc}]/u;
 const CHECKED_SUFFIXES = new Set(['.md', '.txt', '.svg', '.json']);
 const REQUIRED_DOCUMENTS = [README_FILE, 'AGENTS.md', 'CONTRIBUTING.md', 'LICENSE', INDEX_FILE];
+const OPTIONAL_CHECKED_DOCUMENTS = ['THIRD_PARTY_NOTICES.md'];
 const MARKDOWN_ENGINE = new MarkdownIt('commonmark').enable('table');
 
 /**
@@ -69,6 +73,111 @@ function checkNoCjk(displayPath, text, errors) {
   const match = CJK_PATTERN.exec(text);
   if (match && match.index !== undefined) {
     errors.push(`${displayPath}:${lineAt(text, match.index)}: CJK characters are not allowed in the English library`);
+  }
+}
+
+/**
+ * @param {string} displayPath
+ * @param {string} text
+ * @param {string[]} errors
+ */
+function checkNoPersonalPaths(displayPath, text, errors) {
+  const match = PERSONAL_PATH_PATTERN.exec(text);
+  if (match && match.index !== undefined) {
+    errors.push(`${displayPath}:${lineAt(text, match.index)}: hardcoded personal local path '${match[0]}' is not allowed`);
+  }
+}
+
+/**
+ * Check whether a backticked kebab-case token in a skill-reference context
+ * should resolve to a catalog skill name.
+ * @param {string} ref
+ * @returns {boolean}
+ */
+function isCheckableSkillRef(ref) {
+  if (IGNORED_SKILL_REFS.has(ref)) return false;
+  if (ref.startsWith('useai-')) return false;
+  return true;
+}
+
+/**
+ * Extract the text of a top-level Markdown H2 section (from `## <heading>` to
+ * the next top-level `## ` heading or end of file), ignoring headings inside
+ * fenced code blocks.
+ * @param {string} text
+ * @param {string} heading
+ * @returns {{ body: string, startLine: number } | null}
+ */
+function extractH2Section(text, heading) {
+  const tokens = MARKDOWN_ENGINE.parse(text, {});
+  const lines = text.split(/\r?\n/);
+  let startLine = null;
+  let endLine = lines.length;
+  for (let index = 0; index < tokens.length - 1; index += 1) {
+    const token = tokens[index];
+    const inline = tokens[index + 1];
+    if (token.type !== 'heading_open' || token.level !== 0 || token.tag !== 'h2' || inline.type !== 'inline') continue;
+    const title = inline.content.trim();
+    if (startLine === null && title === heading) {
+      startLine = token.map ? token.map[1] : 0;
+    } else if (startLine !== null) {
+      endLine = token.map ? token.map[0] : lines.length;
+      break;
+    }
+  }
+  if (startLine === null) return null;
+  return { body: lines.slice(startLine, endLine).join('\n'), startLine: startLine + 1 };
+}
+
+/**
+ * Validate backticked skill references inside README's "Choose by task" table
+ * and every skill's "## Related skills" section.
+ * @param {string} root
+ * @param {import('./generate-llm-txt.js').IndexSource} source
+ * @param {string[]} errors
+ */
+async function validateSkillReferences(root, source, errors) {
+  const skillNames = new Set(source.skills.map((skill) => skill.name));
+
+  // 1. README.md "Choose by task" table (columns 2 and 3)
+  const readmeText = await readCheckedFile(path.join(root, README_FILE), README_FILE, errors);
+  if (readmeText !== null) {
+    const section = extractH2Section(readmeText, 'Choose by task');
+    if (section !== null) {
+      const sectionLines = section.body.split(/\r?\n/);
+      for (let i = 0; i < sectionLines.length; i += 1) {
+        const line = sectionLines[i];
+        if (!line.startsWith('|') || /^\|[\s:-]+\|/.test(line) || line.startsWith('| Task')) continue;
+        const cells = line.split('|').slice(1, -1);
+        for (const cell of cells.slice(1)) {
+          for (const match of cell.matchAll(HYPHENATED_SKILL_REF_PATTERN)) {
+            const ref = match[1];
+            if (!isCheckableSkillRef(ref)) continue;
+            if (!skillNames.has(ref)) {
+              errors.push(`${README_FILE}:${section.startLine + i}: unknown skill reference '${ref}' in 'Choose by task'`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Each skill's "## Related skills" section
+  for (const skill of source.skills) {
+    const text = await readCheckedFile(path.resolve(root, skill.relativePath), skill.relativePath, errors);
+    if (text === null) continue;
+    const section = extractH2Section(text, 'Related skills');
+    if (section === null) continue;
+    const sectionLines = section.body.split(/\r?\n/);
+    for (let i = 0; i < sectionLines.length; i += 1) {
+      for (const match of sectionLines[i].matchAll(HYPHENATED_SKILL_REF_PATTERN)) {
+        const ref = match[1];
+        if (!isCheckableSkillRef(ref)) continue;
+        if (!skillNames.has(ref)) {
+          errors.push(`${skill.relativePath}:${section.startLine + i}: unknown skill reference '${ref}' in 'Related skills'`);
+        }
+      }
+    }
   }
 }
 
@@ -202,7 +311,10 @@ async function validateSkillTree(root, source, errors) {
     if (isRawUpstreamFile(displayPath)) continue;
     if (!CHECKED_SUFFIXES.has(path.extname(filePath).toLowerCase())) continue;
     const text = await readCheckedFile(filePath, displayPath, errors);
-    if (text !== null) checkNoCjk(displayPath, text, errors);
+    if (text !== null) {
+      checkNoCjk(displayPath, text, errors);
+      checkNoPersonalPaths(displayPath, text, errors);
+    }
   }
 }
 
@@ -247,6 +359,7 @@ async function validateLocalLinks(root, source, errors) {
     path.join(root, 'AGENTS.md'),
     path.join(root, 'CONTRIBUTING.md'),
     path.join(root, INDEX_FILE),
+    ...OPTIONAL_CHECKED_DOCUMENTS.map((name) => path.join(root, name)),
     ...(await walkFiles(source.skillsPath)).filter(
       (filePath) => path.extname(filePath).toLowerCase() === '.md' && !isRawUpstreamFile(toDisplayPath(root, filePath)),
     ),
@@ -361,7 +474,7 @@ export async function validateRepository(root) {
     if (documentStats === null || !documentStats.isFile()) errors.push(`missing required document: ${documentName}`);
     else if (documentStats.size === 0) errors.push(`required document is empty: ${documentName}`);
   }
-  for (const documentName of [README_FILE, 'AGENTS.md', 'CONTRIBUTING.md', INDEX_FILE]) {
+  for (const documentName of [README_FILE, 'AGENTS.md', 'CONTRIBUTING.md', INDEX_FILE, ...OPTIONAL_CHECKED_DOCUMENTS]) {
     const documentPath = path.join(root, documentName);
     let documentStats = null;
     try {
@@ -371,12 +484,16 @@ export async function validateRepository(root) {
     }
     if (documentStats !== null && documentStats.isFile()) {
       const text = await readCheckedFile(documentPath, documentName, errors);
-      if (text !== null) checkNoCjk(documentName, text, errors);
+      if (text !== null) {
+        checkNoCjk(documentName, text, errors);
+        if (documentName !== INDEX_FILE) checkNoPersonalPaths(documentName, text, errors);
+      }
     }
   }
 
   await validateSkillTree(root, source, errors);
   await validateDirectoryIndexes(root, source, errors);
+  await validateSkillReferences(root, source, errors);
   const checkedLinks = await validateLocalLinks(root, source, errors);
 
   let currentIndex = null;

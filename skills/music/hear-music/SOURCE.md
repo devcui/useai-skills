@@ -10,7 +10,7 @@
 
 ## Local installation and verification
 
-Downloaded the main-branch source archive from GitHub codeload, installed it with `D:\MusicSkill\.listening-runtime\Scripts\python.exe -m pip install <extracted source>` into the local listening runtime. The installed executable is `Scripts\hear-music.exe`. A synthetic 2-second 440 Hz WAV was analyzed with `analyze --out-dir <temp>`: exit 0 and outputs `analysis.json`, `normalized.wav`, `spectrogram.png`, and `transcription.mid` were produced. This validates local execution, not transcription accuracy. The example also exposed the key estimator calling a pure sine A minor; guidance tells users to ignore such out-of-domain results.
+Downloaded the main-branch source archive from GitHub codeload and installed it with `<venv>/Scripts/python.exe -m pip install <extracted source>` into an isolated local listening runtime. The installed executable is `Scripts\hear-music.exe` (or `bin/hear-music` on POSIX). A synthetic 2-second 440 Hz WAV was analyzed with `analyze --out-dir <temp>`: exit 0 and outputs `analysis.json`, `normalized.wav`, `spectrogram.png`, and `transcription.mid` were produced. This validates local execution, not transcription accuracy. The example also exposed the key estimator calling a pure sine A minor; guidance tells users to ignore such out-of-domain results.
 
 Optional `visualize` needs matplotlib/librosa; those were already present in the runtime after local package install. Check `hear-music doctor`; direct executable invocation works even if the CLI reports the launcher is not on PATH.
 

@@ -1,23 +1,34 @@
 ---
 name: graphify
-description: "Use the complete bundled Graphify suite to turn code, documents, papers, images, and videos into a queryable knowledge graph with HTML maps, reports, and MCP access."
+description: "Use this thin index for the external Graphify suite to turn code, documents, papers, images, and videos into a queryable knowledge graph with HTML maps, reports, and MCP access."
 metadata:
-  author: "devcui"
-  version: "1.0.0"
+  author: "Graphify-Labs"
+  version: "0.9.139"
+  mode: "index"
+  source: "https://github.com/Graphify-Labs/graphify"
+  source_commit: "ceb04c798b4043608bfa890b1eb2483cd0abc16f"
+  license: "Apache-2.0"
 ---
 
-# Graphify complete upstream suite
+# Graphify (external index)
 
-This directory is a complete upstream Graphify v0.9.139 repository at commit `ceb04c798b4043608bfa890b1eb2483cd0abc16f`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
+This skill is a lightweight pointer to [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) v0.9.139 at commit `ceb04c798b4043608bfa890b1eb2483cd0abc16f` (star snapshot: 166,896 on 2026-12-30). Upstream files are **not** bundled in this repository or npm package.
 
-Start with the upstream [Graphify skill](skills/graphify/SKILL.md) for the workflow, the upstream [plugin skill](graphify/skill.md), and the upstream [README](README.md) for installation, CLI usage, and optional MCP setup. The bundled Python package metadata is in [pyproject.toml](pyproject.toml).
+## Upstream references
 
-- Use it to map a repository, documentation folder, papers folder, or media collection into a graph and generated reports.
-- Follow the upstream skill and README for the exact install command, the graph output location, and MCP flags; do not rely on commands remembered from another version.
-- License: Apache-2.0. See [LICENSE](LICENSE).
+- [Upstream README](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md) for installation, CLI usage, and optional MCP setup.
+- [Graphify skill](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/skills/graphify/SKILL.md) for the knowledge-graph workflow.
+- [Plugin skill](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/graphify/skill.md) for packaged plugin instructions.
+- [Package metadata](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/pyproject.toml) and [LICENSE](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/LICENSE) (Apache-2.0).
+
+## Key details and install
+
+- Maps a repository, documentation folder, papers folder, or media collection into a queryable graph with generated HTML maps and reports.
+- Follow the upstream skill and README for exact install commands, graph output locations, and MCP flags rather than relying on commands remembered from another version.
+- To fetch the pinned snapshot locally into `.upstreams/graphify`, run `node scripts/sync-upstreams.js --only graphify --apply`.
 
 ## Related skills
 
-- `github-mcp-server` for repository issues, pull requests, and GitHub workflows.
+- `github-mcp` for repository issues, pull requests, and GitHub workflows.
 - `context7` for current third-party library documentation.
 - `codebase-design` for repository architecture and change planning.

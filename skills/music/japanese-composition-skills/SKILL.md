@@ -1,49 +1,42 @@
 ---
 name: japanese-composition-skills
-description: "Use the English-only adaptation of Japanese music-production references for J-pop melody, harmonization, 118 chord progressions, 50 modulation techniques, A-melo, B-melo, and sabi form, band arrangement, mixing, vocal production, or jazz ad lib; load only the guide matching the task."
+description: "Use this pointer-only index for the external Japanese Composition Skills collection covering J-pop melody, harmonization, 118 chord progressions, 50 modulation techniques, A-melo, B-melo, and sabi form, band arrangement, mixing, vocal production, and jazz ad lib."
 metadata:
   author: "terry"
   version: "0.0.0+snapshot.fe52df3"
-  license: "No license declared upstream; upstream README states personal study only"
+  mode: "index"
+  license: "No license declared upstream; personal study only (pointer only, no upstream files bundled)"
   source: "https://github.com/jtydhr88/japanese-composition-skills"
   source_commit: "fe52df3f31625e911b654060130433f43b620b76"
 ---
 
-# Japanese Composition Skills
+# Japanese Composition Skills (pointer-only index)
 
-A single USEAI entry skill wrapping eleven English translations of Japanese music-production techniques. The techniques were compiled upstream from nine books on composition, arrangement, melody, chords, modulation, mixing, vocals, and jazz improvisation. Each guide is stored at `references/upstream/skills/<guide>/GUIDE.md`; companion tables and reference files remain beside it.
+This skill is a **pointer-only** index referencing [jtydhr88/japanese-composition-skills](https://github.com/jtydhr88/japanese-composition-skills) at commit `fe52df3f31625e911b654060130433f43b620b76`.
 
 ## Usage rights
 
-The upstream repository declares no license and its README says the material is for personal study, based on copyrighted books. This copy records a repository-owner-directed import and is not evidence that the upstream author or book authors granted redistribution or commercial-use permission. Verify permission before redistributing or using this material commercially; remove this folder if permission cannot be obtained.
+The upstream repository declares no license, and its README states the material is distilled from nine copyrighted Japanese music-production books for personal study only. Because `@devcui/useai-skills` is a public repository and npm package, **no upstream files, translations, or excerpts are bundled or redistributed here**. Consult the upstream repository directly for personal study, and support the original publications.
 
-## How to use this skill
+## Upstream guide index
 
-1. Read only the guides needed for the task. Load a companion reference file when a guide points to it.
-2. Treat the material as concrete technique options, not universal rules. Adapt songs, chord examples, and parameters to the user's brief instead of copying book examples.
-3. For melody and harmony, state the key, chord scale, target tones, phrase shape, and why the technique fits the requested mood.
-4. Check translated parameter values against the original recording or current software before applying them as production instructions.
-
-## Guide index
-
-| Guide | Use for |
+| Guide | Topic (upstream link) |
 | --- | --- |
-| [jp-composition-basics](references/upstream/skills/jp-composition-basics/GUIDE.md) | Full songwriting workflow from drums and chords to bass and melody, basic theory, rhythm patterns, and section design. |
-| [jp-melody-writing](references/upstream/skills/jp-melody-writing/GUIDE.md) | Pitch-motion dynamics, duration and rhythm, modes and pentatonic scales, motive development, phrase construction, and climax design. |
-| [jp-chord-selection](references/upstream/skills/jp-chord-selection/GUIDE.md) | Harmonizing a melody from key detection through diatonic chords, cadences, non-chord tones, and seventh-chord upgrades. |
-| [jp-harmony-advanced](references/upstream/skills/jp-harmony-advanced/GUIDE.md) | Slash chords, secondary dominants, two-five chains, tritone substitutions, subdominant minor, tensions, and cliché lines. |
-| [jp-chord-progressions](references/upstream/skills/jp-chord-progressions/GUIDE.md) | A lookup collection of 118 staple progressions with Roman numerals, moods, and use cases. |
-| [jp-modulation](references/upstream/skills/jp-modulation/GUIDE.md) | Fifty modulation techniques including dominant cushions, tritone substitution, two-five chains, diminished and augmented approaches, and parallel shifts. |
-| [jp-song-structure](references/upstream/skills/jp-song-structure/GUIDE.md) | Japanese forms built from A-melo, B-melo, and sabi, including section contrast, hooks, intro design, and climaxes. |
-| [jp-arrangement](references/upstream/skills/jp-arrangement/GUIDE.md) | Per-instrument MIDI programming, groove, band sound, four-on-the-floor production, Trap beatmaking, and frequency layering. |
-| [jp-mixing](references/upstream/skills/jp-mixing/GUIDE.md) | Low-end strategy, saturation, sidechain behavior, vocal effects, and sound-recreation parameters across genres and classic records. |
-| [jp-jazz-adlib](references/upstream/skills/jp-jazz-adlib/GUIDE.md) | Contour-first jazz improvisation: drawing melodic lines, leaps, approach notes, scale choice, and solo storytelling. |
-| [jp-vocal-lyrics-production](references/upstream/skills/jp-vocal-lyrics-production/GUIDE.md) | Japanese lyric-to-melody fit, vocal recording, direction, tuning, harmony vocals, demo production, and studio workflow. |
-
-## Limits
-
-The upstream translations are snapshots and sometimes keep Japanese terms alongside English explanations. This USEAI copy removes non-English script and records those edits in `SOURCE.md`. Translated numeric mixing values and song examples have not been independently checked against the source books. The repository has not supplied a license or permission statement.
+| [jp-composition-basics](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-composition-basics) | Full songwriting workflow from drums and chords to bass and melody, basic theory, rhythm patterns, and section design. |
+| [jp-melody-writing](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-melody-writing) | Pitch-motion dynamics, duration and rhythm, modes and pentatonic scales, motive development, phrase construction, and climax design. |
+| [jp-chord-selection](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-chord-selection) | Harmonizing a melody from key detection through diatonic chords, cadences, non-chord tones, and seventh-chord upgrades. |
+| [jp-harmony-advanced](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-harmony-advanced) | Slash chords, secondary dominants, two-five chains, tritone substitutions, subdominant minor, tensions, and cliche lines. |
+| [jp-chord-progressions](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-chord-progressions) | A lookup collection of 118 staple progressions with Roman numerals, moods, and use cases. |
+| [jp-modulation](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-modulation) | Fifty modulation techniques including dominant cushions, tritone substitution, two-five chains, diminished and augmented approaches, and parallel shifts. |
+| [jp-song-structure](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-song-structure) | Japanese forms built from A-melo, B-melo, and sabi, including section contrast, hooks, intro design, and climaxes. |
+| [jp-arrangement](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-arrangement) | Per-instrument MIDI programming, groove, band sound, four-on-the-floor production, Trap beatmaking, and frequency layering. |
+| [jp-mixing](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-mixing) | Low-end strategy, saturation, sidechain behavior, vocal effects, and sound-recreation parameters across genres and classic records. |
+| [jp-jazz-adlib](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-jazz-adlib) | Contour-first jazz improvisation: drawing melodic lines, leaps, approach notes, scale choice, and solo storytelling. |
+| [jp-vocal-lyrics-production](https://github.com/jtydhr88/japanese-composition-skills/tree/fe52df3f31625e911b654060130433f43b620b76/plugins/japanese-composition/skills/jp-vocal-lyrics-production) | Japanese lyric-to-melody fit, vocal recording, direction, tuning, harmony vocals, demo production, and studio workflow. |
 
 ## Related skills
 
-Use `composition-studio` to write and render the resulting notes, `music-composition` for broader theory and genre reasoning, `vocaler-music-skills` for lyric and production workflows, and `audio-to-midi` when analyzing a reference recording.
+- `music-composition` for openly licensed (CC BY 4.0 / MIT) composition decisions, harmony, melody, form, and orchestration.
+- `composition-studio` for writing, rendering, mixing, and mastering original instrumental music.
+- `vocaler-music-skills` for MIT-licensed songwriting, lyric, arrangement, and release guides.
+- `music-listening` for local signal evidence from recordings.

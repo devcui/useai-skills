@@ -4,6 +4,7 @@ node_modules
 # output
 out
 dist
+.upstreams
 *.tgz
 
 # code coverage
@@ -51,8 +52,3 @@ bin/_chunks/
 bin/cli-wrapper.mjs
 bin/cli.d.mts
 .cli-preview-out/
-
-# Complete upstream skill suites are bundled as-is under skills/; keep their
-# files visible to Git even when a root ignore pattern matches an upstream
-# directory or file name.
-!skills/**

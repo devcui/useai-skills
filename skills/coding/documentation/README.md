@@ -8,8 +8,8 @@ Guides in this directory tree: 1.
 
 ## Current library documentation
 
-Retrieve current library, framework, and API documentation and code examples through Context7 MCP or CLI with the complete Context7 suite.
+Retrieve current library, framework, and API documentation and code examples through Context7 MCP or CLI via this thin index.
 
 | Skill | What it covers |
 | --- | --- |
-| [`context7`](context7/SKILL.md) | Complete upstream Context7 repository: MCP and CLI skills, find-docs workflow, server source, and setup for live documentation lookup. |
+| [`context7`](context7/SKILL.md) | Thin index for Context7: MCP and CLI skills, find-docs workflow, and setup for live documentation lookup. |

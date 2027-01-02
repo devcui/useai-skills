@@ -3,6 +3,25 @@
 All notable changes to `@devcui/useai-skills` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2027-01-02
+
+### Breaking Changes
+
+- Consolidated thirteen top-level categories into six packaged hubs: `useai-coding`, `useai-design`, `useai-game-dev`, `useai-music`, `useai-spatial`, and `useai-tools` (replacing standalone `useai-3d`, `useai-cad`, `useai-construction`, `useai-desktop`, `useai-media`, `useai-ocr`, `useai-research`, and `useai-web`).
+- Converted the bundled upstream tool repositories (`maiyulao-cad`, `claude-code-construction`, `context7`, `graphify`, `diagram-design`, `windows-mcp`, `ffmpeg-skill`, `paddleocr`, `last30days`, and `scrapling`) into lightweight thin-index `SKILL.md` entries with pinned GitHub URLs and standardized metadata, removing raw upstream source trees (including `AGPL-3.0-only` source code) from the repository and npm package (~92% size reduction).
+- Merged `github-mcp-server` into `skills/coding/integrations/github-mcp/`.
+- Converted `japanese-composition-skills` to a pointer-only index and removed bundled unlicensed reference text from the public package.
+
+### Added
+
+- Added `scripts/sync-upstreams.js` (`npm run sync-upstreams`) to list or optionally fetch pinned upstream snapshots into gitignored `.upstreams/`.
+- Added `skills/coding/integrations/carbon-mcp/SOURCE.md` and standardized `mode`, `source`, `source_commit`, and `license` frontmatter metadata across indexed skills.
+- Strengthened `scripts/ci/validate-skills.js` (with unit tests) to validate `THIRD_PARTY_NOTICES.md` for CJK/mojibake and broken links, reject hardcoded personal local paths, and validate backticked skill references in `README.md` (`Choose by task`) and `## Related skills`.
+
+### Fixed
+
+- Removed the nonexistent `markitdown-document-conversion` reference in `README.md`, fixed the stale `music-production` reference in `ncm-to-mp3`, fixed `LÖVE` mojibake in `THIRD_PARTY_NOTICES.md`, fixed the `README.md` heading hierarchy (top-level sections for Design, Coding, Music, Spatial and CAD, and Tools), corrected the integration skill count in `README.md`, and removed hardcoded personal drive paths from music skills and notices.
+
 ## [2.2.0] - 2026-12-31
 
 ### Added

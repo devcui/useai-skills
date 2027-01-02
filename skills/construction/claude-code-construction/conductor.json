@@ -1,6 +1,0 @@
-{
-  "scripts": {
-    "setup": "setup",
-    "teardown": "dev/unlink"
-  }
-}

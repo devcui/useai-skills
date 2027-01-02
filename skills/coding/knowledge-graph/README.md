@@ -8,8 +8,8 @@ Guides in this directory tree: 1.
 
 ## Knowledge graphs
 
-Turn code, documentation, papers, images, and videos into a queryable knowledge graph with HTML maps, reports, graph queries, and MCP access through the complete Graphify suite.
+Turn code, documentation, papers, images, and videos into a queryable knowledge graph with HTML maps, reports, graph queries, and MCP access through the external Graphify repository.
 
 | Skill | What it covers |
 | --- | --- |
-| [`graphify`](graphify/SKILL.md) | Complete upstream Graphify repository: extraction pipeline, graph queries, HTML maps, reports, Python package, and MCP server instructions. |
+| [`graphify`](graphify/SKILL.md) | Thin index for Graphify v0.9.139: extraction pipeline, graph queries, HTML maps, reports, Python package, and MCP server instructions. |

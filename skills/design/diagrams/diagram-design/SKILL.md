@@ -1,20 +1,31 @@
 ---
 name: diagram-design
-description: "Use the complete bundled Diagram Design suite for HTML, SVG, PNG, and PDF diagrams, including brand-grounded visual systems, 54 diagram types, and its bundled MCP server."
+description: "Use this thin index for the external Diagram Design suite covering HTML, SVG, PNG, and PDF diagrams, brand-grounded visual systems, 54 diagram types, and its stdio MCP server."
 metadata:
-  author: "devcui"
-  version: "1.0.0"
+  author: "Cathrynlavery"
+  version: "0.0.0+snapshot.faa9d4f"
+  mode: "index"
+  source: "https://github.com/Cathrynlavery/diagram-design"
+  source_commit: "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f"
+  license: "MIT"
 ---
 
-# Diagram Design complete upstream suite
+# Diagram Design (external index)
 
-This directory is a complete upstream Diagram Design repository at commit `faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f`, not a rewritten guide. All upstream files keep their original contents; the only local additions are this root entry file and [UPSTREAM.md](UPSTREAM.md).
+This skill is a lightweight pointer to [Cathrynlavery/diagram-design](https://github.com/Cathrynlavery/diagram-design) at commit `faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f` (star snapshot: 84,836 on 2026-12-30). Upstream files are **not** bundled in this repository or npm package.
 
-Start with the upstream [Diagram Design skill](skills/diagram-design/SKILL.md), the upstream [README](README.md), and the bundled [MCP server](skills/diagram-design/scripts/mcp_server.py). The skill directory also contains the upstream helper scripts for rendering, exporting, checking, and style work. The repository also includes an upstream maintainer-facing [security report validation skill](.agents/skills/security-report-validation/SKILL.md) for checking suspected Diagram Design security findings.
+## Upstream references
 
-- The upstream skill covers diagram selection, visual systems, interactive HTML output, SVG/PNG/PDF export, and checks; the MCP server operates on existing diagram HTML rather than generating the design from scratch.
-- Follow the upstream skill's first-run style-guide gate and its rendering requirements; the MCP server requires Python 3.9+ and its declared dependencies.
-- License: MIT. See [LICENSE](LICENSE).
+- [Upstream README](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/README.md) for installation and workflow overview.
+- [Diagram Design skill](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/skills/diagram-design/SKILL.md) for diagram selection, visual systems, and export rules.
+- [MCP server script](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/skills/diagram-design/scripts/mcp_server.py) for the local stdio MCP server.
+- [LICENSE](https://github.com/Cathrynlavery/diagram-design/blob/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f/LICENSE) (MIT).
+
+## Key details and install
+
+- Covers 54 diagram types, visual systems, interactive HTML output, SVG/PNG/PDF export, and validation checks. The MCP server operates on existing diagram HTML rather than generating designs from scratch.
+- Follow the upstream first-run style-guide gate and rendering requirements; the MCP server requires Python 3.9+ and its declared dependencies.
+- To fetch the pinned snapshot locally into `.upstreams/diagram-design`, run `node scripts/sync-upstreams.js --only diagram-design --apply`.
 
 ## Related skills
 

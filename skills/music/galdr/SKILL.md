@@ -4,6 +4,7 @@ description: "Use the local MIT galdr CLI for time-ordered, deterministic signal
 metadata:
   author: "USEAI"
   version: "1.0.0"
+  mode: "index"
   license: "Apache-2.0"
   source: "https://github.com/sellemain/galdr"
   upstream_version: "0.8.0"
@@ -15,11 +16,11 @@ metadata:
 
 ## Run locally
 
-Prepared runtime: `D:\MusicSkill\.listening-runtime\Scripts\galdr.exe` (Python package 0.8.0).
+Use a dedicated virtual environment (for example `<venv>/Scripts/galdr.exe` on Windows or `<venv>/bin/galdr` on Linux/macOS; tested with Python package 0.8.0):
 
 ```powershell
-$galdr = "D:\MusicSkill\.listening-runtime\Scripts\galdr.exe"
-$analysisRoot = "D:\MusicAnalysis\galdr"
+$galdr = "<venv>\Scripts\galdr.exe"
+$analysisRoot = "<analysis-dir>\galdr"
 & $galdr listen "reference.mp3" --name reference --analysis-dir $analysisRoot --no-catalog
 & $galdr assemble reference --analysis-dir $analysisRoot --template none > "$analysisRoot\reference.evidence.txt"
 ```

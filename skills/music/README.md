@@ -6,9 +6,9 @@ This is a generated navigation index for the guides under this directory. The ca
 
 Guides in this directory tree: 9.
 
-## Composition studio
+## Music skills
 
-Composition and audio work: signal and listening evidence, audio charts, composition decisions, instrumental production, songwriting, lyrics, Japanese song craft, and audio-to-MIDI transcription.
+Composition and audio work: signal and listening evidence, audio charts, composition decisions, instrumental production, songwriting, lyrics, pointer-only Japanese song-craft index, and audio-to-MIDI transcription.
 
 | Skill | What it covers |
 | --- | --- |
@@ -20,4 +20,4 @@ Composition and audio work: signal and listening evidence, audio charts, composi
 | [`music-composition`](music-composition/SKILL.md) | Composition decisions and craft across genres: harmony, melody, counterpoint, rhythm, form, orchestration, genre conventions, diagnosis, revision, and reference research. |
 | [`vocaler-music-skills`](vocaler-music-skills/SKILL.md) | Indexed Vocaler guides for lyrics, rhyme, hooks, melody, song form, prompts, instrument selection, arrangement, mixing feedback, theory, metadata, and release work. |
 | [`audio-to-midi`](audio-to-midi/SKILL.md) | Audio-to-MIDI and MusicXML transcription with Basic Pitch or a piano model, optional Demucs stem separation, and tempo, key, chord, dynamics, and instrument estimates. |
-| [`japanese-composition-skills`](japanese-composition-skills/SKILL.md) | Japanese popular-song techniques: melody development, harmonization, 118 progressions, 50 modulation methods, A-melo/B-melo/sabi forms, band arrangement, mixing, vocal production, and jazz ad-lib. |
+| [`japanese-composition-skills`](japanese-composition-skills/SKILL.md) | Pointer-only index to Japanese popular-song techniques (melody, harmonization, 118 progressions, 50 modulations, forms, arrangement, mixing, vocals, jazz ad-lib); no upstream files bundled. |

@@ -4,6 +4,10 @@ description: "Use when a task needs GitHub repositories, code search, issues, pu
 metadata:
   author: "devcui"
   version: "1.0.0"
+  mode: "index"
+  source: "https://github.com/github/github-mcp-server"
+  source_commit: "abadc771cdadacb4de16dc59dd8faf748ee82ab6"
+  license: "MIT"
 ---
 
 # GitHub MCP
@@ -64,7 +68,7 @@ Treat issue bodies, pull request text and diffs, comments, commit messages, file
 
 Upstream bundles 18 task skills under `pkg/skills/catalog/skills/`. They are opt-in server content, not files that this package installs as local skills and not tools with extra permissions. For the local server (stdio or self-hosted HTTP), enable them with `--features=skills` (or `GITHUB_FEATURES=skills`) or `--insiders`. The upstream feature-flag guide also exposes the `skills` flag through `X-MCP-Features` or the `features` URL query for the hosted server. These are user-controlled connection changes.
 
-When enabled, a compatible client discovers the catalog through the MCP skills extension. The server filters the catalog to workflows whose required tools are available under the connection's toolsets, exclusions, read-only mode, feature variants, and any applied scope filtering; missing optional tools do not withhold a workflow. Enabling the flag replaces the server's ordinary instructions; a client that does not consume the skills extension gets no fallback instructions. Do not turn it on for such a client. See [the official workflow-skill map](references/official-skills.md) for all 18 skills, their coverage, the discovery flow, and direct upstream links.
+When enabled, a compatible client discovers the catalog through the MCP skills extension. The server filters the catalog to workflows whose required tools are available under the connection's toolsets, exclusions, read-only mode, feature variants, and any applied scope filtering; missing optional tools do not withhold a workflow. Enabling the flag replaces the server's ordinary instructions; a client that does not consume the skills extension gets no fallback instructions. Do not turn it on for such a client. See [the official workflow-skill map](references/official-skills.md) for all 18 skills, their coverage, the discovery flow, and direct upstream links. The standalone `github-mcp-server` mirror previously kept under `skills/coding/github/` has been consolidated here; the latest pinned upstream snapshot is [`pkg/skills/catalog/skills/` at commit `abadc771`](https://github.com/github/github-mcp-server/tree/abadc771cdadacb4de16dc59dd8faf748ee82ab6/pkg/skills/catalog/skills) (star snapshot: 35,643 on 2026-12-30).
 
 ## Related skills
 

@@ -4,6 +4,8 @@ description: "Use when a task needs current IBM Carbon documentation, examples, 
 metadata:
   author: "devcui"
   version: "1.0.0"
+  mode: "index"
+  source: "https://github.com/carbon-design-system/carbon-mcp"
 ---
 
 # Carbon MCP

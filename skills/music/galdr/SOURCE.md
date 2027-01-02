@@ -5,7 +5,7 @@
 - Tested version: `galdr==0.8.0` (MIT per installed package metadata and PyPI)
 - Upstream skill content is separately MIT-0 licensed under `galdr-skill/galdr/SKILL.md`; this folder is original USEAI wrapper guidance, not a verbatim import.
 - Stars at selection: about 11 GitHub stars, observed 2026-12-20. This is experimental/young, not a high-star dependency.
-- Local install: `D:\MusicSkill\.listening-runtime\Scripts\galdr.exe`, installed with pip alongside the music-listening runtime.
+- Local install: installed with pip in an isolated local Python 3.12 virtual environment alongside the music-listening runtime (`<venv>/Scripts/galdr.exe` on Windows).
 
 ## Verification
 

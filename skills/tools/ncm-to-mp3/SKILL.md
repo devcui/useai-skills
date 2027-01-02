@@ -4,6 +4,10 @@ description: "Use when the user supplies NetEase Cloud Music .ncm files or asks 
 metadata:
   author: "devcui"
   version: "1.0.0"
+  mode: "bundled"
+  source: "https://github.com/taurusxin/ncmdump"
+  source_commit: "947892db72ba46d6e0f75927b2ac1ce0f4e63ab5"
+  license: "MIT"
 ---
 
 # NCM Audio Export
@@ -107,6 +111,6 @@ This example uses LAME variable-bitrate quality 2; follow a quality or bitrate t
 
 ## Related skills
 
-- `music-production` for writing, arranging, rendering, or mastering original music; it does not own NCM export.
+- `composition-studio` for writing, arranging, rendering, or mastering original music; it does not own NCM export.
 - `error-handling-and-diagnostics` when reporting conversion failures from another application.
 - `delivery-and-review-workflow` and `testing-strategy` when changing this skill or updating its bundled CLI.
